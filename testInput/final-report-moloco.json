@@ -1,0 +1,1201 @@
+{
+  "jobId": "2026-04-22T06-38-09-417012bd",
+  "startedAt": "2026-04-22T06:38:10.226Z",
+  "finishedAt": "2026-04-22T06:38:57.413Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://www.moloco.com/ko",
+    "title": "Moloco | AI 광고로 비즈니스 성장과 수익을 극대화하세요",
+    "hostname": "www.moloco.com",
+    "normalizedPath": "/ko",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p001_www_moloco_com_ko/baseline.png",
+      "baselineAnnotated": "outputs/p001_www_moloco_com_ko/baseline-annotated.png"
+    }
+  },
+  "regions": [
+    {
+      "regionType": "unknown",
+      "totalNodeCount": 77,
+      "keptElementCount": 11,
+      "note": "Showing 8 of 11 kept elements",
+      "elementIds": [
+        "node-49",
+        "node-50",
+        "node-52",
+        "node-54",
+        "node-57",
+        "node-58",
+        "node-66",
+        "node-123"
+      ]
+    },
+    {
+      "regionType": "header",
+      "totalNodeCount": 27,
+      "keptElementCount": 22,
+      "note": "Showing 8 of 22 kept elements",
+      "elementIds": [
+        "node-2",
+        "node-3",
+        "node-4",
+        "node-7",
+        "node-8",
+        "node-9",
+        "node-11",
+        "node-12"
+      ]
+    },
+    {
+      "regionType": "section",
+      "totalNodeCount": 61,
+      "keptElementCount": 11,
+      "note": "Showing 8 of 11 kept elements",
+      "elementIds": [
+        "node-86",
+        "node-95",
+        "node-96",
+        "node-98",
+        "node-99",
+        "node-100",
+        "node-185",
+        "node-186"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-2",
+      "category": "nav",
+      "tag": "div",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#Nav-bar-mobile"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 68
+      },
+      "role": "banner",
+      "group": "header"
+    },
+    {
+      "id": "node-3",
+      "category": "nav",
+      "tag": "div",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.nav-container"
+        }
+      ],
+      "bbox": {
+        "x": 385,
+        "y": 0,
+        "width": 1150,
+        "height": 68
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-4",
+      "category": "nav",
+      "tag": "div",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.nav-bar-left-align"
+        }
+      ],
+      "bbox": {
+        "x": 385,
+        "y": 0,
+        "width": 463,
+        "height": 68
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-7",
+      "category": "nav",
+      "tag": "div",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.nav-bar-block"
+        }
+      ],
+      "bbox": {
+        "x": 572,
+        "y": 0,
+        "width": 276,
+        "height": 68
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-8",
+      "category": "dropdown",
+      "tag": "div",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#version-A"
+        }
+      ],
+      "bbox": {
+        "x": 572,
+        "y": 0,
+        "width": 92,
+        "height": 68
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-9",
+      "category": "dropdown",
+      "tag": "div",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#w-dropdown-toggle-0"
+        }
+      ],
+      "bbox": {
+        "x": 572,
+        "y": 0,
+        "width": 68,
+        "height": 68
+      },
+      "role": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-11",
+      "category": "nav",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.nav-icon.w-inline-block"
+        }
+      ],
+      "bbox": {
+        "x": 624,
+        "y": 30,
+        "width": 16,
+        "height": 22
+      },
+      "href": "#",
+      "group": "header"
+    },
+    {
+      "id": "node-12",
+      "category": "nav",
+      "tag": "img",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "img.arrow-icon-nav"
+        }
+      ],
+      "bbox": {
+        "x": 624,
+        "y": 34,
+        "width": 16,
+        "height": 16
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-13",
+      "category": "dropdown",
+      "tag": "div",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.navbar-dropdown.w-dropdown"
+        }
+      ],
+      "bbox": {
+        "x": 664,
+        "y": 0,
+        "width": 92,
+        "height": 68
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-14",
+      "category": "dropdown",
+      "tag": "div",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#w-dropdown-toggle-1"
+        }
+      ],
+      "bbox": {
+        "x": 664,
+        "y": 0,
+        "width": 68,
+        "height": 68
+      },
+      "role": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-16",
+      "category": "nav",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.nav-icon.w-inline-block"
+        }
+      ],
+      "bbox": {
+        "x": 716,
+        "y": 30,
+        "width": 16,
+        "height": 22
+      },
+      "href": "#",
+      "group": "header"
+    },
+    {
+      "id": "node-17",
+      "category": "nav",
+      "tag": "img",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "img.arrow-icon-nav"
+        }
+      ],
+      "bbox": {
+        "x": 716,
+        "y": 34,
+        "width": 16,
+        "height": 16
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-18",
+      "category": "dropdown",
+      "tag": "div",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.navbar-dropdown.w-dropdown"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 0,
+        "width": 92,
+        "height": 68
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-19",
+      "category": "dropdown",
+      "tag": "div",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#w-dropdown-toggle-2"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 0,
+        "width": 68,
+        "height": 68
+      },
+      "role": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-21",
+      "category": "nav",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.nav-icon.w-inline-block"
+        }
+      ],
+      "bbox": {
+        "x": 808,
+        "y": 30,
+        "width": 16,
+        "height": 22
+      },
+      "href": "#",
+      "group": "header"
+    },
+    {
+      "id": "node-22",
+      "category": "nav",
+      "tag": "img",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "img.arrow-icon-nav"
+        }
+      ],
+      "bbox": {
+        "x": 808,
+        "y": 34,
+        "width": 16,
+        "height": 16
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-24",
+      "category": "nav",
+      "tag": "div",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.nav-bar-icon-block"
+        }
+      ],
+      "bbox": {
+        "x": 1294,
+        "y": 10,
+        "width": 106,
+        "height": 48
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-26",
+      "category": "dropdown",
+      "tag": "div",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#w-dropdown-toggle-3"
+        }
+      ],
+      "bbox": {
+        "x": 1326,
+        "y": 22,
+        "width": 24,
+        "height": 24
+      },
+      "role": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-27",
+      "category": "nav",
+      "tag": "img",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "img.nav-link-icon"
+        }
+      ],
+      "bbox": {
+        "x": 1326,
+        "y": 22,
+        "width": 24,
+        "height": 24
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-28",
+      "category": "search",
+      "tag": "a",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.nav-item-with-icon.search-icon"
+        }
+      ],
+      "bbox": {
+        "x": 1376,
+        "y": 22,
+        "width": 24,
+        "height": 24
+      },
+      "href": "/search",
+      "group": "header"
+    },
+    {
+      "id": "node-29",
+      "category": "nav",
+      "tag": "img",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "img.nav-link-icon"
+        }
+      ],
+      "bbox": {
+        "x": 1376,
+        "y": 22,
+        "width": 24,
+        "height": 24
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-30",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "문의하기"
+        },
+        {
+          "strategy": "css",
+          "value": "#contact-desk-nav"
+        }
+      ],
+      "bbox": {
+        "x": 1430,
+        "y": 10,
+        "width": 105,
+        "height": 48
+      },
+      "text": "문의하기",
+      "href": "/ko/contact-us",
+      "group": "header"
+    },
+    {
+      "id": "node-49",
+      "category": "tab",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.tabs-menu-2.w-tab-menu"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": 749,
+        "width": 1920,
+        "height": 41
+      },
+      "role": "tablist",
+      "group": "unknown"
+    },
+    {
+      "id": "node-50",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#w-tabs-0-data-w-tab-0"
+        }
+      ],
+      "bbox": {
+        "x": 353,
+        "y": 749,
+        "width": 395,
+        "height": 41
+      },
+      "href": "#w-tabs-0-data-w-pane-0",
+      "role": "tab",
+      "group": "unknown"
+    },
+    {
+      "id": "node-52",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#w-tabs-0-data-w-tab-1"
+        }
+      ],
+      "bbox": {
+        "x": 763,
+        "y": 749,
+        "width": 395,
+        "height": 41
+      },
+      "href": "#w-tabs-0-data-w-pane-1",
+      "role": "tab",
+      "group": "unknown"
+    },
+    {
+      "id": "node-54",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#w-tabs-0-data-w-tab-2"
+        }
+      ],
+      "bbox": {
+        "x": 1173,
+        "y": 749,
+        "width": 395,
+        "height": 41
+      },
+      "href": "#w-tabs-0-data-w-pane-2",
+      "role": "tab",
+      "group": "unknown"
+    },
+    {
+      "id": "node-57",
+      "category": "tab",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.w-tab-content"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": 790,
+        "width": 1920,
+        "height": 729
+      },
+      "group": "unknown"
+    },
+    {
+      "id": "node-58",
+      "category": "tab",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#w-tabs-0-data-w-pane-0"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": 790,
+        "width": 1920,
+        "height": 729
+      },
+      "role": "tabpanel",
+      "group": "unknown"
+    },
+    {
+      "id": "node-66",
+      "category": "heading",
+      "tag": "h1",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h1.is-semibold.h1-size"
+        }
+      ],
+      "bbox": {
+        "x": 990,
+        "y": 914,
+        "width": 574,
+        "height": 161
+      },
+      "text": "유저 확보부터 리인게이지까지,앱 퍼포먼스 마케터를 위한",
+      "group": "unknown"
+    },
+    {
+      "id": "node-86",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.is-semibold.space-bottom-40px"
+        }
+      ],
+      "bbox": {
+        "x": 385,
+        "y": 1626,
+        "width": 1150,
+        "height": 46
+      },
+      "text": "세계적인 브랜드들과의 파트너십",
+      "group": "section"
+    },
+    {
+      "id": "node-95",
+      "category": "button",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.left-arrow-3.hide-element"
+        }
+      ],
+      "bbox": {
+        "x": 416,
+        "y": 1769,
+        "width": 80,
+        "height": 474
+      },
+      "role": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-96",
+      "category": "button",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.left-arrow-3-copy.hide-element"
+        }
+      ],
+      "bbox": {
+        "x": 1424,
+        "y": 1769,
+        "width": 80,
+        "height": 474
+      },
+      "role": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-98",
+      "category": "button",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.w-slider-dot"
+        }
+      ],
+      "bbox": {
+        "x": 930,
+        "y": 2212,
+        "width": 16,
+        "height": 16
+      },
+      "role": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-99",
+      "category": "button",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.w-slider-dot.w-active"
+        }
+      ],
+      "bbox": {
+        "x": 952,
+        "y": 2212,
+        "width": 16,
+        "height": 16
+      },
+      "role": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-100",
+      "category": "button",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.w-slider-dot"
+        }
+      ],
+      "bbox": {
+        "x": 974,
+        "y": 2212,
+        "width": 16,
+        "height": 16
+      },
+      "role": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-123",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.is-dark-blue.is-semibold"
+        }
+      ],
+      "bbox": {
+        "x": 844,
+        "y": 2914,
+        "width": 233,
+        "height": 38
+      },
+      "text": "몰로코 최신 소식",
+      "group": "unknown"
+    },
+    {
+      "id": "node-166",
+      "category": "form",
+      "tag": "form",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#e100d1ec-0ab3-4009-94fa-55644b62a2ea-e8590181-2d9d-4e9a-8d8c-1bb1ae9d9198"
+        }
+      ],
+      "bbox": {
+        "x": 690,
+        "y": 3735,
+        "width": 540,
+        "height": 48
+      },
+      "group": "unknown"
+    },
+    {
+      "id": "node-171",
+      "category": "login",
+      "tag": "input",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#e100d1ec-0ab3-4009-94fa-55644b62a2ea-3-input"
+        }
+      ],
+      "bbox": {
+        "x": 690,
+        "y": 3735,
+        "width": 416,
+        "height": 48
+      },
+      "type": "email",
+      "group": "unknown"
+    },
+    {
+      "id": "node-174",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "구독하기"
+        },
+        {
+          "strategy": "css",
+          "value": "#e100d1ec-0ab3-4009-94fa-55644b62a2ea-15"
+        }
+      ],
+      "bbox": {
+        "x": 1118,
+        "y": 3735,
+        "width": 112,
+        "height": 48
+      },
+      "text": "구독하기",
+      "type": "submit",
+      "group": "unknown"
+    },
+    {
+      "id": "node-185",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "몰로코 광고"
+        },
+        {
+          "strategy": "css",
+          "value": "a.footer-link-new"
+        }
+      ],
+      "bbox": {
+        "x": 849,
+        "y": 3998,
+        "width": 236,
+        "height": 22
+      },
+      "text": "몰로코 광고",
+      "href": "/ko/solutions/moloco-ads",
+      "group": "section"
+    },
+    {
+      "id": "node-186",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "몰로코 SDK"
+        },
+        {
+          "strategy": "css",
+          "value": "a.footer-link-new"
+        }
+      ],
+      "bbox": {
+        "x": 849,
+        "y": 4028,
+        "width": 236,
+        "height": 22
+      },
+      "text": "몰로코 SDK",
+      "href": "/ko/solutions/sdk",
+      "group": "section"
+    },
+    {
+      "id": "node-187",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "몰로코 커머스 미디어"
+        },
+        {
+          "strategy": "css",
+          "value": "a.footer-link-new"
+        }
+      ],
+      "bbox": {
+        "x": 849,
+        "y": 4057,
+        "width": 236,
+        "height": 22
+      },
+      "text": "몰로코 커머스 미디어",
+      "href": "/ko/solutions/moloco-commerce-media",
+      "group": "section"
+    },
+    {
+      "id": "node-188",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "몰로코 스트리밍 수익화"
+        },
+        {
+          "strategy": "css",
+          "value": "a.footer-link-new"
+        }
+      ],
+      "bbox": {
+        "x": 849,
+        "y": 4087,
+        "width": 236,
+        "height": 22
+      },
+      "text": "몰로코 스트리밍 수익화",
+      "href": "/ko/solutions/moloco-streaming-monetization",
+      "group": "section"
+    },
+    {
+      "id": "node-189",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "에이전시 파트너 프로그램"
+        },
+        {
+          "strategy": "css",
+          "value": "a.footer-link-new.is-bold"
+        }
+      ],
+      "bbox": {
+        "x": 849,
+        "y": 4116,
+        "width": 236,
+        "height": 22
+      },
+      "text": "에이전시 파트너 프로그램",
+      "href": "/ko/solutions/agency-partner-program",
+      "group": "section"
+    }
+  ],
+  "triggerResults": [],
+  "nextCandidates": [
+    {
+      "url": "https://www.moloco.com/ko/solutions/moloco-ads",
+      "normalizedPath": "/ko/solutions/moloco-ads",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/ko/solutions/ctv",
+      "normalizedPath": "/ko/solutions/ctv",
+      "decision": "hold_unreachable",
+      "reason": "held because pre-flight failed: HEAD 404",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/ko/solutions/sdk",
+      "normalizedPath": "/ko/solutions/sdk",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/ko/solutions/moloco-commerce-media",
+      "normalizedPath": "/ko/solutions/moloco-commerce-media",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/ko/solutions/moloco-streaming-monetization",
+      "normalizedPath": "/ko/solutions/moloco-streaming-monetization",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/ko/blogs",
+      "normalizedPath": "/ko/blogs",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/ko/reports",
+      "normalizedPath": "/ko/reports",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/ko/case-studies",
+      "normalizedPath": "/ko/case-studies",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/ko/events",
+      "normalizedPath": "/ko/events",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/ko/help-center",
+      "normalizedPath": "/ko/help-center",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/ko/about",
+      "normalizedPath": "/ko/about",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/ko/careers",
+      "normalizedPath": "/ko/careers",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/ko/newsroom",
+      "normalizedPath": "/ko/newsroom",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/?r=0",
+      "normalizedPath": "/",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/zh",
+      "normalizedPath": "/zh",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/ja",
+      "normalizedPath": "/ja",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/vi",
+      "normalizedPath": "/vi",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/id",
+      "normalizedPath": "/id",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.moloco.com/de",
+      "normalizedPath": "/de",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    }
+  ],
+  "warnings": [
+    "Page may still be partially blocked: blocking element still present: <div#hs-web-interactives-top-anchor> z-index=9999 coverage=100%×100%"
+  ],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 165,
+    "compactElementCount": 44,
+    "droppedNodeCount": 121,
+    "compactRegionCount": 3,
+    "rawTriggerCount": 1,
+    "compactTriggerResultCount": 0,
+    "candidateCount": 19,
+    "estimatedReductionRatio": "73%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.moloco.com/ko",
+    "requestUrl": "https://www.moloco.com/ko",
+    "rootHost": "www.moloco.com",
+    "inputPage": {
+      "requestUrl": "https://www.moloco.com/ko",
+      "finalUrl": "https://www.moloco.com/ko",
+      "nodeId": "ca7c59c7-b678-41a7-8eed-0bc0cf80011a",
+      "dedupKey": "www.moloco.com/ko",
+      "normalizedPath": "/ko",
+      "displayPath": "/ko",
+      "graphNodeCreated": true
+    },
+    "queueReadyCount": 18,
+    "holdCount": 1,
+    "skippedCount": 1,
+    "graphUpdate": {
+      "inputNodeCreated": true,
+      "candidateNodeCreated": 19,
+      "graphEdgeCreatedCount": 19
+    },
+    "phase1Summary": {
+      "rawNodeCount": 165,
+      "triggerCandidateCount": 1,
+      "triggerExecutedCount": 1,
+      "changedTriggerCount": 1,
+      "navigatedAwayCount": 0,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

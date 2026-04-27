@@ -1,0 +1,67 @@
+# ─── Secrets / 환경변수 (절대 커밋 금지) ─────────────────
+.env
+.env.*.local
+*.pem
+*.key
+*-credentials.json
+*-service-account*.json
+gcp-key*.json
+
+# ─── 학습/추론 산출물 (대용량, 재생성 가능) ───────────────
+# data/
+# outputs/
+# checkpoints/
+# inference/model/
+
+# ─── 로그 / 임시파일 ─────────────────────────────────────
+*.log
+debug.log
+logs/
+scratch/*.log
+inference/stage*_watcher*.log
+
+# ─── Python ─────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+
+# ─── Virtualenv ─────────────────────────────────────────
+.venv/
+venv/
+env/
+.python-version
+
+# ─── IDE / OS ───────────────────────────────────────────
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+
+# ─── HuggingFace cache ──────────────────────────────────
+.cache/
+*.bin
+
+# ─── 모델 가중치 (GitHub 100MB 제한 초과) ────────────────
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+
+# ─── 분석 데이터 (도메인 특정, 커밋 신중) ────────────────
+# qa 분석/
+# qa 분석 v2/
+# files/qa-sft-*.jsonl
+# files/qa-sft-*.with-meta.jsonl
+
+# ─── 임시 / 작업물 ──────────────────────────────────────
+# scratch/qa-sft-*.jsonl
+# scratch/build_submit.log
+# TIL/
+
+# ─── Vertex 렌더된 yaml (개인 식별자 포함, 템플릿만 커밋) ──
+vertex_jobs/*.yaml
+!vertex_jobs/*.yaml.template

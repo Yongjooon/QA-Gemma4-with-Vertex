@@ -1,0 +1,2923 @@
+{
+  "jobId": "2026-04-24T03-52-12-4250617b",
+  "startedAt": "2026-04-24T03:52:28.741Z",
+  "finishedAt": "2026-04-24T03:52:46.498Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://www.gmarket.co.kr/n/stardelivery",
+    "title": "스타배송",
+    "hostname": "www.gmarket.co.kr",
+    "normalizedPath": "/n/stardelivery",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p003_www_gmarket_co_kr_n_stardelivery/baseline.png",
+      "baselineAnnotated": "outputs/p003_www_gmarket_co_kr_n_stardelivery/baseline-annotated.png"
+    }
+  },
+  "pageReadiness": {
+    "introOverlay": {
+      "present": false
+    },
+    "requiresWaitBeforeAssertions": false
+  },
+  "regions": [
+    {
+      "regionType": "unknown",
+      "totalNodeCount": 30,
+      "keptElementCount": 12,
+      "note": "Showing 8 of 12 kept elements",
+      "elementIds": [
+        "node-11",
+        "node-12",
+        "node-14",
+        "node-15",
+        "node-19",
+        "node-21",
+        "node-24",
+        "node-26"
+      ]
+    },
+    {
+      "regionType": "aside",
+      "totalNodeCount": 11,
+      "keptElementCount": 5,
+      "elementIds": [
+        "node-39",
+        "node-48",
+        "node-50",
+        "node-51",
+        "node-53"
+      ]
+    },
+    {
+      "regionType": "main",
+      "totalNodeCount": 1000,
+      "keptElementCount": 89,
+      "note": "Showing 8 of 89 kept elements",
+      "elementIds": [
+        "node-62",
+        "node-98",
+        "node-99",
+        "node-184",
+        "node-199",
+        "node-226",
+        "node-250",
+        "node-275"
+      ]
+    },
+    {
+      "regionType": "nav",
+      "totalNodeCount": 196,
+      "keptElementCount": 3,
+      "elementIds": [
+        "node-179",
+        "node-180",
+        "node-1734"
+      ]
+    },
+    {
+      "regionType": "footer",
+      "totalNodeCount": 52,
+      "keptElementCount": 4,
+      "elementIds": [
+        "node-1931",
+        "node-1949",
+        "node-1964",
+        "node-1970"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-11",
+      "category": "form",
+      "tag": "form",
+      "actionType": "fill",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "form.form"
+        }
+      ],
+      "bbox": {
+        "x": 42,
+        "y": 8,
+        "width": 146,
+        "height": 23
+      },
+      "purpose": "form_submit",
+      "group": "unknown"
+    },
+    {
+      "id": "node-12",
+      "category": "search",
+      "tag": "fieldset",
+      "actionType": "fill",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#skip-navigation-search"
+        }
+      ],
+      "bbox": {
+        "x": 42,
+        "y": 8,
+        "width": 146,
+        "height": 23
+      },
+      "purpose": "search_submit",
+      "group": "unknown"
+    },
+    {
+      "id": "node-14",
+      "category": "input",
+      "tag": "input",
+      "actionType": "fill",
+      "importance": "medium",
+      "interactionModel": "form_interaction",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#form__search-keyword"
+        }
+      ],
+      "bbox": {
+        "x": 42,
+        "y": 8,
+        "width": 146,
+        "height": 23
+      },
+      "purpose": "search_input",
+      "type": "text",
+      "group": "unknown"
+    },
+    {
+      "id": "node-15",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__search"
+        }
+      ],
+      "bbox": {
+        "x": 160,
+        "y": 8,
+        "width": 23,
+        "height": 23
+      },
+      "purpose": "secondary_cta",
+      "type": "submit",
+      "group": "unknown"
+    },
+    {
+      "id": "node-19",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카테고리"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__category-all"
+        }
+      ],
+      "bbox": {
+        "x": 199,
+        "y": 0,
+        "width": 54,
+        "height": 40
+      },
+      "purpose": "secondary_cta",
+      "text": "카테고리",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-21",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "서비스"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__service-all"
+        }
+      ],
+      "bbox": {
+        "x": 273,
+        "y": 0,
+        "width": 44,
+        "height": 40
+      },
+      "purpose": "secondary_cta",
+      "text": "서비스",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-24",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "로그인"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__simple-utility"
+        }
+      ],
+      "bbox": {
+        "x": 1559,
+        "y": 0,
+        "width": 30,
+        "height": 39
+      },
+      "purpose": "auth_entry",
+      "text": "로그인",
+      "href": "https://signinssl.gmarket.co.kr/login/login?url=https%3A%2F%2Fwww.gmarket.co.kr%2Fn%2Fstardelivery",
+      "group": "unknown"
+    },
+    {
+      "id": "node-26",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "회원가입"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__simple-utility"
+        }
+      ],
+      "bbox": {
+        "x": 1609,
+        "y": 0,
+        "width": 40,
+        "height": 39
+      },
+      "purpose": "auth_entry",
+      "text": "회원가입",
+      "href": "https://sslmember2.gmarket.co.kr/Registration/MemberRegistrationBuyer",
+      "group": "unknown"
+    },
+    {
+      "id": "node-28",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "나의 G마켓"
+        },
+        {
+          "strategy": "css",
+          "value": "#link__utility--myinfo"
+        }
+      ],
+      "bbox": {
+        "x": 1670,
+        "y": 0,
+        "width": 50,
+        "height": 39
+      },
+      "purpose": "external_link",
+      "text": "나의 G마켓",
+      "href": "https://my.gmarket.co.kr/ko/pc/main",
+      "group": "unknown"
+    },
+    {
+      "id": "node-30",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "최근본상품"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__recent-layer"
+        }
+      ],
+      "bbox": {
+        "x": 1739,
+        "y": 0,
+        "width": 50,
+        "height": 39
+      },
+      "purpose": "secondary_cta",
+      "text": "최근본상품",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-32",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "장바구니"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__simple-utility"
+        }
+      ],
+      "bbox": {
+        "x": 1810,
+        "y": 0,
+        "width": 40,
+        "height": 39
+      },
+      "purpose": "external_link",
+      "text": "장바구니",
+      "href": "https://cart.gmarket.co.kr/ko/cart",
+      "group": "unknown"
+    },
+    {
+      "id": "node-34",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "고객센터"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__simple-utility"
+        }
+      ],
+      "bbox": {
+        "x": 1870,
+        "y": 0,
+        "width": 40,
+        "height": 39
+      },
+      "purpose": "external_link",
+      "text": "고객센터",
+      "href": "https://help.gmarket.co.kr/tcs/Main",
+      "group": "unknown"
+    },
+    {
+      "id": "node-39",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.navi_opener"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 68,
+        "width": 28,
+        "height": 40
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "aside"
+    },
+    {
+      "id": "node-48",
+      "category": "form",
+      "tag": "form",
+      "actionType": "fill",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "form"
+        }
+      ],
+      "bbox": {
+        "x": 583,
+        "y": 68,
+        "width": 424,
+        "height": 40
+      },
+      "purpose": "form_submit",
+      "group": "aside"
+    },
+    {
+      "id": "node-50",
+      "category": "input",
+      "tag": "input",
+      "actionType": "fill",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "input.search_input_keyword"
+        }
+      ],
+      "bbox": {
+        "x": 583,
+        "y": 68,
+        "width": 424,
+        "height": 40
+      },
+      "type": "text",
+      "group": "aside"
+    },
+    {
+      "id": "node-51",
+      "category": "button",
+      "tag": "input",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "input.search_btn_ok.sp_sd"
+        }
+      ],
+      "bbox": {
+        "x": 961,
+        "y": 68,
+        "width": 46,
+        "height": 40
+      },
+      "purpose": "secondary_cta",
+      "type": "submit",
+      "group": "aside"
+    },
+    {
+      "id": "node-53",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "스타배송 알아보기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__guide.sprite"
+        }
+      ],
+      "bbox": {
+        "x": 1312,
+        "y": 73,
+        "width": 145,
+        "height": 28
+      },
+      "purpose": "detail_link",
+      "text": "스타배송 알아보기",
+      "href": "https://www.gmarket.co.kr/e/spt/stardelivery",
+      "group": "aside"
+    },
+    {
+      "id": "node-62",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "변경"
+        },
+        {
+          "strategy": "css",
+          "value": "button.button__address"
+        }
+      ],
+      "bbox": {
+        "x": 1520,
+        "y": 168,
+        "width": 40,
+        "height": 32
+      },
+      "purpose": "primary_cta",
+      "text": "변경",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-98",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.prev"
+        }
+      ],
+      "bbox": {
+        "x": 300,
+        "y": 380,
+        "width": 38,
+        "height": 62
+      },
+      "purpose": "carousel_prev",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-99",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.next"
+        }
+      ],
+      "bbox": {
+        "x": 1582,
+        "y": 380,
+        "width": 38,
+        "height": 62
+      },
+      "purpose": "carousel_next",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-179",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.prev"
+        }
+      ],
+      "bbox": {
+        "x": 332,
+        "y": 647,
+        "width": 32,
+        "height": 32
+      },
+      "purpose": "carousel_prev",
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-180",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.next"
+        }
+      ],
+      "bbox": {
+        "x": 1556,
+        "y": 647,
+        "width": 32,
+        "height": 32
+      },
+      "purpose": "carousel_next",
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-184",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 832,
+        "width": 315,
+        "height": 72
+      },
+      "text": "주말까지 매일매일 빠른배송 오늘 주문, 내일 도착 보장",
+      "group": "main"
+    },
+    {
+      "id": "node-199",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#실시간 BEST 순위🏆"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1052,
+        "width": 1200,
+        "height": 32
+      },
+      "text": "실시간 BEST 순위🏆",
+      "group": "main"
+    },
+    {
+      "id": "node-226",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 554,
+        "y": 1352,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-250",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 798,
+        "y": 1352,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-275",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1042,
+        "y": 1352,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-293",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1286,
+        "y": 1352,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-318",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1530,
+        "y": 1352,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-341",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1774,
+        "y": 1352,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-362",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.prev"
+        }
+      ],
+      "bbox": {
+        "x": 344,
+        "y": 1207,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_prev",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-363",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.next"
+        }
+      ],
+      "bbox": {
+        "x": 1534,
+        "y": 1207,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_next",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-364",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "전체보기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_more"
+        }
+      ],
+      "bbox": {
+        "x": 1480,
+        "y": 1062,
+        "width": 80,
+        "height": 22
+      },
+      "purpose": "expand_more",
+      "text": "전체보기",
+      "href": "https://www.gmarket.co.kr/n/stardelivery/best",
+      "group": "main"
+    },
+    {
+      "id": "node-396",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 691,
+        "y": 1925,
+        "width": 40,
+        "height": 40
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-421",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1099,
+        "y": 1925,
+        "width": 40,
+        "height": 40
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-446",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1507,
+        "y": 1925,
+        "width": 40,
+        "height": 40
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-473",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 691,
+        "y": 2271,
+        "width": 40,
+        "height": 40
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-500",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1099,
+        "y": 2271,
+        "width": 40,
+        "height": 40
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-527",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1507,
+        "y": 2271,
+        "width": 40,
+        "height": 40
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-530",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#주말에도 도착보장📦"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 2467,
+        "width": 1200,
+        "height": 32
+      },
+      "text": "주말에도 도착보장📦",
+      "group": "main"
+    },
+    {
+      "id": "node-567",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 554,
+        "y": 2823,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-591",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 798,
+        "y": 2823,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-614",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1042,
+        "y": 2823,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-638",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1286,
+        "y": 2823,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-662",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1530,
+        "y": 2823,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-684",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1774,
+        "y": 2823,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-704",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.prev"
+        }
+      ],
+      "bbox": {
+        "x": 344,
+        "y": 2678,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_prev",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-705",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.next"
+        }
+      ],
+      "bbox": {
+        "x": 1534,
+        "y": 2678,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_next",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-706",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "바로가기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_more"
+        }
+      ],
+      "bbox": {
+        "x": 1480,
+        "y": 2533,
+        "width": 80,
+        "height": 22
+      },
+      "purpose": "external_link",
+      "text": "바로가기",
+      "href": "http://rpp.gmarket.co.kr/?exhib=259464",
+      "group": "main"
+    },
+    {
+      "id": "node-709",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#지금 제일 잘 나가는 스타배송 인기템✨"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 3043,
+        "width": 1200,
+        "height": 32
+      },
+      "text": "지금 제일 잘 나가는 스타배송 인기템✨",
+      "group": "main"
+    },
+    {
+      "id": "node-744",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 554,
+        "y": 3399,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-768",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 798,
+        "y": 3399,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-790",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1042,
+        "y": 3399,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-814",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1286,
+        "y": 3399,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-838",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1530,
+        "y": 3399,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-858",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1774,
+        "y": 3399,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-878",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.prev"
+        }
+      ],
+      "bbox": {
+        "x": 344,
+        "y": 3254,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_prev",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-879",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.next"
+        }
+      ],
+      "bbox": {
+        "x": 1534,
+        "y": 3254,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_next",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-882",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#대용량 알뜰관에서 가성비쇼핑💜"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 3619,
+        "width": 1200,
+        "height": 32
+      },
+      "text": "대용량 알뜰관에서 가성비쇼핑💜",
+      "group": "main"
+    },
+    {
+      "id": "node-918",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 554,
+        "y": 3975,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-942",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 798,
+        "y": 3975,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-966",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1042,
+        "y": 3975,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-990",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1286,
+        "y": 3975,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1013",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1530,
+        "y": 3975,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1033",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1774,
+        "y": 3975,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1052",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.prev"
+        }
+      ],
+      "bbox": {
+        "x": 344,
+        "y": 3830,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_prev",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1053",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.next"
+        }
+      ],
+      "bbox": {
+        "x": 1534,
+        "y": 3830,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_next",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1054",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "바로가기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_more"
+        }
+      ],
+      "bbox": {
+        "x": 1480,
+        "y": 3685,
+        "width": 80,
+        "height": 22
+      },
+      "purpose": "external_link",
+      "text": "바로가기",
+      "href": "https://rpp.gmarket.co.kr/?exhib=46705",
+      "group": "main"
+    },
+    {
+      "id": "node-1057",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#오직 스타배송에서만 만나는 단독상품 💫"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 4195,
+        "width": 1200,
+        "height": 32
+      },
+      "text": "오직 스타배송에서만 만나는 단독상품 💫",
+      "group": "main"
+    },
+    {
+      "id": "node-1084",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 554,
+        "y": 4495,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1108",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 798,
+        "y": 4495,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1132",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1042,
+        "y": 4495,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1156",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1286,
+        "y": 4495,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1180",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1530,
+        "y": 4495,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1202",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1774,
+        "y": 4495,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1222",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.prev"
+        }
+      ],
+      "bbox": {
+        "x": 344,
+        "y": 4350,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_prev",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1223",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.next"
+        }
+      ],
+      "bbox": {
+        "x": 1534,
+        "y": 4350,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_next",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1224",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "바로가기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_more"
+        }
+      ],
+      "bbox": {
+        "x": 1480,
+        "y": 4205,
+        "width": 80,
+        "height": 22
+      },
+      "purpose": "external_link",
+      "text": "바로가기",
+      "href": "https://rpp.gmarket.co.kr/?exhib=247323",
+      "group": "main"
+    },
+    {
+      "id": "node-1227",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#이달의 발견! 이너시아&아이코닉스"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 4715,
+        "width": 1200,
+        "height": 32
+      },
+      "text": "이달의 발견! 이너시아&아이코닉스",
+      "group": "main"
+    },
+    {
+      "id": "node-1256",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 554,
+        "y": 5015,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1280",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 798,
+        "y": 5015,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1304",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1042,
+        "y": 5015,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1328",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1286,
+        "y": 5015,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1352",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1530,
+        "y": 5015,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1374",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1774,
+        "y": 5015,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1394",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.prev"
+        }
+      ],
+      "bbox": {
+        "x": 344,
+        "y": 4870,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_prev",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1395",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.next"
+        }
+      ],
+      "bbox": {
+        "x": 1534,
+        "y": 4870,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_next",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1396",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "바로가기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_more"
+        }
+      ],
+      "bbox": {
+        "x": 1480,
+        "y": 4725,
+        "width": 80,
+        "height": 22
+      },
+      "purpose": "external_link",
+      "text": "바로가기",
+      "href": "https://rpp.gmarket.co.kr/?exhib=247325",
+      "group": "main"
+    },
+    {
+      "id": "node-1399",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#오늘 주문, 내일 도착! 도착보장 G-LIVE"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 5235,
+        "width": 1200,
+        "height": 32
+      },
+      "text": "오늘 주문, 내일 도착! 도착보장 G-LIVE",
+      "group": "main"
+    },
+    {
+      "id": "node-1432",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 554,
+        "y": 5591,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1454",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 798,
+        "y": 5591,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1476",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1042,
+        "y": 5591,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1498",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1286,
+        "y": 5591,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1520",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1530,
+        "y": 5591,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1540",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1774,
+        "y": 5591,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1559",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.prev"
+        }
+      ],
+      "bbox": {
+        "x": 344,
+        "y": 5446,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_prev",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1560",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.next"
+        }
+      ],
+      "bbox": {
+        "x": 1534,
+        "y": 5446,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_next",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1561",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "바로가기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_more"
+        }
+      ],
+      "bbox": {
+        "x": 1480,
+        "y": 5301,
+        "width": 80,
+        "height": 22
+      },
+      "purpose": "external_link",
+      "text": "바로가기",
+      "href": "https://rpp.gmarket.co.kr/?exhib=247327",
+      "group": "main"
+    },
+    {
+      "id": "node-1564",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#창고대방출 지금 놓치면 솔드아웃👀"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 5811,
+        "width": 1200,
+        "height": 32
+      },
+      "text": "창고대방출 지금 놓치면 솔드아웃👀",
+      "group": "main"
+    },
+    {
+      "id": "node-1593",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 554,
+        "y": 6111,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1617",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 798,
+        "y": 6111,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1639",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1042,
+        "y": 6111,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1663",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1286,
+        "y": 6111,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1686",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1530,
+        "y": 6111,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1708",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sd_favorite.sp_sd-before"
+        }
+      ],
+      "bbox": {
+        "x": 1774,
+        "y": 6111,
+        "width": 24,
+        "height": 24
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1728",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.prev"
+        }
+      ],
+      "bbox": {
+        "x": 344,
+        "y": 5966,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_prev",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1729",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sp_sd-before.next"
+        }
+      ],
+      "bbox": {
+        "x": 1534,
+        "y": 5966,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_next",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1730",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "바로가기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_more"
+        }
+      ],
+      "bbox": {
+        "x": 1480,
+        "y": 5821,
+        "width": 80,
+        "height": 22
+      },
+      "purpose": "external_link",
+      "text": "바로가기",
+      "href": "https://rpp.gmarket.co.kr/?exhib=247329",
+      "group": "main"
+    },
+    {
+      "id": "node-1734",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 6331,
+        "width": 1200,
+        "height": 32
+      },
+      "purpose": "section_nav",
+      "text": "스타배송 카테고리",
+      "group": "nav"
+    },
+    {
+      "id": "node-1931",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "판매자서비스"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__sellermenu"
+        }
+      ],
+      "bbox": {
+        "x": 1443,
+        "y": 7186,
+        "width": 117,
+        "height": 34
+      },
+      "purpose": "footer_navigation",
+      "text": "판매자서비스",
+      "type": "button",
+      "group": "footer"
+    },
+    {
+      "id": "node-1949",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "전자상거래법상의 소비자분쟁해결기준"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__legal-info"
+        }
+      ],
+      "bbox": {
+        "x": 888,
+        "y": 7373,
+        "width": 208,
+        "height": 20
+      },
+      "purpose": "footer_navigation",
+      "text": "전자상거래법상의 소비자분쟁해결기준",
+      "type": "button",
+      "group": "footer"
+    },
+    {
+      "id": "node-1964",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "콘텐츠산업 진흥법에 따른 표시"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__notice"
+        }
+      ],
+      "bbox": {
+        "x": 850,
+        "y": 7474,
+        "width": 139,
+        "height": 20
+      },
+      "purpose": "footer_navigation",
+      "text": "콘텐츠산업 진흥법에 따른 표시",
+      "type": "button",
+      "group": "footer"
+    },
+    {
+      "id": "node-1970",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "수상·인증 내역"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__award-layer"
+        }
+      ],
+      "bbox": {
+        "x": 510,
+        "y": 7529,
+        "width": 83,
+        "height": 18
+      },
+      "purpose": "footer_navigation",
+      "text": "수상·인증 내역",
+      "type": "button",
+      "group": "footer"
+    }
+  ],
+  "triggerResults": [],
+  "nextCandidates": [
+    {
+      "url": "https://www.gmarket.co.kr/n/expressshop/home",
+      "normalizedPath": "/n/expressshop/home",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/expressshop/home is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/biz",
+      "normalizedPath": "/n/biz",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/biz is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/list?category=200001921&s=8",
+      "normalizedPath": "/n/list",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/list is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/stardelivery/category?categoryCode=100000003",
+      "normalizedPath": "/n/stardelivery/category",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/stardelivery/category is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/e/spt/stardelivery",
+      "normalizedPath": "/e/spt/stardelivery",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/stardelivery/best",
+      "normalizedPath": "/n/stardelivery/best",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/stardelivery/best is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/e/accessibility/screenreader",
+      "normalizedPath": "/e/accessibility/screenreader",
+      "decision": "skip_existing_known_page",
+      "reason": "path /e/accessibility/screenreader is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "http://www.gmarket.co.kr/include/About01.asp",
+      "normalizedPath": "/include/About01.asp",
+      "decision": "skip_existing_known_page",
+      "reason": "path /include/About01.asp is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "http://www.gmarket.co.kr/include/About02.asp",
+      "normalizedPath": "/include/About02.asp",
+      "decision": "skip_existing_known_page",
+      "reason": "path /include/About02.asp is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "http://www.gmarket.co.kr/gmap/gmap_cp.asp",
+      "normalizedPath": "/gmap/gmap_cp.asp",
+      "decision": "skip_existing_known_page",
+      "reason": "path /gmap/gmap_cp.asp is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/gmap/vero_main.asp",
+      "normalizedPath": "/gmap/vero_main.asp",
+      "decision": "skip_existing_known_page",
+      "reason": "path /gmap/vero_main.asp is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/search",
+      "normalizedPath": "/n/search",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/search is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/stardelivery/search",
+      "normalizedPath": "/n/stardelivery/search",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 1289,
+    "compactElementCount": 113,
+    "droppedNodeCount": 1176,
+    "compactRegionCount": 5,
+    "rawTriggerCount": 0,
+    "compactTriggerResultCount": 0,
+    "candidateCount": 13,
+    "estimatedReductionRatio": "91%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.gmarket.co.kr/",
+    "requestUrl": "https://www.gmarket.co.kr/n/stardelivery",
+    "rootHost": "www.gmarket.co.kr",
+    "inputPage": {
+      "requestUrl": "https://www.gmarket.co.kr/n/stardelivery",
+      "finalUrl": "https://www.gmarket.co.kr/n/stardelivery",
+      "nodeId": "08f81e81-a8c9-4df9-b579-b6f3d19f0ed7",
+      "dedupKey": "www.gmarket.co.kr/n/stardelivery",
+      "normalizedPath": "/n/stardelivery",
+      "displayPath": "/n/stardelivery",
+      "graphNodeCreated": false
+    },
+    "queueReadyCount": 2,
+    "holdCount": 0,
+    "skippedCount": 14,
+    "graphUpdate": {
+      "inputNodeCreated": false,
+      "candidateNodeCreated": 2,
+      "graphEdgeCreatedCount": 15
+    },
+    "phase1Summary": {
+      "rawNodeCount": 1289,
+      "triggerCandidateCount": 0,
+      "triggerExecutedCount": 0,
+      "changedTriggerCount": 0,
+      "navigatedAwayCount": 0,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

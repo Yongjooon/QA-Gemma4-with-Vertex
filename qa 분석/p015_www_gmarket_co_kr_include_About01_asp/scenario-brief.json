@@ -1,0 +1,638 @@
+{
+  "briefVersion": "2.1",
+  "jobId": "2026-04-24T03-52-12-4250617b",
+  "page": {
+    "url": "http://www.gmarket.co.kr/include/About01.asp",
+    "title": "G마켓-전자금융거래 분쟁처리 안내",
+    "hostname": "www.gmarket.co.kr",
+    "normalizedPath": "/include/About01.asp"
+  },
+  "pageReadiness": {
+    "requiresWaitBeforeAssertions": false,
+    "introPresent": false,
+    "recommendedWaitMs": null
+  },
+  "actionCandidates": [
+    {
+      "nodeId": "node-21",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.3,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "reviewNeeded": true,
+      "exclusionReason": "very_low_confidence_no_text_or_class_only"
+    },
+    {
+      "nodeId": "node-55",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.95,
+      "confidenceBasis": "strong_text_match",
+      "autoScenarioEligible": true,
+      "text": "로그인",
+      "group": "unknown",
+      "targetUrl": "https://signinssl.gmarket.co.kr/login/login?url=http%3A%2F%2Fwww.gmarket.co.kr%2Finclude%2FAbout01.asp"
+    },
+    {
+      "nodeId": "node-57",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.95,
+      "confidenceBasis": "strong_text_match",
+      "autoScenarioEligible": true,
+      "text": "회원가입",
+      "group": "unknown",
+      "targetUrl": "https://sslmember2.gmarket.co.kr/Registration/MemberRegistrationBuyer"
+    },
+    {
+      "nodeId": "node-103",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.3,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "text": "가족, 친구, 직원 등에게 비밀번호, 일회용비밀번호생성기(OTP), 공인인증서 등 접근매체 사용을 위임한 경우",
+      "group": "unknown",
+      "reviewNeeded": true,
+      "exclusionReason": "very_low_confidence_no_text_or_class_only"
+    },
+    {
+      "nodeId": "node-105",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.3,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "text": "인터넷 대중광고 등의 유혹에 빠져 비밀번호, 계좌번호 등 개인정보를 알려준 경우",
+      "group": "unknown",
+      "reviewNeeded": true,
+      "exclusionReason": "very_low_confidence_no_text_or_class_only"
+    },
+    {
+      "nodeId": "node-107",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.3,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "text": "암기의 편의성 때문에 생년월일, 주민등록번호, 전화번호, ‘0000’, ‘1234’ 등 도용이 쉬운 비밀번호를 적어놓은 메모지 등을 주변인이 볼 수 있도록 노출, 방치한 경우",
+      "group": "unknown",
+      "reviewNeeded": true,
+      "exclusionReason": "very_low_confidence_no_text_or_class_only"
+    },
+    {
+      "nodeId": "node-11",
+      "category": "search",
+      "purpose": "search_submit",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "scenarioHints": [
+        "search_flow"
+      ],
+      "assertionHints": [
+        "url_changed",
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.72,
+      "confidenceBasis": "category_match",
+      "autoScenarioEligible": true,
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-10",
+      "category": "form",
+      "purpose": "form_submit",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "scenarioHints": [
+        "form_flow"
+      ],
+      "assertionHints": [
+        "url_changed",
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-13",
+      "category": "input",
+      "purpose": "search_input",
+      "importance": "medium",
+      "interactionModel": "form_interaction",
+      "scenarioHints": [
+        "search_flow"
+      ],
+      "assertionHints": [],
+      "candidateConfidence": 0.45,
+      "confidenceBasis": "id_pattern_match",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "reviewNeeded": true,
+      "exclusionReason": "weak_evidence_for_high_risk_purpose:search_input"
+    },
+    {
+      "nodeId": "node-14",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-25",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-33",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "전체 카테고리",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-61",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "Global",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-37",
+      "category": "link",
+      "purpose": "detail_link",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "scenarioHints": [
+        "content_discovery"
+      ],
+      "assertionHints": [
+        "url_changed"
+      ],
+      "candidateConfidence": 0.9,
+      "confidenceBasis": "href_and_text_match",
+      "autoScenarioEligible": true,
+      "text": "베스트",
+      "group": "unknown",
+      "targetUrl": "https://www.gmarket.co.kr/n/best"
+    },
+    {
+      "nodeId": "node-39",
+      "category": "link",
+      "purpose": "detail_link",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "scenarioHints": [
+        "content_discovery"
+      ],
+      "assertionHints": [
+        "url_changed"
+      ],
+      "candidateConfidence": 0.9,
+      "confidenceBasis": "href_and_text_match",
+      "autoScenarioEligible": true,
+      "text": "슈퍼딜",
+      "group": "unknown",
+      "targetUrl": "https://www.gmarket.co.kr/n/superdeal"
+    },
+    {
+      "nodeId": "node-44",
+      "category": "link",
+      "purpose": "detail_link",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "scenarioHints": [
+        "content_discovery"
+      ],
+      "assertionHints": [
+        "url_changed"
+      ],
+      "candidateConfidence": 0.9,
+      "confidenceBasis": "href_and_text_match",
+      "autoScenarioEligible": true,
+      "text": "이마트몰",
+      "group": "unknown",
+      "targetUrl": "https://www.gmarket.co.kr/n/emartmall"
+    },
+    {
+      "nodeId": "node-46",
+      "category": "link",
+      "purpose": "detail_link",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "scenarioHints": [
+        "content_discovery"
+      ],
+      "assertionHints": [
+        "url_changed"
+      ],
+      "candidateConfidence": 0.9,
+      "confidenceBasis": "href_and_text_match",
+      "autoScenarioEligible": true,
+      "text": "스타배송",
+      "group": "unknown",
+      "targetUrl": "https://www.gmarket.co.kr/n/stardelivery"
+    },
+    {
+      "nodeId": "node-133",
+      "category": "button",
+      "purpose": "footer_navigation",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "scenarioHints": [
+        "footer_navigation"
+      ],
+      "assertionHints": [
+        "url_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "판매자서비스",
+      "group": "footer"
+    },
+    {
+      "nodeId": "node-151",
+      "category": "button",
+      "purpose": "footer_navigation",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "scenarioHints": [
+        "footer_navigation"
+      ],
+      "assertionHints": [
+        "url_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "전자상거래법상의 소비자분쟁해결기준",
+      "group": "footer"
+    },
+    {
+      "nodeId": "node-166",
+      "category": "button",
+      "purpose": "footer_navigation",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "scenarioHints": [
+        "footer_navigation"
+      ],
+      "assertionHints": [
+        "url_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "콘텐츠산업 진흥법에 따른 표시",
+      "group": "footer"
+    },
+    {
+      "nodeId": "node-172",
+      "category": "button",
+      "purpose": "footer_navigation",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "scenarioHints": [
+        "footer_navigation"
+      ],
+      "assertionHints": [
+        "url_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "수상·인증 내역",
+      "group": "footer"
+    },
+    {
+      "nodeId": "node-48",
+      "category": "link",
+      "purpose": "external_link",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "scenarioHints": [
+        "external_navigation"
+      ],
+      "assertionHints": [
+        "url_changed"
+      ],
+      "candidateConfidence": 0.88,
+      "confidenceBasis": "href_and_text_match",
+      "autoScenarioEligible": true,
+      "text": "꼭 멤버십",
+      "group": "unknown",
+      "targetUrl": "https://m.gmarket.co.kr/n/showroom/membership"
+    },
+    {
+      "nodeId": "node-59",
+      "category": "link",
+      "purpose": "external_link",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "scenarioHints": [
+        "external_navigation"
+      ],
+      "assertionHints": [
+        "url_changed"
+      ],
+      "candidateConfidence": 0.88,
+      "confidenceBasis": "href_and_text_match",
+      "autoScenarioEligible": true,
+      "text": "고객센터",
+      "group": "unknown",
+      "targetUrl": "https://help.gmarket.co.kr/tcs/Main"
+    }
+  ],
+  "assertionTargets": [],
+  "elements": [
+    {
+      "nodeId": "node-10",
+      "category": "form",
+      "importance": "high",
+      "purpose": "form_submit"
+    },
+    {
+      "nodeId": "node-11",
+      "category": "search",
+      "importance": "high",
+      "purpose": "search_submit"
+    },
+    {
+      "nodeId": "node-13",
+      "category": "input",
+      "importance": "medium",
+      "purpose": "search_input"
+    },
+    {
+      "nodeId": "node-14",
+      "category": "button",
+      "importance": "high",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-25",
+      "category": "button",
+      "importance": "high",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-33",
+      "category": "button",
+      "importance": "high",
+      "text": "전체 카테고리",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-61",
+      "category": "button",
+      "importance": "high",
+      "text": "Global",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-133",
+      "category": "button",
+      "importance": "high",
+      "text": "판매자서비스",
+      "purpose": "footer_navigation"
+    },
+    {
+      "nodeId": "node-21",
+      "category": "login",
+      "importance": "high",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-55",
+      "category": "login",
+      "importance": "high",
+      "text": "로그인",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-57",
+      "category": "login",
+      "importance": "high",
+      "text": "회원가입",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-103",
+      "category": "login",
+      "importance": "high",
+      "text": "가족, 친구, 직원 등에게 비밀번호, 일회용비밀번호생성기(OTP), 공인인증서 등 접근매체 사용을 위임한 경우",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-105",
+      "category": "login",
+      "importance": "high",
+      "text": "인터넷 대중광고 등의 유혹에 빠져 비밀번호, 계좌번호 등 개인정보를 알려준 경우",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-37",
+      "category": "link",
+      "importance": "low",
+      "text": "베스트",
+      "purpose": "detail_link"
+    },
+    {
+      "nodeId": "node-39",
+      "category": "link",
+      "importance": "low",
+      "text": "슈퍼딜",
+      "purpose": "detail_link"
+    },
+    {
+      "nodeId": "node-44",
+      "category": "link",
+      "importance": "low",
+      "text": "이마트몰",
+      "purpose": "detail_link"
+    },
+    {
+      "nodeId": "node-46",
+      "category": "link",
+      "importance": "low",
+      "text": "스타배송",
+      "purpose": "detail_link"
+    },
+    {
+      "nodeId": "node-48",
+      "category": "link",
+      "importance": "low",
+      "text": "꼭 멤버십",
+      "purpose": "external_link"
+    }
+  ],
+  "nextCandidates": [
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/expressshop/home",
+      "reason": "path /n/expressshop/home is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/list?category=200001921&s=8",
+      "reason": "path /n/list is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "http://www.gmarket.co.kr/include/About02.asp",
+      "reason": "path /include/About02.asp is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "http://www.gmarket.co.kr/gmap/gmap_cp.asp",
+      "reason": "path /gmap/gmap_cp.asp is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/gmap/vero_main.asp",
+      "reason": "path /gmap/vero_main.asp is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/search",
+      "reason": "path /n/search is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    }
+  ],
+  "handoffPolicy": {
+    "summaryFirstRequired": true,
+    "directScenarioFromBriefAlone": false,
+    "autoEligibleCandidateCount": 15,
+    "recheckRequiredCandidateCount": 8,
+    "note": "Apply site-summary.json directGenerationAllowed / requiresPageBriefRecheck before consuming this brief. Filter actionCandidates to autoScenarioEligible=true for direct use. Candidates with autoScenarioEligible=false require manual review or summary-level recheck first."
+  },
+  "explorationPolicy": {
+    "dynamicExpansionDuringCrawl": false,
+    "deferredDynamicCheckCount": 0,
+    "note": "Exploration is candidate-discovery only. Dynamic verification (accordions, tabs, modals, dropdowns, carousels) is deferred to the QA execution phase."
+  },
+  "counts": {
+    "totalElements": 23,
+    "briefElements": 18,
+    "actionCandidates": 23,
+    "assertionTargets": 0,
+    "nextCandidates": 6,
+    "interactionBreakdown": {
+      "auth_required_action": 6,
+      "form_interaction": 3,
+      "static_action": 4,
+      "static_navigation": 10
+    }
+  }
+}

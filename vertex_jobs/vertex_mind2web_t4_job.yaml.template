@@ -1,0 +1,42 @@
+workerPoolSpecs:
+  - machineSpec:
+      machineType: n1-standard-8
+      acceleratorType: NVIDIA_TESLA_T4
+      acceleratorCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 200
+    replicaCount: 1
+    containerSpec:
+      imageUri: ${ARTIFACT_REGISTRY_PREFIX}/gemma4-mind2web:latest
+      args:
+        - --model_name_or_path
+        - google/gemma-4-E2B-it
+        - --train_file
+        - gs://${GCS_BUCKET}/mind2web/train.jsonl
+        - --validation_file
+        - gs://${GCS_BUCKET}/mind2web/valid.jsonl
+        - --output_dir
+        - gs://${GCS_BUCKET}/outputs/gemma4-e2b-mind2web-stage1-t4
+        - --learning_rate
+        - "0.0002"
+        - --per_device_train_batch_size
+        - "1"
+        - --gradient_accumulation_steps
+        - "16"
+        - --num_train_epochs
+        - "1"
+        - --logging_steps
+        - "5"
+        - --save_steps
+        - "25"
+        - --eval_steps
+        - "25"
+        - --max_seq_length
+        - "1024"
+        - --use_qlora
+        - "true"
+        - --resume_from_checkpoint
+        - "auto"
+        - --merge_adapter
+        - "false"

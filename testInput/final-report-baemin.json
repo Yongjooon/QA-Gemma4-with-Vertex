@@ -1,0 +1,664 @@
+{
+  "jobId": "2026-04-22T06-29-37-f24f0ab5",
+  "startedAt": "2026-04-22T06:29:37.813Z",
+  "finishedAt": "2026-04-22T06:30:04.171Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://www.baemin.com/",
+    "title": "배달의민족 - 배달팁 무료 배민클럽",
+    "hostname": "www.baemin.com",
+    "normalizedPath": "/",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p001_www_baemin_com_/baseline.png",
+      "baselineAnnotated": "outputs/p001_www_baemin_com_/baseline-annotated.png"
+    }
+  },
+  "regions": [
+    {
+      "regionType": "unknown",
+      "totalNodeCount": 8,
+      "keptElementCount": 1,
+      "elementIds": [
+        "node-105"
+      ]
+    },
+    {
+      "regionType": "main",
+      "totalNodeCount": 53,
+      "keptElementCount": 3,
+      "elementIds": [
+        "node-12",
+        "node-14",
+        "node-16"
+      ]
+    },
+    {
+      "regionType": "nav",
+      "totalNodeCount": 20,
+      "keptElementCount": 20,
+      "note": "Showing 8 of 20 kept elements",
+      "elementIds": [
+        "node-110",
+        "node-111",
+        "node-112",
+        "node-113",
+        "node-114",
+        "node-115",
+        "node-116",
+        "node-117"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-12",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.AppDownloadCTA-styles__PlayStoreCTAButton-sc-6c07d3a9-2.fHDPr"
+        }
+      ],
+      "bbox": {
+        "x": 396,
+        "y": 759,
+        "width": 152,
+        "height": 54
+      },
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-14",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.AppDownloadCTA-styles__PlayStoreCTAButton-sc-6c07d3a9-2.fHDPr"
+        }
+      ],
+      "bbox": {
+        "x": 556,
+        "y": 759,
+        "width": 152,
+        "height": 54
+      },
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-16",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [],
+      "bbox": {
+        "x": 716,
+        "y": 759,
+        "width": 54,
+        "height": 54
+      },
+      "group": "main"
+    },
+    {
+      "id": "node-105",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "라이더 모집"
+        },
+        {
+          "strategy": "css",
+          "value": "a.NavBar-styles__MenuButton-sc-430a1abf-3.fKqvQR"
+        }
+      ],
+      "bbox": {
+        "x": 1429,
+        "y": 37,
+        "width": 96,
+        "height": 22
+      },
+      "text": "라이더 모집",
+      "href": "https://join.baeminconnect.com",
+      "group": "unknown"
+    },
+    {
+      "id": "node-110",
+      "category": "nav",
+      "tag": "nav",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "nav.Pagination-styles__Wrapper-sc-aa0f896b-1.eMVdic"
+        }
+      ],
+      "bbox": {
+        "x": 1492,
+        "y": 452,
+        "width": 32,
+        "height": 176
+      },
+      "group": "nav"
+    },
+    {
+      "id": "node-111",
+      "category": "pagination",
+      "tag": "ul",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "ul.Pagination-styles__DotList-sc-aa0f896b-2.fpJvQg"
+        }
+      ],
+      "bbox": {
+        "x": 1492,
+        "y": 452,
+        "width": 32,
+        "height": 176
+      },
+      "group": "nav"
+    },
+    {
+      "id": "node-112",
+      "category": "pagination",
+      "tag": "li",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "li.Pagination-styles__DotWrapper-sc-aa0f896b-4.kyAOrM"
+        }
+      ],
+      "bbox": {
+        "x": 1492,
+        "y": 452,
+        "width": 32,
+        "height": 16
+      },
+      "group": "nav"
+    },
+    {
+      "id": "node-113",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.gTYlzB"
+        }
+      ],
+      "bbox": {
+        "x": 1504,
+        "y": 458,
+        "width": 20,
+        "height": 4
+      },
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-114",
+      "category": "pagination",
+      "tag": "li",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "li.Pagination-styles__DotWrapper-sc-aa0f896b-4.kyAOqB"
+        }
+      ],
+      "bbox": {
+        "x": 1492,
+        "y": 472,
+        "width": 32,
+        "height": 16
+      },
+      "group": "nav"
+    },
+    {
+      "id": "node-115",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.cOqplE"
+        }
+      ],
+      "bbox": {
+        "x": 1512,
+        "y": 478,
+        "width": 12,
+        "height": 4
+      },
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-116",
+      "category": "pagination",
+      "tag": "li",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "li.Pagination-styles__DotWrapper-sc-aa0f896b-4.kyAOqB"
+        }
+      ],
+      "bbox": {
+        "x": 1492,
+        "y": 492,
+        "width": 32,
+        "height": 16
+      },
+      "group": "nav"
+    },
+    {
+      "id": "node-117",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.cOqplE"
+        }
+      ],
+      "bbox": {
+        "x": 1512,
+        "y": 498,
+        "width": 12,
+        "height": 4
+      },
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-118",
+      "category": "pagination",
+      "tag": "li",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "li.Pagination-styles__DotWrapper-sc-aa0f896b-4.kyAOqB"
+        }
+      ],
+      "bbox": {
+        "x": 1492,
+        "y": 512,
+        "width": 32,
+        "height": 16
+      },
+      "group": "nav"
+    },
+    {
+      "id": "node-119",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.cOqplE"
+        }
+      ],
+      "bbox": {
+        "x": 1512,
+        "y": 518,
+        "width": 12,
+        "height": 4
+      },
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-120",
+      "category": "pagination",
+      "tag": "li",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "li.Pagination-styles__DotWrapper-sc-aa0f896b-4.kyAOqB"
+        }
+      ],
+      "bbox": {
+        "x": 1492,
+        "y": 532,
+        "width": 32,
+        "height": 16
+      },
+      "group": "nav"
+    },
+    {
+      "id": "node-121",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.cOqplE"
+        }
+      ],
+      "bbox": {
+        "x": 1512,
+        "y": 538,
+        "width": 12,
+        "height": 4
+      },
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-122",
+      "category": "pagination",
+      "tag": "li",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "li.Pagination-styles__DotWrapper-sc-aa0f896b-4.kyAOqB"
+        }
+      ],
+      "bbox": {
+        "x": 1492,
+        "y": 552,
+        "width": 32,
+        "height": 16
+      },
+      "group": "nav"
+    },
+    {
+      "id": "node-123",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.cOqplE"
+        }
+      ],
+      "bbox": {
+        "x": 1512,
+        "y": 558,
+        "width": 12,
+        "height": 4
+      },
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-124",
+      "category": "pagination",
+      "tag": "li",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "li.Pagination-styles__DotWrapper-sc-aa0f896b-4.kyAOqB"
+        }
+      ],
+      "bbox": {
+        "x": 1492,
+        "y": 572,
+        "width": 32,
+        "height": 16
+      },
+      "group": "nav"
+    },
+    {
+      "id": "node-125",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.cOqplE"
+        }
+      ],
+      "bbox": {
+        "x": 1512,
+        "y": 578,
+        "width": 12,
+        "height": 4
+      },
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-126",
+      "category": "pagination",
+      "tag": "li",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "li.Pagination-styles__DotWrapper-sc-aa0f896b-4.kyAOqB"
+        }
+      ],
+      "bbox": {
+        "x": 1492,
+        "y": 592,
+        "width": 32,
+        "height": 16
+      },
+      "group": "nav"
+    },
+    {
+      "id": "node-127",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.cOqplE"
+        }
+      ],
+      "bbox": {
+        "x": 1512,
+        "y": 598,
+        "width": 12,
+        "height": 4
+      },
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-128",
+      "category": "pagination",
+      "tag": "li",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "li.Pagination-styles__DotWrapper-sc-aa0f896b-4.kyAOqB"
+        }
+      ],
+      "bbox": {
+        "x": 1492,
+        "y": 612,
+        "width": 32,
+        "height": 16
+      },
+      "group": "nav"
+    },
+    {
+      "id": "node-129",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.cOqplE"
+        }
+      ],
+      "bbox": {
+        "x": 1512,
+        "y": 618,
+        "width": 12,
+        "height": 4
+      },
+      "type": "button",
+      "group": "nav"
+    }
+  ],
+  "triggerResults": [
+    {
+      "triggerId": "trigger-3",
+      "status": "success",
+      "action": "click",
+      "summary": "Detected 8 new node(s) and 3 mutation(s).",
+      "newElementCount": 5,
+      "screenshot": "outputs/p001_www_baemin_com_/trigger-results/trigger-3-annotated.png",
+      "newElements": [
+        {
+          "id": "node-135",
+          "category": "modal",
+          "tag": "div",
+          "bbox": {
+            "x": 0,
+            "y": 382,
+            "width": 1920,
+            "height": 317
+          }
+        },
+        {
+          "id": "node-136",
+          "category": "modal",
+          "tag": "div",
+          "bbox": {
+            "x": 810,
+            "y": 382,
+            "width": 300,
+            "height": 317
+          }
+        },
+        {
+          "id": "node-139",
+          "category": "modal",
+          "tag": "h2",
+          "bbox": {
+            "x": 862,
+            "y": 557,
+            "width": 195,
+            "height": 28
+          },
+          "text": "배달의민족 앱 설치하기"
+        },
+        {
+          "id": "node-140",
+          "category": "modal",
+          "tag": "p",
+          "bbox": {
+            "x": 840,
+            "y": 600,
+            "width": 241,
+            "height": 47
+          },
+          "text": "스마트폰 카메라로 QR을 찍어주세요"
+        },
+        {
+          "id": "node-141",
+          "category": "modal",
+          "tag": "button",
+          "bbox": {
+            "x": 810,
+            "y": 648,
+            "width": 300,
+            "height": 50
+          },
+          "text": "확인"
+        }
+      ]
+    }
+  ],
+  "nextCandidates": [],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 108,
+    "compactElementCount": 24,
+    "droppedNodeCount": 84,
+    "compactRegionCount": 3,
+    "rawTriggerCount": 2,
+    "compactTriggerResultCount": 1,
+    "candidateCount": 0,
+    "estimatedReductionRatio": "78%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.baemin.com/",
+    "requestUrl": "https://www.baemin.com/",
+    "rootHost": "www.baemin.com",
+    "inputPage": {
+      "requestUrl": "https://www.baemin.com/",
+      "finalUrl": "https://www.baemin.com/",
+      "nodeId": "58059143-a0e4-4ab5-8eb3-31785a5ed4aa",
+      "dedupKey": "www.baemin.com/",
+      "normalizedPath": "/",
+      "displayPath": "/",
+      "graphNodeCreated": true
+    },
+    "queueReadyCount": 0,
+    "holdCount": 0,
+    "skippedCount": 0,
+    "graphUpdate": {
+      "inputNodeCreated": true,
+      "candidateNodeCreated": 0,
+      "graphEdgeCreatedCount": 0
+    },
+    "phase1Summary": {
+      "rawNodeCount": 108,
+      "triggerCandidateCount": 2,
+      "triggerExecutedCount": 2,
+      "changedTriggerCount": 2,
+      "navigatedAwayCount": 0,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

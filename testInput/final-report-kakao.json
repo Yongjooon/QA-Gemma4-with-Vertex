@@ -1,0 +1,2000 @@
+{
+  "jobId": "2026-04-22T06-24-51-3e5078ea",
+  "startedAt": "2026-04-22T06:24:51.688Z",
+  "finishedAt": "2026-04-22T06:26:55.602Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://www.kakaocorp.com/page/",
+    "title": "카카오",
+    "hostname": "www.kakaocorp.com",
+    "normalizedPath": "/",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p001_www_kakaocorp_com_/baseline.png",
+      "baselineAnnotated": "outputs/p001_www_kakaocorp_com_/baseline-annotated.png"
+    }
+  },
+  "regions": [
+    {
+      "regionType": "unknown",
+      "totalNodeCount": 3,
+      "keptElementCount": 2,
+      "elementIds": [
+        "node-4",
+        "node-5"
+      ]
+    },
+    {
+      "regionType": "header",
+      "totalNodeCount": 33,
+      "keptElementCount": 3,
+      "elementIds": [
+        "node-37",
+        "node-44",
+        "node-52"
+      ]
+    },
+    {
+      "regionType": "nav",
+      "totalNodeCount": 15,
+      "keptElementCount": 6,
+      "elementIds": [
+        "node-21",
+        "node-24",
+        "node-26",
+        "node-28",
+        "node-30",
+        "node-32"
+      ]
+    },
+    {
+      "regionType": "section",
+      "totalNodeCount": 306,
+      "keptElementCount": 55,
+      "note": "Showing 8 of 55 kept elements",
+      "elementIds": [
+        "node-62",
+        "node-63",
+        "node-64",
+        "node-65",
+        "node-66",
+        "node-91",
+        "node-93",
+        "node-98"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-4",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "본문 바로가기"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": -999,
+        "width": 101,
+        "height": 31
+      },
+      "text": "본문 바로가기",
+      "href": "/page/#mainContent",
+      "group": "unknown"
+    },
+    {
+      "id": "node-5",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "메뉴 바로가기"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": -999,
+        "width": 101,
+        "height": 31
+      },
+      "text": "메뉴 바로가기",
+      "href": "/page/#gnbContentPC",
+      "group": "unknown"
+    },
+    {
+      "id": "node-21",
+      "category": "nav",
+      "tag": "nav",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#gnbContentPC"
+        }
+      ],
+      "bbox": {
+        "x": 623,
+        "y": 28,
+        "width": 675,
+        "height": 37
+      },
+      "group": "nav"
+    },
+    {
+      "id": "node-24",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "소개"
+        },
+        {
+          "strategy": "css",
+          "value": "button.item_menu"
+        }
+      ],
+      "bbox": {
+        "x": 623,
+        "y": 28,
+        "width": 62,
+        "height": 37
+      },
+      "text": "소개",
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-26",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "기술과 서비스"
+        },
+        {
+          "strategy": "css",
+          "value": "button.item_menu"
+        }
+      ],
+      "bbox": {
+        "x": 737,
+        "y": 28,
+        "width": 127,
+        "height": 37
+      },
+      "text": "기술과 서비스",
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-28",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "약속과 책임"
+        },
+        {
+          "strategy": "css",
+          "value": "button.item_menu"
+        }
+      ],
+      "bbox": {
+        "x": 916,
+        "y": 28,
+        "width": 112,
+        "height": 37
+      },
+      "text": "약속과 책임",
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-30",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "소식"
+        },
+        {
+          "strategy": "css",
+          "value": "button.item_menu"
+        }
+      ],
+      "bbox": {
+        "x": 1079,
+        "y": 28,
+        "width": 62,
+        "height": 37
+      },
+      "text": "소식",
+      "type": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-32",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "투자정보"
+        },
+        {
+          "strategy": "css",
+          "value": "a.item_menu"
+        }
+      ],
+      "bbox": {
+        "x": 1194,
+        "y": 28,
+        "width": 104,
+        "height": 37
+      },
+      "text": "투자정보",
+      "href": "/ir/main",
+      "group": "nav"
+    },
+    {
+      "id": "node-37",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.btn_search"
+        }
+      ],
+      "bbox": {
+        "x": 1681,
+        "y": 28,
+        "width": 36,
+        "height": 36
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-44",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.btn_language"
+        }
+      ],
+      "bbox": {
+        "x": 1731,
+        "y": 28,
+        "width": 36,
+        "height": 36
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-52",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.btn_mode"
+        }
+      ],
+      "bbox": {
+        "x": 1780,
+        "y": 28,
+        "width": 36,
+        "height": 36
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-62",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오톡 다운로드"
+        },
+        {
+          "strategy": "css",
+          "value": "a.btn_top.btn_down"
+        }
+      ],
+      "bbox": {
+        "x": 641,
+        "y": 914,
+        "width": 142,
+        "height": 32
+      },
+      "text": "카카오톡 다운로드",
+      "href": "https://www.kakaocorp.com/page/service/service/KakaoTalk?lang=KOR&tab=all",
+      "group": "section"
+    },
+    {
+      "id": "node-63",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "#Kanana"
+        },
+        {
+          "strategy": "css",
+          "value": "a.btn_top.btn_tag"
+        }
+      ],
+      "bbox": {
+        "x": 790,
+        "y": 914,
+        "width": 80,
+        "height": 32
+      },
+      "text": "#Kanana",
+      "href": "https://www.kakaocorp.com/page/?searchKeyword=Kanana&searchPage=1",
+      "group": "section"
+    },
+    {
+      "id": "node-64",
+      "category": "form",
+      "tag": "form",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "form.wrap_form"
+        }
+      ],
+      "bbox": {
+        "x": 623,
+        "y": 963,
+        "width": 674,
+        "height": 67
+      },
+      "group": "section"
+    },
+    {
+      "id": "node-65",
+      "category": "input",
+      "tag": "input",
+      "actionType": "fill",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#inpSearchEtc"
+        }
+      ],
+      "bbox": {
+        "x": 680,
+        "y": 982,
+        "width": 560,
+        "height": 27
+      },
+      "type": "text",
+      "group": "section"
+    },
+    {
+      "id": "node-66",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.btn_close"
+        }
+      ],
+      "bbox": {
+        "x": 1246,
+        "y": 982,
+        "width": 28,
+        "height": 28
+      },
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-91",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.slick-arrow.slick-prev"
+        }
+      ],
+      "bbox": {
+        "x": 77,
+        "y": 562,
+        "width": 269,
+        "height": 48
+      },
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-93",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.slick-arrow.slick-next"
+        }
+      ],
+      "bbox": {
+        "x": 1574,
+        "y": 562,
+        "width": 269,
+        "height": 48
+      },
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-98",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "자세히 보기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_banner"
+        }
+      ],
+      "bbox": {
+        "x": 895,
+        "y": 642,
+        "width": 130,
+        "height": 50
+      },
+      "text": "자세히 보기",
+      "href": "https://www.kakaocorp.com/page/presskit/press-release",
+      "group": "section"
+    },
+    {
+      "id": "node-99",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.btn_toggle"
+        }
+      ],
+      "bbox": {
+        "x": 1795,
+        "y": 912,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-126",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.title_cont"
+        }
+      ],
+      "bbox": {
+        "x": 104,
+        "y": 7588,
+        "width": 1712,
+        "height": 140
+      },
+      "text": "카카오의 다양한 모습 바로가기",
+      "group": "section"
+    },
+    {
+      "id": "node-146",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.title_cont"
+        }
+      ],
+      "bbox": {
+        "x": 104,
+        "y": 9055,
+        "width": 1712,
+        "height": 140
+      },
+      "text": "더 나은 세상을 만드는 카카오 서비스",
+      "group": "section"
+    },
+    {
+      "id": "node-201",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.slick-arrow.slick-prev"
+        }
+      ],
+      "bbox": {
+        "x": 1710,
+        "y": 9147,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-202",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.slick-arrow.slick-next"
+        }
+      ],
+      "bbox": {
+        "x": 1768,
+        "y": 9147,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-209",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 104,
+        "y": 9916,
+        "width": 141,
+        "height": 36
+      },
+      "text": "오늘의 카카오",
+      "group": "section"
+    },
+    {
+      "id": "node-213",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오톡 공식 다운로드"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 104,
+        "y": 9974,
+        "width": 146,
+        "height": 20
+      },
+      "text": "카카오톡 공식 다운로드",
+      "href": "https://www.kakaocorp.com/page/service/service/KakaoTalk",
+      "group": "section"
+    },
+    {
+      "id": "node-217",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오톡백업"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 104,
+        "y": 10007,
+        "width": 89,
+        "height": 20
+      },
+      "text": "카카오톡백업",
+      "href": "https://cs.kakao.com/helps?service=8&category=227&device=1&locale=KOREAN&articleId=1073183910&controllerName=help&actionName=mobileviewpage&accountLoginUrl=https%3A%2F%2Faccounts.kakao.com%2F&without_layout=false",
+      "group": "section"
+    },
+    {
+      "id": "node-222",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오 이모티콘샵"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 104,
+        "y": 10040,
+        "width": 118,
+        "height": 20
+      },
+      "text": "카카오 이모티콘샵",
+      "href": "https://www.kakaocorp.com/page/service/service/KakaoEmoticon",
+      "group": "section"
+    },
+    {
+      "id": "node-227",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오맵"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 104,
+        "y": 10073,
+        "width": 64,
+        "height": 20
+      },
+      "text": "카카오맵",
+      "href": "https://www.kakaocorp.com/page/service/service/KakaoMap",
+      "group": "section"
+    },
+    {
+      "id": "node-232",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "지속가능성"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 104,
+        "y": 10106,
+        "width": 76,
+        "height": 20
+      },
+      "text": "지속가능성",
+      "href": "https://www.kakaocorp.com/page/responsible/esg",
+      "group": "section"
+    },
+    {
+      "id": "node-241",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "커뮤니케이션"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 392,
+        "y": 10015,
+        "width": 76,
+        "height": 20
+      },
+      "text": "커뮤니케이션",
+      "href": "https://www.kakaocorp.com/page/service/service?tab=communication",
+      "group": "section"
+    },
+    {
+      "id": "node-243",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "일상편의"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 392,
+        "y": 10048,
+        "width": 51,
+        "height": 20
+      },
+      "text": "일상편의",
+      "href": "https://www.kakaocorp.com/page/service/service?tab=lifestyle",
+      "group": "section"
+    },
+    {
+      "id": "node-245",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "비즈니스"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 392,
+        "y": 10081,
+        "width": 51,
+        "height": 20
+      },
+      "text": "비즈니스",
+      "href": "https://www.kakaocorp.com/page/service/service?tab=business",
+      "group": "section"
+    },
+    {
+      "id": "node-247",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "쇼핑"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 392,
+        "y": 10114,
+        "width": 25,
+        "height": 20
+      },
+      "text": "쇼핑",
+      "href": "https://www.kakaocorp.com/page/service/service?tab=Shopping",
+      "group": "section"
+    },
+    {
+      "id": "node-249",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "엔터테인먼트"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 392,
+        "y": 10147,
+        "width": 76,
+        "height": 20
+      },
+      "text": "엔터테인먼트",
+      "href": "https://www.kakaocorp.com/page/service/service?tab=entertainment",
+      "group": "section"
+    },
+    {
+      "id": "node-251",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "임팩트"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 392,
+        "y": 10180,
+        "width": 38,
+        "height": 20
+      },
+      "text": "임팩트",
+      "href": "https://www.kakaocorp.com/page/service/service?tab=socal_impact",
+      "group": "section"
+    },
+    {
+      "id": "node-259",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오페이"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 680,
+        "y": 10048,
+        "width": 76,
+        "height": 20
+      },
+      "text": "카카오페이",
+      "href": "https://www.kakaopay.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-264",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오뱅크"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 680,
+        "y": 10081,
+        "width": 76,
+        "height": 20
+      },
+      "text": "카카오뱅크",
+      "href": "https://www.kakaobank.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-269",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오모빌리티"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 680,
+        "y": 10114,
+        "width": 102,
+        "height": 20
+      },
+      "text": "카카오모빌리티",
+      "href": "https://www.kakaomobility.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-274",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오스타일"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 680,
+        "y": 10147,
+        "width": 89,
+        "height": 20
+      },
+      "text": "카카오스타일",
+      "href": "https://kakaostyle.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-279",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오엔터테인먼트"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 680,
+        "y": 10180,
+        "width": 127,
+        "height": 20
+      },
+      "text": "카카오엔터테인먼트",
+      "href": "https://kakaoent.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-284",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "axz"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 680,
+        "y": 10212,
+        "width": 36,
+        "height": 20
+      },
+      "text": "axz",
+      "href": "https://career.axzcorp.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-292",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오게임즈"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 968,
+        "y": 10015,
+        "width": 89,
+        "height": 20
+      },
+      "text": "카카오게임즈",
+      "href": "https://www.kakaogamescorp.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-297",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오픽코마"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 968,
+        "y": 10048,
+        "width": 89,
+        "height": 20
+      },
+      "text": "카카오픽코마",
+      "href": "https://www.kakaopiccoma.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-302",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오엔터프라이즈"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 968,
+        "y": 10081,
+        "width": 127,
+        "height": 20
+      },
+      "text": "카카오엔터프라이즈",
+      "href": "https://www.kakaoenterprise.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-307",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오헬스케어"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 968,
+        "y": 10114,
+        "width": 102,
+        "height": 20
+      },
+      "text": "카카오헬스케어",
+      "href": "https://kakaohealthcare.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-312",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오벤처스"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 968,
+        "y": 10147,
+        "width": 89,
+        "height": 20
+      },
+      "text": "카카오벤처스",
+      "href": "https://www.kakao.vc/",
+      "group": "section"
+    },
+    {
+      "id": "node-317",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오인베스트먼트"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 968,
+        "y": 10180,
+        "width": 127,
+        "height": 20
+      },
+      "text": "카카오인베스트먼트",
+      "href": "http://kakaoinvestment.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-322",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "링키지랩"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 968,
+        "y": 10212,
+        "width": 64,
+        "height": 20
+      },
+      "text": "링키지랩",
+      "href": "https://www.linkagelab.co.kr/",
+      "group": "section"
+    },
+    {
+      "id": "node-331",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "기업지배구조"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 1256,
+        "y": 10015,
+        "width": 89,
+        "height": 20
+      },
+      "text": "기업지배구조",
+      "href": "https://www.kakaocorp.com/ir/managementInformation/shareholderComposition",
+      "group": "section"
+    },
+    {
+      "id": "node-336",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "주가정보"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 1256,
+        "y": 10048,
+        "width": 64,
+        "height": 20
+      },
+      "text": "주가정보",
+      "href": "https://www.kakaocorp.com/ir/stockInformation",
+      "group": "section"
+    },
+    {
+      "id": "node-341",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "재무정보"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 1256,
+        "y": 10081,
+        "width": 64,
+        "height": 20
+      },
+      "text": "재무정보",
+      "href": "https://www.kakaocorp.com/ir/financialInformation/consolidatedFinancialStatements",
+      "group": "section"
+    },
+    {
+      "id": "node-346",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "IR행사"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 1256,
+        "y": 10114,
+        "width": 52,
+        "height": 20
+      },
+      "text": "IR행사",
+      "href": "https://www.kakaocorp.com/ir/referenceRoom/earningsAnnouncement",
+      "group": "section"
+    },
+    {
+      "id": "node-351",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "공시정보"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 1256,
+        "y": 10147,
+        "width": 64,
+        "height": 20
+      },
+      "text": "공시정보",
+      "href": "https://www.kakaocorp.com/ir/disclosureInformation",
+      "group": "section"
+    },
+    {
+      "id": "node-356",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "공고"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 1256,
+        "y": 10180,
+        "width": 38,
+        "height": 20
+      },
+      "text": "공고",
+      "href": "https://www.kakaocorp.com/ir/noticeList",
+      "group": "section"
+    },
+    {
+      "id": "node-365",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오계정"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 1544,
+        "y": 10015,
+        "width": 76,
+        "height": 20
+      },
+      "text": "카카오계정",
+      "href": "https://accounts.kakao.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-370",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오 프라이버시"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 1544,
+        "y": 10048,
+        "width": 118,
+        "height": 20
+      },
+      "text": "카카오 프라이버시",
+      "href": "https://privacy.kakao.com/main?lang=ko",
+      "group": "section"
+    },
+    {
+      "id": "node-375",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카카오 고객센터"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 1544,
+        "y": 10081,
+        "width": 105,
+        "height": 20
+      },
+      "text": "카카오 고객센터",
+      "href": "https://cs.kakao.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-380",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "커머스 고객센터"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 1544,
+        "y": 10114,
+        "width": 105,
+        "height": 20
+      },
+      "text": "커머스 고객센터",
+      "href": "https://ccs.kakao.com/",
+      "group": "section"
+    },
+    {
+      "id": "node-385",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "인재영입"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 1544,
+        "y": 10147,
+        "width": 64,
+        "height": 20
+      },
+      "text": "인재영입",
+      "href": "https://careers.kakao.com/index",
+      "group": "section"
+    },
+    {
+      "id": "node-392",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "이용약관"
+        },
+        {
+          "strategy": "text",
+          "value": "이용약관"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_info"
+        }
+      ],
+      "bbox": {
+        "x": 104,
+        "y": 10356,
+        "width": 56,
+        "height": 18
+      },
+      "text": "이용약관",
+      "href": "javascript;",
+      "role": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-401",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "개인정보처리방침"
+        },
+        {
+          "strategy": "text",
+          "value": "개인정보처리방침"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_info.link_emph"
+        }
+      ],
+      "bbox": {
+        "x": 298,
+        "y": 10356,
+        "width": 100,
+        "height": 18
+      },
+      "text": "개인정보처리방침",
+      "href": "javascript;",
+      "role": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-407",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "운영정책 및 제안"
+        },
+        {
+          "strategy": "text",
+          "value": "운영정책 및 제안"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_info"
+        }
+      ],
+      "bbox": {
+        "x": 422,
+        "y": 10356,
+        "width": 94,
+        "height": 18
+      },
+      "text": "운영정책 및 제안",
+      "href": "javascript;",
+      "role": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-425",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "공지사항"
+        },
+        {
+          "strategy": "text",
+          "value": "공지사항"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_info"
+        }
+      ],
+      "bbox": {
+        "x": 931,
+        "y": 10356,
+        "width": 56,
+        "height": 18
+      },
+      "text": "공지사항",
+      "href": "javascript;",
+      "role": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-438",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "관련사이트"
+        },
+        {
+          "strategy": "text",
+          "value": "관련사이트"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 1608,
+        "y": 10355,
+        "width": 208,
+        "height": 40
+      },
+      "text": "관련사이트",
+      "href": "javascript;",
+      "role": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-441",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "Kakao Corp."
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 118,
+        "y": 10401,
+        "width": 80,
+        "height": 19
+      },
+      "text": "Kakao Corp.",
+      "href": "https://www.kakaocorp.com/page",
+      "group": "section"
+    }
+  ],
+  "triggerResults": [
+    {
+      "triggerId": "trigger-1",
+      "status": "navigated_to_in_scope_page",
+      "action": "click",
+      "summary": "trigger led to another in-scope page",
+      "newElementCount": 0,
+      "navigationDetected": true,
+      "navigatedToUrl": "https://www.kakaocorp.com/page/"
+    },
+    {
+      "triggerId": "trigger-5",
+      "status": "navigated_to_in_scope_page",
+      "action": "click",
+      "summary": "trigger led to another in-scope page",
+      "newElementCount": 0,
+      "navigationDetected": true,
+      "navigatedToUrl": "https://www.kakaocorp.com/page/"
+    },
+    {
+      "triggerId": "trigger-6",
+      "status": "navigated_to_in_scope_page",
+      "action": "click",
+      "summary": "trigger led to another in-scope page",
+      "newElementCount": 0,
+      "navigationDetected": true,
+      "navigatedToUrl": "https://www.kakaocorp.com/page/"
+    },
+    {
+      "triggerId": "trigger-9",
+      "status": "navigated_to_in_scope_page",
+      "action": "click",
+      "summary": "trigger led to another in-scope page",
+      "newElementCount": 0,
+      "navigationDetected": true,
+      "navigatedToUrl": "https://www.kakaocorp.com/page/"
+    },
+    {
+      "triggerId": "trigger-10",
+      "status": "navigated_to_in_scope_page",
+      "action": "click",
+      "summary": "trigger led to another in-scope page",
+      "newElementCount": 0,
+      "navigationDetected": true,
+      "navigatedToUrl": "https://www.kakaocorp.com/page/"
+    },
+    {
+      "triggerId": "trigger-11",
+      "status": "navigated_to_in_scope_page",
+      "action": "click",
+      "summary": "trigger led to another in-scope page",
+      "newElementCount": 0,
+      "navigationDetected": true,
+      "navigatedToUrl": "https://www.kakaocorp.com/page/?lang=ENG&tab=all"
+    },
+    {
+      "triggerId": "trigger-12",
+      "status": "navigated_to_in_scope_page",
+      "action": "click",
+      "summary": "trigger led to another in-scope page",
+      "newElementCount": 0,
+      "navigationDetected": true,
+      "navigatedToUrl": "https://www.kakaocorp.com/page/"
+    },
+    {
+      "triggerId": "trigger-18",
+      "status": "navigated_to_in_scope_page",
+      "action": "click",
+      "summary": "trigger led to another in-scope page",
+      "newElementCount": 0,
+      "navigationDetected": true,
+      "navigatedToUrl": "https://www.kakaocorp.com/page/"
+    }
+  ],
+  "nextCandidates": [
+    {
+      "url": "https://www.kakaocorp.com/page/",
+      "normalizedPath": "/page",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/about/culture",
+      "normalizedPath": "/page/about/culture",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/about/subsidiaryCompany",
+      "normalizedPath": "/page/about/subsidiaryCompany",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/about/milestones",
+      "normalizedPath": "/page/about/milestones",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/service/tech/ai",
+      "normalizedPath": "/page/service/tech/ai",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/service/tech?tab=kakao_tech_intro",
+      "normalizedPath": "/page/service/tech",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/service/service?tab=communication",
+      "normalizedPath": "/page/service/service",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/detail/11711",
+      "normalizedPath": "/page/detail/{id}",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/responsible/esg",
+      "normalizedPath": "/page/responsible/esg",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/responsible/dangol",
+      "normalizedPath": "/page/responsible/dangol",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/responsible/activegreen",
+      "normalizedPath": "/page/responsible/activegreen",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/responsible/policy",
+      "normalizedPath": "/page/responsible/policy",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/responsible/socialValue",
+      "normalizedPath": "/page/responsible/socialValue",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/presskit/press-release",
+      "normalizedPath": "/page/presskit/press-release",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/presskit/media-kit",
+      "normalizedPath": "/page/presskit/media-kit",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/story/kakao-story",
+      "normalizedPath": "/page/story/kakao-story",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/story/group-story",
+      "normalizedPath": "/page/story/group-story",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/ir/main",
+      "normalizedPath": "/ir/main",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/javascript;",
+      "normalizedPath": "/page/javascript;",
+      "decision": "hold_unreachable",
+      "reason": "held because pre-flight failed: HEAD 404",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.kakaocorp.com/page/service/service/KakaoTalk?lang=KOR&tab=all",
+      "normalizedPath": "/page/service/service/KakaoTalk",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 360,
+    "compactElementCount": 66,
+    "droppedNodeCount": 294,
+    "compactRegionCount": 4,
+    "rawTriggerCount": 8,
+    "compactTriggerResultCount": 8,
+    "candidateCount": 20,
+    "estimatedReductionRatio": "82%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.kakaocorp.com/",
+    "requestUrl": "https://www.kakaocorp.com/",
+    "rootHost": "www.kakaocorp.com",
+    "inputPage": {
+      "requestUrl": "https://www.kakaocorp.com/",
+      "finalUrl": "https://www.kakaocorp.com/page/",
+      "nodeId": "33f6325f-2165-4cd2-bd86-9ec3fe8450a5",
+      "dedupKey": "www.kakaocorp.com/",
+      "normalizedPath": "/",
+      "displayPath": "/",
+      "graphNodeCreated": true
+    },
+    "queueReadyCount": 19,
+    "holdCount": 1,
+    "skippedCount": 0,
+    "graphUpdate": {
+      "inputNodeCreated": true,
+      "candidateNodeCreated": 20,
+      "graphEdgeCreatedCount": 20
+    },
+    "phase1Summary": {
+      "rawNodeCount": 360,
+      "triggerCandidateCount": 8,
+      "triggerExecutedCount": 0,
+      "changedTriggerCount": 0,
+      "navigatedAwayCount": 8,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

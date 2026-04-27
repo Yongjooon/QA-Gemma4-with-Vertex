@@ -1,0 +1,533 @@
+{
+  "jobId": "2026-04-24T03-52-12-4250617b",
+  "startedAt": "2026-04-24T03:53:20.171Z",
+  "finishedAt": "2026-04-24T03:53:26.230Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://www.gmarket.co.kr/e/accessibility/screenreader",
+    "title": "매뉴얼 소개 - G마켓 스크린리더 매뉴얼",
+    "hostname": "www.gmarket.co.kr",
+    "normalizedPath": "/e/accessibility/screenreader",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p014_www_gmarket_co_kr_e_accessibility_screenreader/baseline.png",
+      "baselineAnnotated": "outputs/p014_www_gmarket_co_kr_e_accessibility_screenreader/baseline-annotated.png"
+    }
+  },
+  "pageReadiness": {
+    "introOverlay": {
+      "present": false
+    },
+    "requiresWaitBeforeAssertions": false
+  },
+  "regions": [
+    {
+      "regionType": "header",
+      "totalNodeCount": 4,
+      "keptElementCount": 2,
+      "elementIds": [
+        "node-4",
+        "node-5"
+      ]
+    },
+    {
+      "regionType": "nav",
+      "totalNodeCount": 12,
+      "keptElementCount": 3,
+      "elementIds": [
+        "node-6",
+        "node-7",
+        "node-10"
+      ]
+    },
+    {
+      "regionType": "section",
+      "totalNodeCount": 85,
+      "keptElementCount": 11,
+      "note": "Showing 8 of 11 kept elements",
+      "elementIds": [
+        "node-21",
+        "node-24",
+        "node-42",
+        "node-49",
+        "node-51",
+        "node-52",
+        "node-54",
+        "node-101"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-4",
+      "category": "heading",
+      "tag": "h1",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h1.text__heading1"
+        }
+      ],
+      "bbox": {
+        "x": 376,
+        "y": 45,
+        "width": 289,
+        "height": 30
+      },
+      "purpose": "global_nav",
+      "text": "G마켓 스크린리더 매뉴얼",
+      "group": "header"
+    },
+    {
+      "id": "node-5",
+      "category": "checkbox",
+      "tag": "button",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#themeToggle"
+        }
+      ],
+      "bbox": {
+        "x": 1504,
+        "y": 40,
+        "width": 40,
+        "height": 40
+      },
+      "purpose": "global_nav",
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-6",
+      "category": "nav",
+      "tag": "nav",
+      "actionType": "navigate",
+      "importance": "medium",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#sticky-nav"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": 90,
+        "width": 1920,
+        "height": 80
+      },
+      "purpose": "global_nav",
+      "group": "nav"
+    },
+    {
+      "id": "node-7",
+      "category": "nav",
+      "tag": "div",
+      "actionType": "navigate",
+      "importance": "medium",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#scroll-navigation"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 90,
+        "width": 1200,
+        "height": 80
+      },
+      "purpose": "global_nav",
+      "group": "nav"
+    },
+    {
+      "id": "node-10",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "회원가입"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__navigation"
+        }
+      ],
+      "bbox": {
+        "x": 503,
+        "y": 108,
+        "width": 106,
+        "height": 44
+      },
+      "purpose": "auth_entry",
+      "text": "회원가입",
+      "href": "screenreader/signup",
+      "group": "nav"
+    },
+    {
+      "id": "node-21",
+      "category": "heading",
+      "tag": "h1",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h1.text__heading1"
+        }
+      ],
+      "bbox": {
+        "x": 376,
+        "y": 210,
+        "width": 1168,
+        "height": 28
+      },
+      "text": "스크린리더 사용자를 위한",
+      "group": "section"
+    },
+    {
+      "id": "node-24",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.text__heading2-l"
+        }
+      ],
+      "bbox": {
+        "x": 417,
+        "y": 293,
+        "width": 1086,
+        "height": 24
+      },
+      "text": "목차",
+      "group": "section"
+    },
+    {
+      "id": "node-42",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.text__heading2"
+        }
+      ],
+      "bbox": {
+        "x": 376,
+        "y": 502,
+        "width": 1168,
+        "height": 54
+      },
+      "text": "1. 들어가기 전에",
+      "group": "section"
+    },
+    {
+      "id": "node-49",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "고객센터"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link"
+        }
+      ],
+      "bbox": {
+        "x": 792,
+        "y": 702,
+        "width": 48,
+        "height": 16
+      },
+      "purpose": "external_link",
+      "text": "고객센터",
+      "href": "https://help.gmarket.co.kr/tcs/Main",
+      "group": "section"
+    },
+    {
+      "id": "node-51",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.text__heading2"
+        }
+      ],
+      "bbox": {
+        "x": 376,
+        "y": 732,
+        "width": 1168,
+        "height": 54
+      },
+      "text": "2. 스크린 리더",
+      "group": "section"
+    },
+    {
+      "id": "node-52",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.text__heading3"
+        }
+      ],
+      "bbox": {
+        "x": 376,
+        "y": 798,
+        "width": 1168,
+        "height": 20
+      },
+      "text": "스크린 리더란?",
+      "group": "section"
+    },
+    {
+      "id": "node-54",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.text__heading2"
+        }
+      ],
+      "bbox": {
+        "x": 376,
+        "y": 850,
+        "width": 1168,
+        "height": 54
+      },
+      "text": "3. 주요 스크린 리더 비교",
+      "group": "section"
+    },
+    {
+      "id": "node-101",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.text__heading2"
+        }
+      ],
+      "bbox": {
+        "x": 376,
+        "y": 1204,
+        "width": 1168,
+        "height": 54
+      },
+      "text": "4. 운영체제별 스크린 리더 지원",
+      "group": "section"
+    },
+    {
+      "id": "node-102",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.text__heading3"
+        }
+      ],
+      "bbox": {
+        "x": 376,
+        "y": 1270,
+        "width": 1168,
+        "height": 20
+      },
+      "text": "데스크톱 운영체제",
+      "group": "section"
+    },
+    {
+      "id": "node-106",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.text__heading3"
+        }
+      ],
+      "bbox": {
+        "x": 376,
+        "y": 1362,
+        "width": 1168,
+        "height": 20
+      },
+      "text": "모바일 운영체제",
+      "group": "section"
+    },
+    {
+      "id": "node-110",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.text__heading2"
+        }
+      ],
+      "bbox": {
+        "x": 376,
+        "y": 1454,
+        "width": 1168,
+        "height": 54
+      },
+      "text": "5. 접근성에 대한 인식 변화",
+      "group": "section"
+    }
+  ],
+  "triggerResults": [],
+  "nextCandidates": [
+    {
+      "url": "https://www.gmarket.co.kr/e/accessibility/screenreader/signup",
+      "normalizedPath": "/e/accessibility/screenreader/signup",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/e/accessibility/screenreader/explore",
+      "normalizedPath": "/e/accessibility/screenreader/explore",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/e/accessibility/screenreader/search",
+      "normalizedPath": "/e/accessibility/screenreader/search",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/e/accessibility/screenreader/product",
+      "normalizedPath": "/e/accessibility/screenreader/product",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/e/accessibility/screenreader/emart",
+      "normalizedPath": "/e/accessibility/screenreader/emart",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/e/accessibility/screenreader/address",
+      "normalizedPath": "/e/accessibility/screenreader/address",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/e/accessibility/screenreader/cart",
+      "normalizedPath": "/e/accessibility/screenreader/cart",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/e/accessibility/screenreader/order",
+      "normalizedPath": "/e/accessibility/screenreader/order",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 106,
+    "compactElementCount": 16,
+    "droppedNodeCount": 90,
+    "compactRegionCount": 3,
+    "rawTriggerCount": 0,
+    "compactTriggerResultCount": 0,
+    "candidateCount": 8,
+    "estimatedReductionRatio": "85%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.gmarket.co.kr/",
+    "requestUrl": "https://www.gmarket.co.kr/e/accessibility/screenreader",
+    "rootHost": "www.gmarket.co.kr",
+    "inputPage": {
+      "requestUrl": "https://www.gmarket.co.kr/e/accessibility/screenreader",
+      "finalUrl": "https://www.gmarket.co.kr/e/accessibility/screenreader",
+      "nodeId": "d70d2bdf-198d-4137-980f-9d42c147b074",
+      "dedupKey": "www.gmarket.co.kr/e/accessibility/screenreader",
+      "normalizedPath": "/e/accessibility/screenreader",
+      "displayPath": "/e/accessibility/screenreader",
+      "graphNodeCreated": false
+    },
+    "queueReadyCount": 8,
+    "holdCount": 0,
+    "skippedCount": 1,
+    "graphUpdate": {
+      "inputNodeCreated": false,
+      "candidateNodeCreated": 8,
+      "graphEdgeCreatedCount": 8
+    },
+    "phase1Summary": {
+      "rawNodeCount": 106,
+      "triggerCandidateCount": 0,
+      "triggerExecutedCount": 0,
+      "changedTriggerCount": 0,
+      "navigatedAwayCount": 0,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

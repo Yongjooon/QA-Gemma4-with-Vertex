@@ -1,0 +1,1214 @@
+{
+  "jobId": "2026-04-22T06-35-42-36f4d557",
+  "startedAt": "2026-04-22T06:35:42.721Z",
+  "finishedAt": "2026-04-22T06:37:37.712Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://nol.yanolja.com/?headerState=FOLD",
+    "title": "NOL | 전세계 숙소, 항공, 레저, 공연 특가",
+    "hostname": "nol.yanolja.com",
+    "normalizedPath": "/",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p001_nol_yanolja_com_/baseline.png",
+      "baselineAnnotated": "outputs/p001_nol_yanolja_com_/baseline-annotated.png"
+    }
+  },
+  "regions": [
+    {
+      "regionType": "header",
+      "totalNodeCount": 27,
+      "keptElementCount": 8,
+      "elementIds": [
+        "node-5",
+        "node-8",
+        "node-13",
+        "node-16",
+        "node-18",
+        "node-23",
+        "node-28",
+        "node-33"
+      ]
+    },
+    {
+      "regionType": "unknown",
+      "totalNodeCount": 574,
+      "keptElementCount": 28,
+      "note": "Showing 8 of 28 kept elements",
+      "elementIds": [
+        "node-47",
+        "node-146",
+        "node-150",
+        "node-156",
+        "node-163",
+        "node-182",
+        "node-187",
+        "node-192"
+      ]
+    },
+    {
+      "regionType": "section",
+      "totalNodeCount": 71,
+      "keptElementCount": 7,
+      "elementIds": [
+        "node-686",
+        "node-687",
+        "node-735",
+        "node-736",
+        "node-742",
+        "node-746",
+        "node-1329"
+      ]
+    },
+    {
+      "regionType": "footer",
+      "totalNodeCount": 65,
+      "keptElementCount": 2,
+      "elementIds": [
+        "node-1340",
+        "node-1392"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-5",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 290,
+        "y": 22,
+        "width": 56,
+        "height": 56
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-8",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.h-\\[100px\\].w-\\[98px\\]"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 0,
+        "width": 98,
+        "height": 100
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-13",
+      "category": "button",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.flex.w-full"
+        }
+      ],
+      "bbox": {
+        "x": 488,
+        "y": 21,
+        "width": 664,
+        "height": 58
+      },
+      "role": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-16",
+      "category": "search",
+      "tag": "input",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "input.w-full.bg-transparent"
+        }
+      ],
+      "bbox": {
+        "x": 546,
+        "y": 39,
+        "width": 582,
+        "height": 22
+      },
+      "type": "search",
+      "group": "header"
+    },
+    {
+      "id": "node-18",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.relative.no-underline"
+        }
+      ],
+      "bbox": {
+        "x": 1298,
+        "y": 8,
+        "width": 80,
+        "height": 72
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-23",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.relative.no-underline"
+        }
+      ],
+      "bbox": {
+        "x": 1380,
+        "y": 8,
+        "width": 80,
+        "height": 72
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-28",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.relative.no-underline"
+        }
+      ],
+      "bbox": {
+        "x": 1461,
+        "y": 8,
+        "width": 80,
+        "height": 72
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-33",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.relative.no-underline"
+        }
+      ],
+      "bbox": {
+        "x": 1542,
+        "y": 8,
+        "width": 80,
+        "height": 72
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-47",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.mr-32.mt-\\[15\\.5px\\]"
+        }
+      ],
+      "bbox": {
+        "x": 348,
+        "y": 316,
+        "width": 70,
+        "height": 70
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-146",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 276,
+        "y": 690,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-150",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 1596,
+        "y": 690,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-156",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.relative.flex"
+        }
+      ],
+      "bbox": {
+        "x": 710,
+        "y": 870,
+        "width": 32,
+        "height": 32
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-163",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.shrink-0.hover-never\\:\\[\\&\\>div\\]\\:bg-fill-neutral-weak1"
+        }
+      ],
+      "bbox": {
+        "x": 1138,
+        "y": 873,
+        "width": 72,
+        "height": 26
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-182",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.justify-center.align-middle"
+        }
+      ],
+      "bbox": {
+        "x": 326,
+        "y": 1079,
+        "width": 59,
+        "height": 40
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-187",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.justify-center.align-middle"
+        }
+      ],
+      "bbox": {
+        "x": 410,
+        "y": 1079,
+        "width": 59,
+        "height": 40
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-192",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.justify-center.align-middle"
+        }
+      ],
+      "bbox": {
+        "x": 494,
+        "y": 1079,
+        "width": 79,
+        "height": 40
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-335",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 276,
+        "y": 1510,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-339",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 1596,
+        "y": 1510,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-476",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 276,
+        "y": 2112,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-480",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 1596,
+        "y": 2112,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-484",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.items-center.justify-center"
+        }
+      ],
+      "bbox": {
+        "x": 576,
+        "y": 2340,
+        "width": 768,
+        "height": 52
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-659",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 276,
+        "y": 2750,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-663",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 1596,
+        "y": 2750,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-667",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.items-center.justify-center"
+        }
+      ],
+      "bbox": {
+        "x": 576,
+        "y": 3045,
+        "width": 768,
+        "height": 52
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-686",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.text-colors-white.typography-headline-32-bold-line-clamp-2"
+        }
+      ],
+      "bbox": {
+        "x": 357,
+        "y": 3234,
+        "width": 336,
+        "height": 76
+      },
+      "text": "5월 황금연휴 가족여행 추천 호텔",
+      "group": "section"
+    },
+    {
+      "id": "node-687",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 357,
+        "y": 3518,
+        "width": 127,
+        "height": 52
+      },
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-735",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.text-colors-white.typography-headline-32-bold-line-clamp-2"
+        }
+      ],
+      "bbox": {
+        "x": 1675,
+        "y": 3234,
+        "width": 336,
+        "height": 38
+      },
+      "text": "추천! 동남아 인기숙소",
+      "group": "section"
+    },
+    {
+      "id": "node-736",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 1675,
+        "y": 3518,
+        "width": 127,
+        "height": 52
+      },
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-742",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 276,
+        "y": 3378,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-746",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 1596,
+        "y": 3378,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-831",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.items-center.justify-center"
+        }
+      ],
+      "bbox": {
+        "x": 576,
+        "y": 4197,
+        "width": 768,
+        "height": 52
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-868",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 276,
+        "y": 4601,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-872",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 1596,
+        "y": 4601,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-969",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 276,
+        "y": 5262,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-973",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 1596,
+        "y": 5262,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-1071",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 276,
+        "y": 5970,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-1075",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 1596,
+        "y": 5970,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-1164",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 276,
+        "y": 6678,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-1168",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 1596,
+        "y": 6678,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-1255",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 276,
+        "y": 7386,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-1259",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 1596,
+        "y": 7386,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-1329",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.items-center.justify-center"
+        }
+      ],
+      "bbox": {
+        "x": 576,
+        "y": 8775,
+        "width": 768,
+        "height": 52
+      },
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-1340",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.flex.h-full"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 8892,
+        "width": 328,
+        "height": 32
+      },
+      "type": "button",
+      "group": "footer"
+    },
+    {
+      "id": "node-1392",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "콘텐츠산업 진흥법에 따른 표시"
+        },
+        {
+          "strategy": "css",
+          "value": "button.text-text-neutral-sub.underline"
+        }
+      ],
+      "bbox": {
+        "x": 316,
+        "y": 9127,
+        "width": 144,
+        "height": 18
+      },
+      "text": "콘텐츠산업 진흥법에 따른 표시",
+      "type": "button",
+      "group": "footer"
+    },
+    {
+      "id": "node-1418",
+      "category": "dropdown",
+      "tag": "button",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.inline-flex.items-center"
+        }
+      ],
+      "bbox": {
+        "x": 1848,
+        "y": 1108,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "unknown"
+    }
+  ],
+  "triggerResults": [],
+  "nextCandidates": [
+    {
+      "url": "https://nol.yanolja.com/mypage",
+      "normalizedPath": "/mypage",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/wishlist",
+      "normalizedPath": "/wishlist",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/recent-product/list?target=HOME",
+      "normalizedPath": "/recent-product/list",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/sub-home/entertainment?verticalCategory=LOCAL_ENTERTAINMENT",
+      "normalizedPath": "/sub-home/entertainment",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/sub-home/global?verticalCategory=GLOBAL_ACCOMMODATION",
+      "normalizedPath": "/sub-home/global",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/sub-home/hotel?verticalCategory=LOCAL_ACCOMMODATION&verticalSubCategory=HOTEL",
+      "normalizedPath": "/sub-home/hotel",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/sub-home/pension?verticalCategory=LOCAL_ACCOMMODATION&verticalSubCategory=PENSION",
+      "normalizedPath": "/sub-home/pension",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/sub-home/motel?verticalCategory=LOCAL_ACCOMMODATION&verticalSubCategory=MOTEL",
+      "normalizedPath": "/sub-home/motel",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/sub-home/leisure?verticalCategory=LOCAL_LEISURE",
+      "normalizedPath": "/sub-home/leisure",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/sub-home/transportation",
+      "normalizedPath": "/sub-home/transportation",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/around/keyword-motel?advert=AROUND",
+      "normalizedPath": "/around/keyword-motel",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/raffle-deal/NOLDRAW",
+      "normalizedPath": "/raffle-deal/NOLDRAW",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/event",
+      "normalizedPath": "/event",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/live-commerce/lkyanolja-1562e8a6efef4dc093b11a7effd60f26",
+      "normalizedPath": "/live-commerce/lkyanolja-1562e8a6efef4dc093b11a7effd60f26",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/promotion/nol-promotion?eventcode=NOY73",
+      "normalizedPath": "/promotion/nol-promotion",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/leisure/10326261",
+      "normalizedPath": "/leisure/{id}",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/ticket/places/26000251/products/26005275",
+      "normalizedPath": "/ticket/places/{id}/products/{id}",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/ticket/places/P1001005/products/P0004669",
+      "normalizedPath": "/ticket/places/P1001005/products/P0004669",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/ticket/places/L0000001/products/L0000136",
+      "normalizedPath": "/ticket/places/L0000001/products/L0000136",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://nol.yanolja.com/live-commerce/lkyanolja-2d070b3eafcc4d29951d69b35bcaa347",
+      "normalizedPath": "/live-commerce/lkyanolja-2d070b3eafcc4d29951d69b35bcaa347",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 737,
+    "compactElementCount": 45,
+    "droppedNodeCount": 692,
+    "compactRegionCount": 4,
+    "rawTriggerCount": 3,
+    "compactTriggerResultCount": 0,
+    "candidateCount": 20,
+    "estimatedReductionRatio": "94%"
+  },
+  "_crawl": {
+    "originalUrl": "https://nol.yanolja.com/",
+    "requestUrl": "https://nol.yanolja.com/",
+    "rootHost": "nol.yanolja.com",
+    "inputPage": {
+      "requestUrl": "https://nol.yanolja.com/",
+      "finalUrl": "https://nol.yanolja.com/?headerState=FOLD",
+      "nodeId": "4098ec63-2048-487c-8e91-0f94c907120b",
+      "dedupKey": "nol.yanolja.com/",
+      "normalizedPath": "/",
+      "displayPath": "/",
+      "graphNodeCreated": true
+    },
+    "queueReadyCount": 20,
+    "holdCount": 0,
+    "skippedCount": 0,
+    "graphUpdate": {
+      "inputNodeCreated": true,
+      "candidateNodeCreated": 20,
+      "graphEdgeCreatedCount": 20
+    },
+    "phase1Summary": {
+      "rawNodeCount": 737,
+      "triggerCandidateCount": 3,
+      "triggerExecutedCount": 3,
+      "changedTriggerCount": 0,
+      "navigatedAwayCount": 0,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

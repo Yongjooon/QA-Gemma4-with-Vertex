@@ -1,0 +1,2057 @@
+{
+  "jobId": "2026-04-22T06-23-23-18b18cf5",
+  "startedAt": "2026-04-22T06:23:23.667Z",
+  "finishedAt": "2026-04-22T06:24:22.841Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://www.naver.com/",
+    "title": "NAVER",
+    "hostname": "www.naver.com",
+    "normalizedPath": "/",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p001_www_naver_com_/baseline.png",
+      "baselineAnnotated": "outputs/p001_www_naver_com_/baseline-annotated.png"
+    }
+  },
+  "regions": [
+    {
+      "regionType": "aside",
+      "totalNodeCount": 3,
+      "keptElementCount": 2,
+      "elementIds": [
+        "node-14",
+        "node-15"
+      ]
+    },
+    {
+      "regionType": "header",
+      "totalNodeCount": 17,
+      "keptElementCount": 9,
+      "note": "Showing 8 of 9 kept elements",
+      "elementIds": [
+        "node-24",
+        "node-25",
+        "node-28",
+        "node-29",
+        "node-31",
+        "node-34",
+        "node-35",
+        "node-85"
+      ]
+    },
+    {
+      "regionType": "nav",
+      "totalNodeCount": 29,
+      "keptElementCount": 2,
+      "elementIds": [
+        "node-36",
+        "node-82"
+      ]
+    },
+    {
+      "regionType": "main",
+      "totalNodeCount": 352,
+      "keptElementCount": 48,
+      "note": "Showing 8 of 48 kept elements",
+      "elementIds": [
+        "node-103",
+        "node-106",
+        "node-107",
+        "node-109",
+        "node-111",
+        "node-113",
+        "node-115",
+        "node-117"
+      ]
+    },
+    {
+      "regionType": "footer",
+      "totalNodeCount": 55,
+      "keptElementCount": 3,
+      "elementIds": [
+        "node-650",
+        "node-659",
+        "node-699"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-14",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "웨일 설치"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link_top"
+        }
+      ],
+      "bbox": {
+        "x": 1076,
+        "y": 0,
+        "width": 48,
+        "height": 38
+      },
+      "text": "웨일 설치",
+      "href": "https://whale.naver.com/ko?wpid=main_theme1",
+      "group": "aside"
+    },
+    {
+      "id": "node-15",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.btn_close"
+        }
+      ],
+      "bbox": {
+        "x": 1568,
+        "y": 0,
+        "width": 32,
+        "height": 38
+      },
+      "type": "button",
+      "group": "aside"
+    },
+    {
+      "id": "node-24",
+      "category": "search",
+      "tag": "div",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#search"
+        }
+      ],
+      "bbox": {
+        "x": 607,
+        "y": 91,
+        "width": 706,
+        "height": 58
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-25",
+      "category": "search",
+      "tag": "form",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#sform"
+        }
+      ],
+      "bbox": {
+        "x": 635,
+        "y": 91,
+        "width": 678,
+        "height": 58
+      },
+      "role": "search",
+      "group": "header"
+    },
+    {
+      "id": "node-28",
+      "category": "search",
+      "tag": "input",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#query"
+        }
+      ],
+      "bbox": {
+        "x": 635,
+        "y": 91,
+        "width": 480,
+        "height": 58
+      },
+      "type": "search",
+      "role": "combobox",
+      "group": "header"
+    },
+    {
+      "id": "node-29",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.btn_search"
+        }
+      ],
+      "bbox": {
+        "x": 1251,
+        "y": 91,
+        "width": 62,
+        "height": 58
+      },
+      "type": "submit",
+      "group": "header"
+    },
+    {
+      "id": "node-31",
+      "category": "search",
+      "tag": "svg",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#search-btn"
+        }
+      ],
+      "bbox": {
+        "x": 1261,
+        "y": 108,
+        "width": 25,
+        "height": 25
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-34",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#ke_kbd_btn"
+        }
+      ],
+      "bbox": {
+        "x": 1196,
+        "y": 91,
+        "width": 30,
+        "height": 58
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-35",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#nautocomplete"
+        }
+      ],
+      "bbox": {
+        "x": 1229,
+        "y": 91,
+        "width": 22,
+        "height": 58
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-36",
+      "category": "nav",
+      "tag": "div",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#shortcutArea"
+        }
+      ],
+      "bbox": {
+        "x": 622,
+        "y": 158,
+        "width": 676,
+        "height": 68
+      },
+      "role": "navigation",
+      "group": "nav"
+    },
+    {
+      "id": "node-82",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.link_service"
+        }
+      ],
+      "bbox": {
+        "x": 1234,
+        "y": 158,
+        "width": 64,
+        "height": 44
+      },
+      "href": "#",
+      "role": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-85",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#topAsideButton"
+        }
+      ],
+      "bbox": {
+        "x": 308,
+        "y": 43,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-89",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.btn_notify"
+        }
+      ],
+      "bbox": {
+        "x": 1510,
+        "y": 43,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-103",
+      "category": "tab",
+      "tag": "ul",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "ul.ContentHeaderView-module__tab_list___BWrWe"
+        }
+      ],
+      "bbox": {
+        "x": 340,
+        "y": 418,
+        "width": 483,
+        "height": 23
+      },
+      "role": "tablist",
+      "group": "main"
+    },
+    {
+      "id": "node-106",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "뉴스스탠드"
+        },
+        {
+          "strategy": "text",
+          "value": "뉴스스탠드"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab_text___IuWnG"
+        }
+      ],
+      "bbox": {
+        "x": 340,
+        "y": 418,
+        "width": 82,
+        "height": 23
+      },
+      "text": "뉴스스탠드",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-107",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "언론사편집"
+        },
+        {
+          "strategy": "text",
+          "value": "언론사편집"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab_text___IuWnG"
+        }
+      ],
+      "bbox": {
+        "x": 422,
+        "y": 418,
+        "width": 100,
+        "height": 23
+      },
+      "text": "언론사편집",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-109",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "엔터"
+        },
+        {
+          "strategy": "text",
+          "value": "엔터"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab___uYoNi"
+        }
+      ],
+      "bbox": {
+        "x": 548,
+        "y": 418,
+        "width": 33,
+        "height": 23
+      },
+      "text": "엔터",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-111",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "스포츠"
+        },
+        {
+          "strategy": "text",
+          "value": "스포츠"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab___uYoNi"
+        }
+      ],
+      "bbox": {
+        "x": 607,
+        "y": 418,
+        "width": 49,
+        "height": 23
+      },
+      "text": "스포츠",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-113",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "경제"
+        },
+        {
+          "strategy": "text",
+          "value": "경제"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab___uYoNi"
+        }
+      ],
+      "bbox": {
+        "x": 682,
+        "y": 418,
+        "width": 33,
+        "height": 23
+      },
+      "text": "경제",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-115",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "쇼핑투데이"
+        },
+        {
+          "strategy": "text",
+          "value": "쇼핑투데이"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab___uYoNi"
+        }
+      ],
+      "bbox": {
+        "x": 741,
+        "y": 418,
+        "width": 82,
+        "height": 23
+      },
+      "text": "쇼핑투데이",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-117",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "전체언론사"
+        },
+        {
+          "strategy": "text",
+          "value": "전체언론사"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderSubView-module__btn_more___HnWNR"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 470,
+        "width": 86,
+        "height": 26
+      },
+      "text": "전체언론사",
+      "href": "#",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-120",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "연합뉴스"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderSubView-module__news_media___YJm6A"
+        }
+      ],
+      "bbox": {
+        "x": 471,
+        "y": 470,
+        "width": 72,
+        "height": 26
+      },
+      "text": "연합뉴스",
+      "href": "https://news.naver.com/main/list.naver?mode=LPOD&mid=sec&sid1=001&sid2=140&oid=001&isYeonhapFlash=Y",
+      "group": "main"
+    },
+    {
+      "id": "node-125",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "[2보] '23명 사망' 아리셀 박순관 대표 2심서 '징역 15→4년' 감형"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 543,
+        "y": 473,
+        "width": 402,
+        "height": 20
+      },
+      "text": "[2보] '23명 사망' 아리셀 박순관 대표 2심서 '징역 15→4년' 감형",
+      "href": "https://news.naver.com/main/list.naver?mode=LPOD&mid=sec&sid1=001&sid2=140&oid=001&isYeonhapFlash=Y&aid=0016036379",
+      "group": "main"
+    },
+    {
+      "id": "node-127",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "뉴스스탠드"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderSubView-module__link_home___hdZDg.ContentHeaderSubView-module__sub___T9JeN"
+        }
+      ],
+      "bbox": {
+        "x": 971,
+        "y": 470,
+        "width": 72,
+        "height": 26
+      },
+      "text": "뉴스스탠드",
+      "href": "https://newsstand.naver.com/",
+      "group": "main"
+    },
+    {
+      "id": "node-128",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "뉴스홈"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderSubView-module__link_home___hdZDg"
+        }
+      ],
+      "bbox": {
+        "x": 1042,
+        "y": 470,
+        "width": 68,
+        "height": 26
+      },
+      "text": "뉴스홈",
+      "href": "https://news.naver.com/",
+      "group": "main"
+    },
+    {
+      "id": "node-207",
+      "category": "checkbox",
+      "tag": "button",
+      "actionType": "toggle",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.ContentPagingView-module__btn_view_list___j7eNR"
+        }
+      ],
+      "bbox": {
+        "x": 1052,
+        "y": 769,
+        "width": 49,
+        "height": 56
+      },
+      "type": "button",
+      "role": "radio",
+      "group": "main"
+    },
+    {
+      "id": "node-208",
+      "category": "checkbox",
+      "tag": "button",
+      "actionType": "toggle",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.ContentPagingView-module__btn_view_thumb___zZhgR"
+        }
+      ],
+      "bbox": {
+        "x": 1101,
+        "y": 769,
+        "width": 49,
+        "height": 56
+      },
+      "type": "button",
+      "role": "radio",
+      "group": "main"
+    },
+    {
+      "id": "node-209",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.ContentPagingView-module__btn_prev___JaBFN"
+        }
+      ],
+      "bbox": {
+        "x": 621,
+        "y": 779,
+        "width": 36,
+        "height": 36
+      },
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-215",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.ContentPagingView-module__btn_next___ZBhby"
+        }
+      ],
+      "bbox": {
+        "x": 813,
+        "y": 779,
+        "width": 36,
+        "height": 36
+      },
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-221",
+      "category": "tab",
+      "tag": "ul",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "ul.ContentHeaderView-module__tab_list___BWrWe"
+        }
+      ],
+      "bbox": {
+        "x": 340,
+        "y": 1470,
+        "width": 585,
+        "height": 23
+      },
+      "role": "tablist",
+      "group": "main"
+    },
+    {
+      "id": "node-224",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "추천"
+        },
+        {
+          "strategy": "text",
+          "value": "추천"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab_text___IuWnG"
+        }
+      ],
+      "bbox": {
+        "x": 340,
+        "y": 1470,
+        "width": 33,
+        "height": 23
+      },
+      "text": "추천",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-226",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "카테크"
+        },
+        {
+          "strategy": "text",
+          "value": "카테크"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab___uYoNi"
+        }
+      ],
+      "bbox": {
+        "x": 399,
+        "y": 1470,
+        "width": 49,
+        "height": 23
+      },
+      "text": "카테크",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-228",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "웹툰"
+        },
+        {
+          "strategy": "text",
+          "value": "웹툰"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab___uYoNi"
+        }
+      ],
+      "bbox": {
+        "x": 474,
+        "y": 1470,
+        "width": 33,
+        "height": 23
+      },
+      "text": "웹툰",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-230",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "패션뷰티"
+        },
+        {
+          "strategy": "text",
+          "value": "패션뷰티"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab___uYoNi"
+        }
+      ],
+      "bbox": {
+        "x": 533,
+        "y": 1470,
+        "width": 66,
+        "height": 23
+      },
+      "text": "패션뷰티",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-232",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "리빙푸드"
+        },
+        {
+          "strategy": "text",
+          "value": "리빙푸드"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab___uYoNi"
+        }
+      ],
+      "bbox": {
+        "x": 624,
+        "y": 1470,
+        "width": 66,
+        "height": 23
+      },
+      "text": "리빙푸드",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-234",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "책방"
+        },
+        {
+          "strategy": "text",
+          "value": "책방"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab___uYoNi"
+        }
+      ],
+      "bbox": {
+        "x": 716,
+        "y": 1470,
+        "width": 33,
+        "height": 23
+      },
+      "text": "책방",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-236",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "지식"
+        },
+        {
+          "strategy": "text",
+          "value": "지식"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab___uYoNi"
+        }
+      ],
+      "bbox": {
+        "x": 775,
+        "y": 1470,
+        "width": 33,
+        "height": 23
+      },
+      "text": "지식",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-238",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "건강"
+        },
+        {
+          "strategy": "text",
+          "value": "건강"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab___uYoNi"
+        }
+      ],
+      "bbox": {
+        "x": 833,
+        "y": 1470,
+        "width": 33,
+        "height": 23
+      },
+      "text": "건강",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-240",
+      "category": "tab",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "tab",
+          "name": "게임"
+        },
+        {
+          "strategy": "text",
+          "value": "게임"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__tab___uYoNi"
+        }
+      ],
+      "bbox": {
+        "x": 892,
+        "y": 1470,
+        "width": 33,
+        "height": 23
+      },
+      "text": "게임",
+      "href": "#",
+      "role": "tab",
+      "group": "main"
+    },
+    {
+      "id": "node-241",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "구독홈"
+        },
+        {
+          "strategy": "css",
+          "value": "a.ContentHeaderView-module__link_subscribe___GNbIO"
+        }
+      ],
+      "bbox": {
+        "x": 1076,
+        "y": 1470,
+        "width": 54,
+        "height": 23
+      },
+      "text": "구독홈",
+      "href": "https://m.naver.com/mysubs?mode=pc",
+      "group": "main"
+    },
+    {
+      "id": "node-242",
+      "category": "tab",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.feed_area"
+        }
+      ],
+      "bbox": {
+        "x": 320,
+        "y": 1510,
+        "width": 830,
+        "height": 775
+      },
+      "role": "tabpanel",
+      "group": "main"
+    },
+    {
+      "id": "node-410",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.FourColumnView-module__btn_next___uxNBT"
+        }
+      ],
+      "bbox": {
+        "x": 1106,
+        "y": 2082,
+        "width": 36,
+        "height": 36
+      },
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-412",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "펼쳐보기"
+        },
+        {
+          "strategy": "css",
+          "value": "button.FeedView-module__btn_more___da7qt"
+        }
+      ],
+      "bbox": {
+        "x": 320,
+        "y": 2286,
+        "width": 830,
+        "height": 56
+      },
+      "text": "펼쳐보기",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-417",
+      "category": "login",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#account"
+        }
+      ],
+      "bbox": {
+        "x": 1180,
+        "y": 254,
+        "width": 420,
+        "height": 164
+      },
+      "role": "region",
+      "group": "main"
+    },
+    {
+      "id": "node-420",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "로그인"
+        },
+        {
+          "strategy": "css",
+          "value": "a.MyView-module__link_login___HpHMW"
+        }
+      ],
+      "bbox": {
+        "x": 1200,
+        "y": 308,
+        "width": 380,
+        "height": 56
+      },
+      "text": "로그인",
+      "href": "https://nid.naver.com/nidlogin.login?mode=form&url=https://www.naver.com/",
+      "group": "main"
+    },
+    {
+      "id": "node-423",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "아이디 찾기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.MyView-module__link_more___sbxGh"
+        }
+      ],
+      "bbox": {
+        "x": 1261,
+        "y": 380,
+        "width": 71,
+        "height": 20
+      },
+      "text": "아이디 찾기",
+      "href": "https://nid.naver.com/user2/api/route?m=routeIdInquiry",
+      "group": "main"
+    },
+    {
+      "id": "node-424",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "비밀번호 찾기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.MyView-module__link_more___sbxGh"
+        }
+      ],
+      "bbox": {
+        "x": 1332,
+        "y": 380,
+        "width": 109,
+        "height": 20
+      },
+      "text": "비밀번호 찾기",
+      "href": "https://nid.naver.com/user2/api/route?m=routePwInquiry",
+      "group": "main"
+    },
+    {
+      "id": "node-425",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "회원가입"
+        },
+        {
+          "strategy": "css",
+          "value": "a.MyView-module__link_more___sbxGh"
+        }
+      ],
+      "bbox": {
+        "x": 1441,
+        "y": 380,
+        "width": 78,
+        "height": 20
+      },
+      "text": "회원가입",
+      "href": "https://nid.naver.com/nidregister.form?url=https%3A%2F%2Fwww.naver.com",
+      "group": "main"
+    },
+    {
+      "id": "node-439",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "날씨"
+        },
+        {
+          "strategy": "css",
+          "value": "a.DailyBoardView-module__header_title___Uk3ix"
+        }
+      ],
+      "bbox": {
+        "x": 1198,
+        "y": 980,
+        "width": 38,
+        "height": 40
+      },
+      "text": "날씨",
+      "href": "https://weather.naver.com/",
+      "group": "main"
+    },
+    {
+      "id": "node-440",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "예보 비교"
+        },
+        {
+          "strategy": "css",
+          "value": "a.DailyBoardView-module__link_info___XZObq"
+        }
+      ],
+      "bbox": {
+        "x": 1236,
+        "y": 987,
+        "width": 81,
+        "height": 26
+      },
+      "text": "예보 비교",
+      "href": "https://weather.naver.com/compare/09680101",
+      "group": "main"
+    },
+    {
+      "id": "node-485",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "증시"
+        },
+        {
+          "strategy": "css",
+          "value": "a.DailyBoardView-module__header_title___Uk3ix"
+        }
+      ],
+      "bbox": {
+        "x": 1198,
+        "y": 1232,
+        "width": 38,
+        "height": 40
+      },
+      "text": "증시",
+      "href": "https://finance.naver.com/",
+      "group": "main"
+    },
+    {
+      "id": "node-486",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.DailyBoardView-module__btn_info___Vnd0i"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 1242,
+        "width": 20,
+        "height": 20
+      },
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-488",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.DailyBoardView-module__btn_refresh___YFJ90"
+        }
+      ],
+      "bbox": {
+        "x": 1561,
+        "y": 1232,
+        "width": 21,
+        "height": 40
+      },
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-525",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "인기종목 더보기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.DailyBoardView-module__link_stock___d9uPi.DailyBoardView-module__type_more___EmA_a"
+        }
+      ],
+      "bbox": {
+        "x": 1403,
+        "y": 1402,
+        "width": 180,
+        "height": 38
+      },
+      "text": "인기종목 더보기",
+      "href": "https://finance.naver.com/sise/lastsearch2.naver",
+      "group": "main"
+    },
+    {
+      "id": "node-541",
+      "category": "login",
+      "tag": "span",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "span.RightWidget-module__link_login___uIp1M"
+        }
+      ],
+      "bbox": {
+        "x": 1216,
+        "y": 1942,
+        "width": 72,
+        "height": 18
+      },
+      "text": "로그인하기",
+      "group": "main"
+    },
+    {
+      "id": "node-598",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "다른 추천 보기"
+        },
+        {
+          "strategy": "css",
+          "value": "button.RightWidget-module__vibe_btn_refresh___jAMWI"
+        }
+      ],
+      "bbox": {
+        "x": 1455,
+        "y": 2004,
+        "width": 109,
+        "height": 22
+      },
+      "text": "다른 추천 보기",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-619",
+      "category": "login",
+      "tag": "span",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "span.RightWidget-module__login_text___PDoX8"
+        }
+      ],
+      "bbox": {
+        "x": 1834,
+        "y": 2132,
+        "width": 150,
+        "height": 44
+      },
+      "text": "로그인하기",
+      "group": "main"
+    },
+    {
+      "id": "node-620",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.RightWidget-module__btn_next___gLXeX"
+        }
+      ],
+      "bbox": {
+        "x": 1572,
+        "y": 1960,
+        "width": 48,
+        "height": 48
+      },
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-621",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "열기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.RightWidget-module__link_download___cH0Or"
+        }
+      ],
+      "bbox": {
+        "x": 1180,
+        "y": 2185,
+        "width": 420,
+        "height": 65
+      },
+      "text": "열기",
+      "href": "https://m.naver.com/",
+      "group": "main"
+    },
+    {
+      "id": "node-628",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.SettingView-module__btn_setting___Z_3Uu.SettingView-module__type_top___GkN8V"
+        }
+      ],
+      "bbox": {
+        "x": 1804,
+        "y": 1016,
+        "width": 40,
+        "height": 40
+      },
+      "href": "#",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-629",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#viewSetting"
+        }
+      ],
+      "bbox": {
+        "x": 1856,
+        "y": 1016,
+        "width": 40,
+        "height": 40
+      },
+      "href": "#",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-650",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.title"
+        }
+      ],
+      "bbox": {
+        "x": 320,
+        "y": 2648,
+        "width": 87,
+        "height": 20
+      },
+      "text": "Partners",
+      "group": "footer"
+    },
+    {
+      "id": "node-659",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.title"
+        }
+      ],
+      "bbox": {
+        "x": 320,
+        "y": 2678,
+        "width": 87,
+        "height": 20
+      },
+      "text": "Developers",
+      "group": "footer"
+    },
+    {
+      "id": "node-699",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "ⓒ NAVER Corp."
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 1260,
+        "y": 2740,
+        "width": 98,
+        "height": 18
+      },
+      "text": "ⓒ NAVER Corp.",
+      "href": "https://www.navercorp.com/",
+      "group": "footer"
+    }
+  ],
+  "triggerResults": [
+    {
+      "triggerId": "trigger-1",
+      "status": "success",
+      "action": "click",
+      "summary": "Detected 2 new node(s) and 13 mutation(s).",
+      "newElementCount": 1,
+      "screenshot": "outputs/p001_www_naver_com_/trigger-results/trigger-1-annotated.png",
+      "newElements": [
+        {
+          "id": "node-85",
+          "category": "button",
+          "tag": "button",
+          "bbox": {
+            "x": 308,
+            "y": 43,
+            "width": 48,
+            "height": 48
+          }
+        }
+      ]
+    },
+    {
+      "triggerId": "trigger-2",
+      "status": "navigated_to_login_auth_host",
+      "action": "click",
+      "summary": "trigger led to likely auth provider on another host",
+      "newElementCount": 0,
+      "navigationDetected": true,
+      "navigatedToUrl": "https://nid.naver.com/nidlogin.login?mode=form&url=https%3A%2F%2Fwww.naver.com%2F%3Fto%3Dtopnoti",
+      "authDetected": true,
+      "authScore": 9,
+      "authConfidence": "high"
+    },
+    {
+      "triggerId": "trigger-4",
+      "status": "success",
+      "action": "click",
+      "summary": "Detected 39 new node(s) and 17 mutation(s).",
+      "newElementCount": 10,
+      "screenshot": "outputs/p001_www_naver_com_/trigger-results/trigger-4-annotated.png",
+      "newElements": [
+        {
+          "id": "node-636",
+          "category": "checkbox",
+          "tag": "button",
+          "bbox": {
+            "x": 1596,
+            "y": 496,
+            "width": 85,
+            "height": 117
+          }
+        },
+        {
+          "id": "node-642",
+          "category": "checkbox",
+          "tag": "button",
+          "bbox": {
+            "x": 1694,
+            "y": 496,
+            "width": 85,
+            "height": 117
+          }
+        },
+        {
+          "id": "node-649",
+          "category": "checkbox",
+          "tag": "button",
+          "bbox": {
+            "x": 1791,
+            "y": 496,
+            "width": 85,
+            "height": 117
+          }
+        },
+        {
+          "id": "node-657",
+          "category": "button",
+          "tag": "button",
+          "bbox": {
+            "x": 1680,
+            "y": 654,
+            "width": 20,
+            "height": 20
+          }
+        },
+        {
+          "id": "node-659",
+          "category": "checkbox",
+          "tag": "button",
+          "bbox": {
+            "x": 1596,
+            "y": 690,
+            "width": 85,
+            "height": 117
+          }
+        },
+        {
+          "id": "node-667",
+          "category": "checkbox",
+          "tag": "button",
+          "bbox": {
+            "x": 1694,
+            "y": 690,
+            "width": 85,
+            "height": 117
+          }
+        },
+        {
+          "id": "node-674",
+          "category": "checkbox",
+          "tag": "button",
+          "bbox": {
+            "x": 1791,
+            "y": 690,
+            "width": 85,
+            "height": 117
+          }
+        },
+        {
+          "id": "node-683",
+          "category": "link",
+          "tag": "a",
+          "bbox": {
+            "x": 1580,
+            "y": 884,
+            "width": 312,
+            "height": 54
+          },
+          "text": "설치하기"
+        },
+        {
+          "id": "node-687",
+          "category": "link",
+          "tag": "a",
+          "bbox": {
+            "x": 1580,
+            "y": 942,
+            "width": 312,
+            "height": 54
+          },
+          "text": "설치하기"
+        },
+        {
+          "id": "node-631",
+          "category": "button",
+          "tag": "a",
+          "bbox": {
+            "x": 1856,
+            "y": 1016,
+            "width": 40,
+            "height": 40
+          }
+        }
+      ]
+    },
+    {
+      "triggerId": "trigger-6",
+      "status": "navigated_out_of_scope",
+      "action": "click",
+      "summary": "trigger led outside content scope and did not look like authentication",
+      "newElementCount": 0,
+      "navigationDetected": true,
+      "navigatedToUrl": "https://search.naver.com/search.naver?where=nexearch&sm=top_hty&fbm=0&ie=utf8&query=&ackey=u53bfftj"
+    },
+    {
+      "triggerId": "trigger-7",
+      "status": "success",
+      "action": "click",
+      "summary": "Detected 7 new node(s) and 41 mutation(s).",
+      "newElementCount": 4,
+      "screenshot": "outputs/p001_www_naver_com_/trigger-results/trigger-7-annotated.png",
+      "newElements": [
+        {
+          "id": "node-45",
+          "category": "link",
+          "tag": "a",
+          "bbox": {
+            "x": 733,
+            "y": 150,
+            "width": 53,
+            "height": 44
+          },
+          "text": "도움말"
+        },
+        {
+          "id": "node-47",
+          "category": "link",
+          "tag": "a",
+          "bbox": {
+            "x": 789,
+            "y": 150,
+            "width": 39,
+            "height": 44
+          },
+          "text": "신고"
+        },
+        {
+          "id": "node-28",
+          "category": "search",
+          "tag": "input",
+          "bbox": {
+            "x": 635,
+            "y": 91,
+            "width": 480,
+            "height": 58
+          }
+        },
+        {
+          "id": "node-35",
+          "category": "button",
+          "tag": "button",
+          "bbox": {
+            "x": 1229,
+            "y": 91,
+            "width": 22,
+            "height": 58
+          }
+        }
+      ]
+    },
+    {
+      "triggerId": "trigger-11",
+      "status": "success",
+      "action": "click",
+      "summary": "Detected 6 new node(s) and 15 mutation(s).",
+      "newElementCount": 3,
+      "screenshot": "outputs/p001_www_naver_com_/trigger-results/trigger-11-annotated.png",
+      "newElements": [
+        {
+          "id": "node-97",
+          "category": "link",
+          "tag": "a",
+          "bbox": {
+            "x": 1123,
+            "y": 284,
+            "width": 163,
+            "height": 46
+          },
+          "text": "도서"
+        },
+        {
+          "id": "node-109",
+          "category": "link",
+          "tag": "a",
+          "bbox": {
+            "x": 1123,
+            "y": 330,
+            "width": 163,
+            "height": 46
+          },
+          "text": "스포츠"
+        },
+        {
+          "id": "node-121",
+          "category": "link",
+          "tag": "a",
+          "bbox": {
+            "x": 1123,
+            "y": 376,
+            "width": 163,
+            "height": 46
+          },
+          "text": "치지직"
+        }
+      ]
+    }
+  ],
+  "authGatedDiscoveries": [
+    {
+      "triggerId": "trigger-2",
+      "targetUrl": "https://nid.naver.com/nidlogin.login?mode=form&url=https%3A%2F%2Fwww.naver.com%2F%3Fto%3Dtopnoti",
+      "navigationStatus": "navigated_to_login_auth_host",
+      "authScore": 9,
+      "requiresAuth": true
+    }
+  ],
+  "nextCandidates": [
+    {
+      "url": "https://www.naver.com/NOTICE",
+      "normalizedPath": "/NOTICE",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.naver.com/more.html",
+      "normalizedPath": "/more.html",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.naver.com/policy/service.html",
+      "normalizedPath": "/policy/service.html",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.naver.com/policy/privacy.html",
+      "normalizedPath": "/policy/privacy.html",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.naver.com/policy/youthpolicy.html",
+      "normalizedPath": "/policy/youthpolicy.html",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    }
+  ],
+  "warnings": [
+    "Could not neutralize blocker: div.SettingView-module__layer_setting___JwfQs (score=3)"
+  ],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 465,
+    "compactElementCount": 64,
+    "droppedNodeCount": 401,
+    "compactRegionCount": 5,
+    "rawTriggerCount": 6,
+    "compactTriggerResultCount": 6,
+    "candidateCount": 5,
+    "estimatedReductionRatio": "86%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.naver.com/",
+    "requestUrl": "https://www.naver.com/",
+    "rootHost": "www.naver.com",
+    "inputPage": {
+      "requestUrl": "https://www.naver.com/",
+      "finalUrl": "https://www.naver.com/",
+      "nodeId": "b693c5fa-63d8-4ad4-abec-7ce6b8a43d75",
+      "dedupKey": "www.naver.com/",
+      "normalizedPath": "/",
+      "displayPath": "/",
+      "graphNodeCreated": true
+    },
+    "queueReadyCount": 5,
+    "holdCount": 0,
+    "skippedCount": 1,
+    "graphUpdate": {
+      "inputNodeCreated": true,
+      "candidateNodeCreated": 5,
+      "graphEdgeCreatedCount": 5
+    },
+    "phase1Summary": {
+      "rawNodeCount": 465,
+      "triggerCandidateCount": 6,
+      "triggerExecutedCount": 4,
+      "changedTriggerCount": 4,
+      "navigatedAwayCount": 2,
+      "authDetectedTriggerCount": 1,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

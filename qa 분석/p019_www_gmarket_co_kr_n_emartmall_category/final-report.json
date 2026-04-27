@@ -1,0 +1,8143 @@
+{
+  "jobId": "2026-04-24T03-52-12-4250617b",
+  "startedAt": "2026-04-24T03:53:42.078Z",
+  "finishedAt": "2026-04-24T03:53:58.876Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://www.gmarket.co.kr/n/emartmall/category?categoryCode=100001000",
+    "title": "이마트몰 - 과일",
+    "hostname": "www.gmarket.co.kr",
+    "normalizedPath": "/n/emartmall/category",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p019_www_gmarket_co_kr_n_emartmall_category/baseline.png",
+      "baselineAnnotated": "outputs/p019_www_gmarket_co_kr_n_emartmall_category/baseline-annotated.png"
+    }
+  },
+  "pageReadiness": {
+    "introOverlay": {
+      "present": false
+    },
+    "requiresWaitBeforeAssertions": false
+  },
+  "regions": [
+    {
+      "regionType": "unknown",
+      "totalNodeCount": 30,
+      "keptElementCount": 12,
+      "note": "Showing 8 of 12 kept elements",
+      "elementIds": [
+        "node-11",
+        "node-12",
+        "node-14",
+        "node-15",
+        "node-19",
+        "node-21",
+        "node-24",
+        "node-26"
+      ]
+    },
+    {
+      "regionType": "aside",
+      "totalNodeCount": 24,
+      "keptElementCount": 11,
+      "note": "Showing 8 of 11 kept elements",
+      "elementIds": [
+        "node-39",
+        "node-48",
+        "node-50",
+        "node-51",
+        "node-53",
+        "node-60",
+        "node-62",
+        "node-64"
+      ]
+    },
+    {
+      "regionType": "main",
+      "totalNodeCount": 1227,
+      "keptElementCount": 315,
+      "note": "Showing 8 of 315 kept elements",
+      "elementIds": [
+        "node-75",
+        "node-78",
+        "node-83",
+        "node-90",
+        "node-95",
+        "node-97",
+        "node-99",
+        "node-104"
+      ]
+    },
+    {
+      "regionType": "footer",
+      "totalNodeCount": 52,
+      "keptElementCount": 4,
+      "elementIds": [
+        "node-2384",
+        "node-2402",
+        "node-2417",
+        "node-2423"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-11",
+      "category": "form",
+      "tag": "form",
+      "actionType": "fill",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "form.form"
+        }
+      ],
+      "bbox": {
+        "x": 42,
+        "y": 8,
+        "width": 146,
+        "height": 23
+      },
+      "purpose": "form_submit",
+      "group": "unknown"
+    },
+    {
+      "id": "node-12",
+      "category": "search",
+      "tag": "fieldset",
+      "actionType": "fill",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#skip-navigation-search"
+        }
+      ],
+      "bbox": {
+        "x": 42,
+        "y": 8,
+        "width": 146,
+        "height": 23
+      },
+      "purpose": "search_submit",
+      "group": "unknown"
+    },
+    {
+      "id": "node-14",
+      "category": "input",
+      "tag": "input",
+      "actionType": "fill",
+      "importance": "medium",
+      "interactionModel": "form_interaction",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#form__search-keyword"
+        }
+      ],
+      "bbox": {
+        "x": 42,
+        "y": 8,
+        "width": 146,
+        "height": 23
+      },
+      "purpose": "search_input",
+      "type": "text",
+      "group": "unknown"
+    },
+    {
+      "id": "node-15",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__search"
+        }
+      ],
+      "bbox": {
+        "x": 160,
+        "y": 8,
+        "width": 23,
+        "height": 23
+      },
+      "purpose": "secondary_cta",
+      "type": "submit",
+      "group": "unknown"
+    },
+    {
+      "id": "node-19",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카테고리"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__category-all"
+        }
+      ],
+      "bbox": {
+        "x": 199,
+        "y": 0,
+        "width": 54,
+        "height": 40
+      },
+      "purpose": "secondary_cta",
+      "text": "카테고리",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-21",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "서비스"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__service-all"
+        }
+      ],
+      "bbox": {
+        "x": 273,
+        "y": 0,
+        "width": 44,
+        "height": 40
+      },
+      "purpose": "secondary_cta",
+      "text": "서비스",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-24",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "로그인"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__simple-utility"
+        }
+      ],
+      "bbox": {
+        "x": 1559,
+        "y": 0,
+        "width": 30,
+        "height": 39
+      },
+      "purpose": "auth_entry",
+      "text": "로그인",
+      "href": "https://signinssl.gmarket.co.kr/login/login?url=https%3A%2F%2Fwww.gmarket.co.kr%2Fn%2Femartmall%2Fcategory%3FcategoryCode%3D100001000",
+      "group": "unknown"
+    },
+    {
+      "id": "node-26",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "회원가입"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__simple-utility"
+        }
+      ],
+      "bbox": {
+        "x": 1609,
+        "y": 0,
+        "width": 40,
+        "height": 39
+      },
+      "purpose": "auth_entry",
+      "text": "회원가입",
+      "href": "https://sslmember2.gmarket.co.kr/Registration/MemberRegistrationBuyer",
+      "group": "unknown"
+    },
+    {
+      "id": "node-28",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "나의 G마켓"
+        },
+        {
+          "strategy": "css",
+          "value": "#link__utility--myinfo"
+        }
+      ],
+      "bbox": {
+        "x": 1670,
+        "y": 0,
+        "width": 50,
+        "height": 39
+      },
+      "purpose": "external_link",
+      "text": "나의 G마켓",
+      "href": "https://my.gmarket.co.kr/ko/pc/main",
+      "group": "unknown"
+    },
+    {
+      "id": "node-30",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "최근본상품"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__recent-layer"
+        }
+      ],
+      "bbox": {
+        "x": 1739,
+        "y": 0,
+        "width": 50,
+        "height": 39
+      },
+      "purpose": "secondary_cta",
+      "text": "최근본상품",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-32",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "장바구니"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__simple-utility"
+        }
+      ],
+      "bbox": {
+        "x": 1810,
+        "y": 0,
+        "width": 40,
+        "height": 39
+      },
+      "purpose": "external_link",
+      "text": "장바구니",
+      "href": "https://cart.gmarket.co.kr/ko/cart",
+      "group": "unknown"
+    },
+    {
+      "id": "node-34",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "고객센터"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__simple-utility"
+        }
+      ],
+      "bbox": {
+        "x": 1870,
+        "y": 0,
+        "width": 40,
+        "height": 39
+      },
+      "purpose": "external_link",
+      "text": "고객센터",
+      "href": "https://help.gmarket.co.kr/tcs/Main",
+      "group": "unknown"
+    },
+    {
+      "id": "node-39",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.navi_opener"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 56,
+        "width": 28,
+        "height": 40
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "aside"
+    },
+    {
+      "id": "node-48",
+      "category": "form",
+      "tag": "form",
+      "actionType": "fill",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "form"
+        }
+      ],
+      "bbox": {
+        "x": 570,
+        "y": 56,
+        "width": 424,
+        "height": 40
+      },
+      "purpose": "form_submit",
+      "group": "aside"
+    },
+    {
+      "id": "node-50",
+      "category": "input",
+      "tag": "input",
+      "actionType": "fill",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "input.search_input_keyword"
+        }
+      ],
+      "bbox": {
+        "x": 570,
+        "y": 56,
+        "width": 424,
+        "height": 40
+      },
+      "type": "text",
+      "group": "aside"
+    },
+    {
+      "id": "node-51",
+      "category": "button",
+      "tag": "input",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "input.search_btn_ok.sp_sd"
+        }
+      ],
+      "bbox": {
+        "x": 948,
+        "y": 56,
+        "width": 46,
+        "height": 40
+      },
+      "purpose": "secondary_cta",
+      "type": "submit",
+      "group": "aside"
+    },
+    {
+      "id": "node-53",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "장본내역"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__my.sp_sd--before"
+        }
+      ],
+      "bbox": {
+        "x": 1406,
+        "y": 43,
+        "width": 90,
+        "height": 67
+      },
+      "purpose": "external_link",
+      "text": "장본내역",
+      "href": "https://myg.gmarket.co.kr/ContractList/ContractList",
+      "group": "aside"
+    },
+    {
+      "id": "node-60",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "홈"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__tab"
+        }
+      ],
+      "bbox": {
+        "x": 365,
+        "y": 120,
+        "width": 15,
+        "height": 22
+      },
+      "purpose": "detail_link",
+      "text": "홈",
+      "href": "/n/emartmall",
+      "group": "aside"
+    },
+    {
+      "id": "node-62",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "브랜드"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__tab"
+        }
+      ],
+      "bbox": {
+        "x": 428,
+        "y": 120,
+        "width": 46,
+        "height": 22
+      },
+      "purpose": "detail_link",
+      "text": "브랜드",
+      "href": "/n/emartmall/brand",
+      "group": "aside"
+    },
+    {
+      "id": "node-64",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "베스트"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__tab"
+        }
+      ],
+      "bbox": {
+        "x": 523,
+        "y": 120,
+        "width": 46,
+        "height": 22
+      },
+      "purpose": "detail_link",
+      "text": "베스트",
+      "href": "/n/emartmall/best",
+      "group": "aside"
+    },
+    {
+      "id": "node-66",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "행사중"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__tab"
+        }
+      ],
+      "bbox": {
+        "x": 617,
+        "y": 120,
+        "width": 46,
+        "height": 22
+      },
+      "purpose": "detail_link",
+      "text": "행사중",
+      "href": "/n/emartmall/sale",
+      "group": "aside"
+    },
+    {
+      "id": "node-68",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "자주구매"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__tab"
+        }
+      ],
+      "bbox": {
+        "x": 711,
+        "y": 120,
+        "width": 62,
+        "height": 22
+      },
+      "purpose": "detail_link",
+      "text": "자주구매",
+      "href": "/n/emartmall/freq-buy",
+      "group": "aside"
+    },
+    {
+      "id": "node-69",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "이마트몰 알아보기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__guide.sprite__smilefresh--after"
+        }
+      ],
+      "bbox": {
+        "x": 1415,
+        "y": 116,
+        "width": 145,
+        "height": 28
+      },
+      "purpose": "detail_link",
+      "text": "이마트몰 알아보기",
+      "href": "/n/emartmall/guide",
+      "group": "aside"
+    },
+    {
+      "id": "node-75",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "로그인"
+        },
+        {
+          "strategy": "css",
+          "value": "a.button__address"
+        }
+      ],
+      "bbox": {
+        "x": 1507,
+        "y": 172,
+        "width": 53,
+        "height": 34
+      },
+      "purpose": "auth_entry",
+      "text": "로그인",
+      "href": "https://signinssl.gmarket.co.kr/login/login?url=https%3A%2F%2Fwww.gmarket.co.kr%2Fn%2Femartmall%2Fcategory%3FcategoryCode%3D100001000",
+      "group": "main"
+    },
+    {
+      "id": "node-78",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "[공지] (11/14~ ) NE.O 002 권역 고객 대상 새벽배송 정책 변경 안내 - 알비백 운영 순차 종료"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__notice.sprite__smilefresh--after"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 221,
+        "width": 1200,
+        "height": 64
+      },
+      "purpose": "detail_link",
+      "text": "[공지] (11/14~ ) NE.O 002 권역 고객 대상 새벽배송 정책 변경 안내 - 알비백 운영 순차 종료",
+      "href": "https://www.gmarket.co.kr/n/emartmall/guide#anchor__manual2",
+      "group": "main"
+    },
+    {
+      "id": "node-83",
+      "category": "heading",
+      "tag": "h1",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h1.text__title"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 315,
+        "width": 57,
+        "height": 30
+      },
+      "text": "과일",
+      "group": "main"
+    },
+    {
+      "id": "node-90",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "이마트몰 홈"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__location"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 368,
+        "width": 69,
+        "height": 17
+      },
+      "purpose": "detail_link",
+      "text": "이마트몰 홈",
+      "href": "/n/emartmall",
+      "group": "main"
+    },
+    {
+      "id": "node-95",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "판매인기순"
+        },
+        {
+          "strategy": "css",
+          "value": "button.button__sort"
+        }
+      ],
+      "bbox": {
+        "x": 1327,
+        "y": 367,
+        "width": 64,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "판매인기순",
+      "group": "main"
+    },
+    {
+      "id": "node-97",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "낮은가격순"
+        },
+        {
+          "strategy": "css",
+          "value": "button.button__sort"
+        }
+      ],
+      "bbox": {
+        "x": 1411,
+        "y": 367,
+        "width": 64,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "낮은가격순",
+      "group": "main"
+    },
+    {
+      "id": "node-99",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "높은가격순"
+        },
+        {
+          "strategy": "css",
+          "value": "button.button__sort"
+        }
+      ],
+      "bbox": {
+        "x": 1496,
+        "y": 367,
+        "width": 64,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "높은가격순",
+      "group": "main"
+    },
+    {
+      "id": "node-104",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__filter-title"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 434,
+        "width": 190,
+        "height": 46
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-109",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "과일"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 376,
+        "y": 497,
+        "width": 26,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "과일",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-112",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "사과/배"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 522,
+        "width": 44,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "사과/배",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-114",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "감귤/만감류"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 548,
+        "width": 70,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "감귤/만감류",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-116",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "수박/멜론/참외/토마토"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 574,
+        "width": 132,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "수박/멜론/참외/토마토",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-118",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "딸기/키위/블루베리"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 600,
+        "width": 114,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "딸기/키위/블루베리",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-120",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "포도/자두/복숭아"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 626,
+        "width": 101,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "포도/자두/복숭아",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-122",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "감/곶감"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 652,
+        "width": 44,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "감/곶감",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-124",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "바나나/파인애플"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 678,
+        "width": 96,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "바나나/파인애플",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-126",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "오렌지/자몽/레몬"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 704,
+        "width": 101,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "오렌지/자몽/레몬",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-128",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "망고/열대과일"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 730,
+        "width": 83,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "망고/열대과일",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-130",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "체리/석류/아보카도"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 756,
+        "width": 114,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "체리/석류/아보카도",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-132",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "건과일/분말"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 782,
+        "width": 70,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "건과일/분말",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-134",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "과일세트"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 808,
+        "width": 52,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "과일세트",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-136",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "냉동/간편과일"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 834,
+        "width": 83,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "냉동/간편과일",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-138",
+      "category": "button",
+      "tag": "label",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "기타 과일"
+        },
+        {
+          "strategy": "css",
+          "value": "label.text__item-name"
+        }
+      ],
+      "bbox": {
+        "x": 387,
+        "y": 860,
+        "width": 56,
+        "height": 20
+      },
+      "purpose": "primary_cta",
+      "text": "기타 과일",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-140",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__filter-title"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 922,
+        "width": 190,
+        "height": 46
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-145",
+      "category": "checkbox",
+      "tag": "input",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#child-brand-checkbox-1"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 980,
+        "width": 17,
+        "height": 17
+      },
+      "purpose": "toggle_state",
+      "type": "checkbox",
+      "group": "main"
+    },
+    {
+      "id": "node-148",
+      "category": "checkbox",
+      "tag": "input",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#child-brand-checkbox-2"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1007,
+        "width": 17,
+        "height": 17
+      },
+      "purpose": "toggle_state",
+      "type": "checkbox",
+      "group": "main"
+    },
+    {
+      "id": "node-151",
+      "category": "checkbox",
+      "tag": "input",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#child-brand-checkbox-3"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1034,
+        "width": 17,
+        "height": 17
+      },
+      "purpose": "toggle_state",
+      "type": "checkbox",
+      "group": "main"
+    },
+    {
+      "id": "node-154",
+      "category": "checkbox",
+      "tag": "input",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#child-brand-checkbox-4"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1061,
+        "width": 17,
+        "height": 17
+      },
+      "purpose": "toggle_state",
+      "type": "checkbox",
+      "group": "main"
+    },
+    {
+      "id": "node-157",
+      "category": "checkbox",
+      "tag": "input",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#child-brand-checkbox-5"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1088,
+        "width": 17,
+        "height": 17
+      },
+      "purpose": "toggle_state",
+      "type": "checkbox",
+      "group": "main"
+    },
+    {
+      "id": "node-160",
+      "category": "checkbox",
+      "tag": "input",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#child-brand-checkbox-6"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1115,
+        "width": 17,
+        "height": 17
+      },
+      "purpose": "toggle_state",
+      "type": "checkbox",
+      "group": "main"
+    },
+    {
+      "id": "node-163",
+      "category": "checkbox",
+      "tag": "input",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#child-brand-checkbox-7"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1142,
+        "width": 17,
+        "height": 17
+      },
+      "purpose": "toggle_state",
+      "type": "checkbox",
+      "group": "main"
+    },
+    {
+      "id": "node-166",
+      "category": "checkbox",
+      "tag": "input",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#child-brand-checkbox-8"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1169,
+        "width": 17,
+        "height": 17
+      },
+      "purpose": "toggle_state",
+      "type": "checkbox",
+      "group": "main"
+    },
+    {
+      "id": "node-169",
+      "category": "checkbox",
+      "tag": "input",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#child-brand-checkbox-9"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1196,
+        "width": 17,
+        "height": 17
+      },
+      "purpose": "toggle_state",
+      "type": "checkbox",
+      "group": "main"
+    },
+    {
+      "id": "node-172",
+      "category": "checkbox",
+      "tag": "input",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#child-brand-checkbox-10"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1223,
+        "width": 17,
+        "height": 17
+      },
+      "purpose": "toggle_state",
+      "type": "checkbox",
+      "group": "main"
+    },
+    {
+      "id": "node-174",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__show-more-list"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1258,
+        "width": 190,
+        "height": 32
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-177",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__filter-title"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1326,
+        "width": 190,
+        "height": 46
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-182",
+      "category": "checkbox",
+      "tag": "input",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#child-paymentBenefit-checkbox-1"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1384,
+        "width": 17,
+        "height": 17
+      },
+      "purpose": "toggle_state",
+      "type": "checkbox",
+      "group": "main"
+    },
+    {
+      "id": "node-185",
+      "category": "checkbox",
+      "tag": "input",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#child-paymentBenefit-checkbox-2"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1411,
+        "width": 17,
+        "height": 17
+      },
+      "purpose": "toggle_state",
+      "type": "checkbox",
+      "group": "main"
+    },
+    {
+      "id": "node-188",
+      "category": "checkbox",
+      "tag": "input",
+      "actionType": "toggle",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#child-paymentBenefit-checkbox-3"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1438,
+        "width": 17,
+        "height": 17
+      },
+      "purpose": "toggle_state",
+      "type": "checkbox",
+      "group": "main"
+    },
+    {
+      "id": "node-191",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__filter-title"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1492,
+        "width": 190,
+        "height": 46
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-196",
+      "category": "input",
+      "tag": "input",
+      "actionType": "fill",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#price-input-min"
+        }
+      ],
+      "bbox": {
+        "x": 361,
+        "y": 1551,
+        "width": 56,
+        "height": 30
+      },
+      "type": "text",
+      "group": "main"
+    },
+    {
+      "id": "node-200",
+      "category": "input",
+      "tag": "input",
+      "actionType": "fill",
+      "importance": "medium",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#price-input-max"
+        }
+      ],
+      "bbox": {
+        "x": 442,
+        "y": 1551,
+        "width": 56,
+        "height": 30
+      },
+      "type": "text",
+      "group": "main"
+    },
+    {
+      "id": "node-202",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.button__set-price-range"
+        }
+      ],
+      "bbox": {
+        "x": 512,
+        "y": 1551,
+        "width": 37,
+        "height": 30
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-204",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__filter-title"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1620,
+        "width": 190,
+        "height": 46
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-209",
+      "category": "search",
+      "tag": "input",
+      "actionType": "fill",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#filter_search"
+        }
+      ],
+      "bbox": {
+        "x": 361,
+        "y": 1679,
+        "width": 149,
+        "height": 30
+      },
+      "purpose": "search_input",
+      "type": "search",
+      "group": "main"
+    },
+    {
+      "id": "node-210",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.button__research"
+        }
+      ],
+      "bbox": {
+        "x": 512,
+        "y": 1679,
+        "width": 37,
+        "height": 30
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-214",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.text__itemcard-title"
+        }
+      ],
+      "bbox": {
+        "x": 607,
+        "y": 462,
+        "width": 952,
+        "height": 32
+      },
+      "text": "지금 할인하고 있어요",
+      "group": "main"
+    },
+    {
+      "id": "node-215",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "전체보기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.sprite__smilefresh--after.link__view-all"
+        }
+      ],
+      "bbox": {
+        "x": 1319,
+        "y": 472,
+        "width": 78,
+        "height": 22
+      },
+      "purpose": "expand_more",
+      "text": "전체보기",
+      "href": "//www.gmarket.co.kr/n/emartmall/sale",
+      "group": "main"
+    },
+    {
+      "id": "node-230",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 740,
+        "y": 715,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-232",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 792,
+        "y": 715,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-233",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 860,
+        "y": 715,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-256",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 904,
+        "y": 759,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-267",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 978,
+        "y": 715,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-269",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1030,
+        "y": 715,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-270",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1098,
+        "y": 715,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-289",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1142,
+        "y": 759,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-300",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1216,
+        "y": 715,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-302",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1268,
+        "y": 715,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-303",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1336,
+        "y": 715,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-322",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1380,
+        "y": 759,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-329",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1454,
+        "y": 715,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-331",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1506,
+        "y": 715,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-332",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1574,
+        "y": 715,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-355",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1618,
+        "y": 759,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-362",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1692,
+        "y": 715,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-364",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1744,
+        "y": 715,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-365",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1812,
+        "y": 715,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-386",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1856,
+        "y": 759,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-387",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh.button__swiper-prev"
+        }
+      ],
+      "bbox": {
+        "x": 671,
+        "y": 592,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_prev",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-388",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh.button__swiper-next"
+        }
+      ],
+      "bbox": {
+        "x": 1427,
+        "y": 592,
+        "width": 42,
+        "height": 42
+      },
+      "purpose": "carousel_next",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-402",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 1271,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-404",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 1271,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-405",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 1271,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-424",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 1315,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-435",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 1271,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-437",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 1271,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-438",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 1271,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-461",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 1315,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-471",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 1271,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-473",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 1271,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-474",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 1271,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-497",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 1315,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-507",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 1271,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-509",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 1271,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-510",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 1271,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-529",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 1315,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-539",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 1719,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-541",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 1719,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-542",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 1719,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-561",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 1763,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-571",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 1719,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-573",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 1719,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-574",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 1719,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-593",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 1763,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-604",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 1719,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-606",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 1719,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-607",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 1719,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-626",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 1763,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-637",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 1719,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-639",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 1719,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-640",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 1719,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-659",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 1763,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-669",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 2145,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-671",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 2145,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-672",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 2145,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-695",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 2189,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-705",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 2145,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-707",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 2145,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-708",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 2145,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-727",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 2189,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-737",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 2145,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-739",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 2145,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-740",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 2145,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-759",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 2189,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-769",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 2145,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-771",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 2145,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-772",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 2145,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-791",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 2189,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-800",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 2592,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-802",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 2592,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-803",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 2592,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-822",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 2636,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-833",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 2592,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-835",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 2592,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-836",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 2592,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-859",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 2636,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-868",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 2592,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-870",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 2592,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-871",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 2592,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-890",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 2636,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-899",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 2592,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-901",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 2592,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-902",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 2592,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-921",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 2636,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-930",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 3039,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-932",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 3039,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-933",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 3039,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-952",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 3083,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-961",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 3039,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-963",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 3039,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-964",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 3039,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-983",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 3083,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-992",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 3039,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-994",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 3039,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-995",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 3039,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1014",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 3083,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1023",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 3039,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1025",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 3039,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1026",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 3039,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1045",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 3083,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1054",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 3465,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1056",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 3465,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1057",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 3465,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1080",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 3509,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1089",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 3465,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1091",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 3465,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1092",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 3465,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1113",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 3509,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1122",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 3465,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1124",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 3465,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1125",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 3465,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1144",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 3509,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1153",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 3465,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1155",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 3465,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1156",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 3465,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1175",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 3509,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1184",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 3912,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1186",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 3912,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1187",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 3912,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1210",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 3956,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1219",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 3912,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1221",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 3912,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1222",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 3912,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1241",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 3956,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1250",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 3912,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1252",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 3912,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1253",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 3912,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1276",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 3956,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1285",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 3912,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1287",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 3912,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1288",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 3912,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1311",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 3956,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1320",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 4360,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1322",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 4360,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1323",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 4360,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1344",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 4404,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1353",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 4360,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1355",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 4360,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1356",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 4360,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1379",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 4404,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1388",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 4360,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1390",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 4360,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1391",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 4360,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1412",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 4404,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1421",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 4360,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1423",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 4360,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1424",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 4360,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1447",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 4404,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1456",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 4786,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1458",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 4786,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1459",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 4786,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1478",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 4830,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1487",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 4786,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1489",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 4786,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1490",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 4786,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1509",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 4830,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1518",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 4786,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1520",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 4786,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1521",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 4786,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1542",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 4830,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1551",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 4786,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1553",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 4786,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1554",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 4786,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1573",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 4830,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1582",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 5212,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1584",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 5212,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1585",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 5212,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1608",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 5256,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1617",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 5212,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1619",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 5212,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1620",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 5212,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1639",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 5256,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1648",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 5212,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1650",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 5212,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1651",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 5212,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1670",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 5256,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1679",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 5212,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1681",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 5212,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1682",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 5212,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1701",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 5256,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1710",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 5638,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1712",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 5638,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1713",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 5638,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1732",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 5682,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1741",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 5638,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1743",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 5638,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1744",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 5638,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1765",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 5682,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1774",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 5638,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1776",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 5638,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1777",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 5638,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1796",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 5682,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1805",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 5638,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1807",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 5638,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1808",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 5638,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1827",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 5682,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1836",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 6064,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1838",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 6064,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1839",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 6064,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1858",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 6108,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1867",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 6064,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1869",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 6064,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1870",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 6064,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1893",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 6108,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1902",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 6064,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1904",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 6064,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1905",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 6064,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1924",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 6108,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1933",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 6064,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1935",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 6064,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1936",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 6064,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1959",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 6108,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1970",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 6511,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1972",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 6511,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-1973",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 6511,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-1994",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 6555,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2003",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 6511,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2005",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 6511,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2006",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 6511,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2027",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 6555,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2038",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 6511,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2040",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 6511,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2041",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 6511,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2064",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 6555,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2073",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 6511,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2075",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 6511,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2076",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 6511,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2095",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 6555,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2104",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 6937,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2106",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 6937,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2107",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 6937,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2126",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 6981,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2135",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 6937,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2137",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 6937,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2138",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 6937,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2159",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 6981,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2169",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 6937,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2171",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 6937,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2172",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 6937,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2192",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 6981,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2201",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 6937,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2203",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 6937,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2204",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 6937,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2223",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 6981,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2232",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 636,
+        "y": 7384,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2234",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 688,
+        "y": 7384,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2235",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 756,
+        "y": 7384,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2256",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 7428,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2265",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 7384,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2267",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 926,
+        "y": 7384,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2268",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 994,
+        "y": 7384,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2289",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1038,
+        "y": 7428,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2298",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1112,
+        "y": 7384,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2300",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1164,
+        "y": 7384,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2301",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 7384,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2322",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1276,
+        "y": 7428,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2331",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-minus"
+        }
+      ],
+      "bbox": {
+        "x": 1350,
+        "y": 7384,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2333",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-qty-plus"
+        }
+      ],
+      "bbox": {
+        "x": 1402,
+        "y": 7384,
+        "width": 28,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "group": "main"
+    },
+    {
+      "id": "node-2334",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.element-info-cart"
+        }
+      ],
+      "bbox": {
+        "x": 1470,
+        "y": 7384,
+        "width": 60,
+        "height": 28
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2357",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--after.button__favorite-item"
+        }
+      ],
+      "bbox": {
+        "x": 1514,
+        "y": 7428,
+        "width": 16,
+        "height": 16
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2359",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.button__previous"
+        }
+      ],
+      "bbox": {
+        "x": 969,
+        "y": 7669,
+        "width": 32,
+        "height": 32
+      },
+      "purpose": "primary_cta",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2360",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "1"
+        },
+        {
+          "strategy": "css",
+          "value": "button.link__page_number.active"
+        }
+      ],
+      "bbox": {
+        "x": 1025,
+        "y": 7669,
+        "width": 32,
+        "height": 32
+      },
+      "purpose": "primary_cta",
+      "text": "1",
+      "group": "main"
+    },
+    {
+      "id": "node-2361",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "2"
+        },
+        {
+          "strategy": "css",
+          "value": "button.link__page_number"
+        }
+      ],
+      "bbox": {
+        "x": 1067,
+        "y": 7669,
+        "width": 32,
+        "height": 32
+      },
+      "purpose": "primary_cta",
+      "text": "2",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2362",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "3"
+        },
+        {
+          "strategy": "css",
+          "value": "button.link__page_number"
+        }
+      ],
+      "bbox": {
+        "x": 1109,
+        "y": 7669,
+        "width": 32,
+        "height": 32
+      },
+      "purpose": "primary_cta",
+      "text": "3",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2363",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.sprite__smilefresh--before.button__next"
+        }
+      ],
+      "bbox": {
+        "x": 1165,
+        "y": 7669,
+        "width": 32,
+        "height": 32
+      },
+      "purpose": "carousel_next",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-2384",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "판매자서비스"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__sellermenu"
+        }
+      ],
+      "bbox": {
+        "x": 1443,
+        "y": 7831,
+        "width": 117,
+        "height": 34
+      },
+      "purpose": "footer_navigation",
+      "text": "판매자서비스",
+      "type": "button",
+      "group": "footer"
+    },
+    {
+      "id": "node-2402",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "전자상거래법상의 소비자분쟁해결기준"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__legal-info"
+        }
+      ],
+      "bbox": {
+        "x": 888,
+        "y": 8018,
+        "width": 208,
+        "height": 20
+      },
+      "purpose": "footer_navigation",
+      "text": "전자상거래법상의 소비자분쟁해결기준",
+      "type": "button",
+      "group": "footer"
+    },
+    {
+      "id": "node-2417",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "콘텐츠산업 진흥법에 따른 표시"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__notice"
+        }
+      ],
+      "bbox": {
+        "x": 850,
+        "y": 8119,
+        "width": 139,
+        "height": 20
+      },
+      "purpose": "footer_navigation",
+      "text": "콘텐츠산업 진흥법에 따른 표시",
+      "type": "button",
+      "group": "footer"
+    },
+    {
+      "id": "node-2423",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "수상·인증 내역"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__award-layer"
+        }
+      ],
+      "bbox": {
+        "x": 510,
+        "y": 8174,
+        "width": 83,
+        "height": 18
+      },
+      "purpose": "footer_navigation",
+      "text": "수상·인증 내역",
+      "type": "button",
+      "group": "footer"
+    }
+  ],
+  "triggerResults": [],
+  "nextCandidates": [
+    {
+      "url": "https://www.gmarket.co.kr/n/expressshop/home",
+      "normalizedPath": "/n/expressshop/home",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/expressshop/home is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/list?category=200001921&s=8",
+      "normalizedPath": "/n/list",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/list is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/emartmall/best",
+      "normalizedPath": "/n/emartmall/best",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/emartmall/best is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/emartmall/freq-buy",
+      "normalizedPath": "/n/emartmall/freq-buy",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/emartmall/freq-buy is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/emartmall/guide",
+      "normalizedPath": "/n/emartmall/guide",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/emartmall/guide is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/search",
+      "normalizedPath": "/n/search",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/search is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/emartmall/search",
+      "normalizedPath": "/n/emartmall/search",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/emartmall/search is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 1333,
+    "compactElementCount": 342,
+    "droppedNodeCount": 991,
+    "compactRegionCount": 4,
+    "rawTriggerCount": 0,
+    "compactTriggerResultCount": 0,
+    "candidateCount": 7,
+    "estimatedReductionRatio": "74%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.gmarket.co.kr/",
+    "requestUrl": "https://www.gmarket.co.kr/n/emartmall/category?categoryCode=100001000",
+    "rootHost": "www.gmarket.co.kr",
+    "inputPage": {
+      "requestUrl": "https://www.gmarket.co.kr/n/emartmall/category?categoryCode=100001000",
+      "finalUrl": "https://www.gmarket.co.kr/n/emartmall/category?categoryCode=100001000",
+      "nodeId": "16b30e91-0de9-4fd8-9dcf-19af877948d4",
+      "dedupKey": "www.gmarket.co.kr/n/emartmall/category",
+      "normalizedPath": "/n/emartmall/category",
+      "displayPath": "/n/emartmall/category",
+      "graphNodeCreated": false
+    },
+    "queueReadyCount": 0,
+    "holdCount": 0,
+    "skippedCount": 19,
+    "graphUpdate": {
+      "inputNodeCreated": false,
+      "candidateNodeCreated": 0,
+      "graphEdgeCreatedCount": 18
+    },
+    "phase1Summary": {
+      "rawNodeCount": 1333,
+      "triggerCandidateCount": 0,
+      "triggerExecutedCount": 0,
+      "changedTriggerCount": 0,
+      "navigatedAwayCount": 0,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

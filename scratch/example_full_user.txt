@@ -1,0 +1,1576 @@
+당신은 QA 자동화 전문가입니다. 아래 웹페이지 분석 결과(final-report JSON)를 입력으로 받아, Playwright 기반 QA 실행 계약 v2.0에 따른 실행 가능한 QA 시나리오 스위트를 JSON으로 생성하세요.
+
+[계약 요약]
+- 스텝 타입(12): goto, fill, click, expect, capture, scroll, scrollToElement, waitFor, select, check, uncheck, press
+- 매처(13): toHaveURL, toContainURL, toBeVisible, toBeHidden, toHaveText, toContainText, toHaveValue, toHaveAttribute, toHaveCountGreaterThan, toChangeFromStored, textOrAriaStateChanged, toHaveScrollYLessThanOrEqual, toSatisfyAny
+- 캡처 kind(10): text, innerText, textContent, value, attribute, aria, screenshot, visible, url, scrollY
+- 시그널(7): urlChanged, urlChangedOptional, networkRequest, domChanged, domChangedOptional, scrollChanged, elementVisible
+- 네임스페이스(4): data.*, captured.*, credential.*, runtime.*
+- 로케이터 해석: targetRef.nodeId → analysisRef(우선) → locatorFallback → failed
+
+[입력 final-report]
+{
+  "jobId": "JOB-ANON-ECOM-B",
+  "startedAt": "2026-04-21T04:53:05.941Z",
+  "finishedAt": "2026-04-21T04:53:58.490Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://www.example-mart-b.com/",
+    "title": "DemoMart",
+    "hostname": "www.example-mart-b.com",
+    "normalizedPath": "/",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p001_www_11st_co_kr_/baseline.png",
+      "baselineAnnotated": "outputs/p001_www_11st_co_kr_/baseline-annotated.png"
+    }
+  },
+  "regions": [
+    {
+      "regionType": "unknown",
+      "totalNodeCount": 14,
+      "keptElementCount": 2,
+      "elementIds": [
+        "node-872",
+        "node-891"
+      ]
+    },
+    {
+      "regionType": "header",
+      "totalNodeCount": 49,
+      "keptElementCount": 23,
+      "note": "Showing 8 of 23 kept elements",
+      "elementIds": [
+        "node-8",
+        "node-10",
+        "node-13",
+        "node-14",
+        "node-15",
+        "node-23",
+        "node-27",
+        "node-29"
+      ]
+    },
+    {
+      "regionType": "main",
+      "totalNodeCount": 515,
+      "keptElementCount": 15,
+      "note": "Showing 8 of 15 kept elements",
+      "elementIds": [
+        "node-155",
+        "node-156",
+        "node-157",
+        "node-159",
+        "node-160",
+        "node-161",
+        "node-165",
+        "node-172"
+      ]
+    },
+    {
+      "regionType": "nav",
+      "totalNodeCount": 12,
+      "keptElementCount": 8,
+      "elementIds": [
+        "node-417",
+        "node-418",
+        "node-489",
+        "node-490",
+        "node-675",
+        "node-676",
+        "node-854",
+        "node-855"
+      ]
+    },
+    {
+      "regionType": "footer",
+      "totalNodeCount": 60,
+      "keptElementCount": 3,
+      "elementIds": [
+        "node-919",
+        "node-921",
+        "node-937"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-8",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "DemoMart"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 423,
+        "y": 40,
+        "width": 94,
+        "height": 40
+      },
+      "text": "DemoMart",
+      "href": "https://www.example-mart-b.com/main",
+      "group": "header"
+    },
+    {
+      "id": "node-10",
+      "category": "form",
+      "tag": "form",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "form"
+        }
+      ],
+      "bbox": {
+        "x": 693,
+        "y": 38,
+        "width": 297,
+        "height": 43
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-13",
+      "category": "search",
+      "tag": "button",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "통합검색"
+        },
+        {
+          "strategy": "css",
+          "value": "#total_search-btn"
+        }
+      ],
+      "bbox": {
+        "x": 536,
+        "y": 35,
+        "width": 140,
+        "height": 49
+      },
+      "text": "통합검색",
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-14",
+      "category": "input",
+      "tag": "input",
+      "actionType": "fill",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "input.search_text.search_text_ad"
+        }
+      ],
+      "bbox": {
+        "x": 693,
+        "y": 38,
+        "width": 297,
+        "height": 43
+      },
+      "type": "text",
+      "group": "header"
+    },
+    {
+      "id": "node-15",
+      "category": "search",
+      "tag": "button",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "검색"
+        },
+        {
+          "strategy": "css",
+          "value": "button.search_button"
+        }
+      ],
+      "bbox": {
+        "x": 996,
+        "y": 35,
+        "width": 50,
+        "height": 50
+      },
+      "text": "검색",
+      "type": "submit",
+      "group": "header"
+    },
+    {
+      "id": "node-23",
+      "category": "search",
+      "tag": "button",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "실시간검색어 순위 전체보기"
+        },
+        {
+          "strategy": "css",
+          "value": "button.raking_button"
+        }
+      ],
+      "bbox": {
+        "x": 1219,
+        "y": 48,
+        "width": 24,
+        "height": 24
+      },
+      "text": "실시간검색어 순위 전체보기",
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-27",
+      "category": "nav",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "나의 DemoMart"
+        },
+        {
+          "strategy": "css",
+          "value": "a.menu"
+        }
+      ],
+      "bbox": {
+        "x": 1270,
+        "y": 36,
+        "width": 48,
+        "height": 48
+      },
+      "text": "나의 DemoMart",
+      "href": "https://buy.example-mart-b.com/my11st/order/myTmall.tmall?method=getMyTmallMain",
+      "group": "header"
+    },
+    {
+      "id": "node-29",
+      "category": "nav",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "주문"
+        },
+        {
+          "strategy": "css",
+          "value": "a.menu"
+        }
+      ],
+      "bbox": {
+        "x": 1330,
+        "y": 36,
+        "width": 48,
+        "height": 48
+      },
+      "text": "주문",
+      "href": "https://buy.example-mart-b.com/my11st/order/OrderList.tmall",
+      "group": "header"
+    },
+    {
+      "id": "node-31",
+      "category": "nav",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "장바구니"
+        },
+        {
+          "strategy": "css",
+          "value": "a.menu"
+        }
+      ],
+      "bbox": {
+        "x": 1390,
+        "y": 36,
+        "width": 48,
+        "height": 48
+      },
+      "text": "장바구니",
+      "href": "https://buy.example-mart-b.com/cart/CartAction.tmall?method=getCartList",
+      "group": "header"
+    },
+    {
+      "id": "node-33",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "최근 본 상품"
+        },
+        {
+          "strategy": "css",
+          "value": "button.menu"
+        }
+      ],
+      "bbox": {
+        "x": 1450,
+        "y": 36,
+        "width": 48,
+        "height": 48
+      },
+      "text": "최근 본 상품",
+      "group": "header"
+    },
+    {
+      "id": "node-35",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.c-app__download"
+        }
+      ],
+      "bbox": {
+        "x": 1498,
+        "y": 21,
+        "width": 97,
+        "height": 88
+      },
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-37",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "카테고리 전체보기"
+        },
+        {
+          "strategy": "css",
+          "value": "button"
+        }
+      ],
+      "bbox": {
+        "x": 340,
+        "y": 30,
+        "width": 60,
+        "height": 60
+      },
+      "text": "카테고리 전체보기",
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-43",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "베스트"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 340,
+        "y": 120,
+        "width": 45,
+        "height": 66
+      },
+      "text": "베스트",
+      "href": "https://www.example-mart-b.com/page/best",
+      "group": "header"
+    },
+    {
+      "id": "node-45",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "쇼킹딜"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 399,
+        "y": 120,
+        "width": 45,
+        "height": 66
+      },
+      "text": "쇼킹딜",
+      "href": "https://deal.example-mart-b.com/browsing/DealAction.tmall?method=getShockingDealMain",
+      "group": "header"
+    },
+    {
+      "id": "node-47",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "마트플러스"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 459,
+        "y": 120,
+        "width": 76,
+        "height": 66
+      },
+      "text": "마트플러스",
+      "href": "https://www.example-mart-b.com/page/martplus",
+      "group": "header"
+    },
+    {
+      "id": "node-52",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "쿠폰/기획전"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 548,
+        "y": 120,
+        "width": 84,
+        "height": 66
+      },
+      "text": "쿠폰/기획전",
+      "href": "https://www.example-mart-b.com/browsing/CouponPlace.tmall?method=getCouponZoneMain&addCtgrNo=950089",
+      "group": "header"
+    },
+    {
+      "id": "node-54",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "9900원샵"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 660,
+        "y": 120,
+        "width": 67,
+        "height": 66
+      },
+      "text": "9900원샵",
+      "href": "https://plan.example-mart-b.com/plan/front/exhibitions/2142534/detail",
+      "group": "header"
+    },
+    {
+      "id": "node-56",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "리퍼블리"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 742,
+        "y": 120,
+        "width": 61,
+        "height": 66
+      },
+      "text": "리퍼블리",
+      "href": "https://plan.example-mart-b.com/plan/front/exhibitions/2134645/detail",
+      "group": "header"
+    },
+    {
+      "id": "node-58",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "T공식대리점"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 816,
+        "y": 120,
+        "width": 85,
+        "height": 66
+      },
+      "text": "T공식대리점",
+      "href": "https://phone.example-mart-b.com/tLounge/home.tmall",
+      "group": "header"
+    },
+    {
+      "id": "node-61",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "아마존"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 959,
+        "y": 120,
+        "width": 45,
+        "height": 66
+      },
+      "text": "아마존",
+      "href": "https://www.example-mart-b.com/amazon/main",
+      "group": "header"
+    },
+    {
+      "id": "node-64",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "로그인"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 1366,
+        "y": 143,
+        "width": 39,
+        "height": 21
+      },
+      "text": "로그인",
+      "href": "javascript:void(0)",
+      "group": "header"
+    },
+    {
+      "id": "node-65",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "회원가입"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 1405,
+        "y": 143,
+        "width": 73,
+        "height": 21
+      },
+      "text": "회원가입",
+      "href": "https://member.example-mart-b.com/register/intro",
+      "group": "header"
+    },
+    {
+      "id": "node-69",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "바로가기 안내"
+        },
+        {
+          "strategy": "css",
+          "value": "button.direct_button"
+        }
+      ],
+      "bbox": {
+        "x": 1477,
+        "y": 133,
+        "width": 103,
+        "height": 38
+      },
+      "text": "바로가기 안내",
+      "type": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-155",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "이전 프로모션"
+        },
+        {
+          "strategy": "text",
+          "value": "이전 프로모션"
+        },
+        {
+          "strategy": "css",
+          "value": "button.c-pagination-billboard__previous"
+        }
+      ],
+      "bbox": {
+        "x": 1488,
+        "y": 516,
+        "width": 46,
+        "height": 45
+      },
+      "text": "이전 프로모션",
+      "type": "button",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-156",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "다음 프로모션"
+        },
+        {
+          "strategy": "text",
+          "value": "다음 프로모션"
+        },
+        {
+          "strategy": "css",
+          "value": "button.c-pagination-billboard__next"
+        }
+      ],
+      "bbox": {
+        "x": 1534,
+        "y": 516,
+        "width": 46,
+        "height": 45
+      },
+      "text": "다음 프로모션",
+      "type": "button",
+      "role": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-157",
+      "category": "pagination",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.c-pagination-button"
+        }
+      ],
+      "bbox": {
+        "x": 1293,
+        "y": 516,
+        "width": 185,
+        "height": 45
+      },
+      "group": "main"
+    },
+    {
+      "id": "node-159",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "자동슬라이드 멈춤"
+        },
+        {
+          "strategy": "css",
+          "value": "button.c-pagination-controll__stop"
+        }
+      ],
+      "bbox": {
+        "x": 1293,
+        "y": 516,
+        "width": 45,
+        "height": 45
+      },
+      "text": "자동슬라이드 멈춤",
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-160",
+      "category": "pagination",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.c-pagination-indicate"
+        }
+      ],
+      "bbox": {
+        "x": 1348,
+        "y": 516,
+        "width": 130,
+        "height": 45
+      },
+      "group": "main"
+    },
+    {
+      "id": "node-161",
+      "category": "pagination",
+      "tag": "span",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "span.c-pagination-indicate__page"
+        }
+      ],
+      "bbox": {
+        "x": 1369,
+        "y": 516,
+        "width": 60,
+        "height": 45
+      },
+      "group": "main"
+    },
+    {
+      "id": "node-165",
+      "category": "pagination",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "전체 프로모션 목록"
+        },
+        {
+          "strategy": "css",
+          "value": "a.c-pagination-indicate__more"
+        }
+      ],
+      "bbox": {
+        "x": 1444,
+        "y": 516,
+        "width": 24,
+        "height": 45
+      },
+      "text": "전체 프로모션 목록",
+      "href": "//www.example-mart-b.com/display-view/pc/main/billboard",
+      "group": "main"
+    },
+    {
+      "id": "node-172",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.c-headline__title"
+        }
+      ],
+      "bbox": {
+        "x": 340,
+        "y": 636,
+        "width": 139,
+        "height": 28
+      },
+      "text": "오늘의 브랜드",
+      "group": "main"
+    },
+    {
+      "id": "node-242",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.c-icontext.c-icontext--more"
+        }
+      ],
+      "bbox": {
+        "x": 1413,
+        "y": 1403,
+        "width": 166,
+        "height": 126
+      },
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-249",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.c-headline__title"
+        }
+      ],
+      "bbox": {
+        "x": 340,
+        "y": 1629,
+        "width": 88,
+        "height": 28
+      },
+      "text": "시선집중",
+      "group": "main"
+    },
+    {
+      "id": "node-417",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "이전"
+        },
+        {
+          "strategy": "text",
+          "value": "이전"
+        },
+        {
+          "strategy": "css",
+          "value": "button.c-pagination-slider__previous"
+        }
+      ],
+      "bbox": {
+        "x": 315,
+        "y": 1880,
+        "width": 50,
+        "height": 50
+      },
+      "text": "이전",
+      "type": "button",
+      "role": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-418",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "다음"
+        },
+        {
+          "strategy": "text",
+          "value": "다음"
+        },
+        {
+          "strategy": "css",
+          "value": "button.c-pagination-slider__next"
+        }
+      ],
+      "bbox": {
+        "x": 1555,
+        "y": 1880,
+        "width": 50,
+        "height": 50
+      },
+      "text": "다음",
+      "type": "button",
+      "role": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-424",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.c-headline__title"
+        }
+      ],
+      "bbox": {
+        "x": 340,
+        "y": 2213,
+        "width": 66,
+        "height": 28
+      },
+      "text": "타임딜",
+      "group": "main"
+    },
+    {
+      "id": "node-489",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "이전"
+        },
+        {
+          "strategy": "text",
+          "value": "이전"
+        },
+        {
+          "strategy": "css",
+          "value": "button.c-pagination-slider__previous"
+        }
+      ],
+      "bbox": {
+        "x": 315,
+        "y": 2392,
+        "width": 50,
+        "height": 50
+      },
+      "text": "이전",
+      "type": "button",
+      "role": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-490",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "다음"
+        },
+        {
+          "strategy": "text",
+          "value": "다음"
+        },
+        {
+          "strategy": "css",
+          "value": "button.c-pagination-slider__next"
+        }
+      ],
+      "bbox": {
+        "x": 1555,
+        "y": 2392,
+        "width": 50,
+        "height": 50
+      },
+      "text": "다음",
+      "type": "button",
+      "role": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-505",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.c-headline__title"
+        }
+      ],
+      "bbox": {
+        "x": 340,
+        "y": 2818,
+        "width": 88,
+        "height": 28
+      },
+      "text": "긴급공수",
+      "group": "main"
+    },
+    {
+      "id": "node-675",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "이전"
+        },
+        {
+          "strategy": "text",
+          "value": "이전"
+        },
+        {
+          "strategy": "css",
+          "value": "button.c-pagination-slider__previous"
+        }
+      ],
+      "bbox": {
+        "x": 315,
+        "y": 3069,
+        "width": 50,
+        "height": 50
+      },
+      "text": "이전",
+      "type": "button",
+      "role": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-676",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "다음"
+        },
+        {
+          "strategy": "text",
+          "value": "다음"
+        },
+        {
+          "strategy": "css",
+          "value": "button.c-pagination-slider__next"
+        }
+      ],
+      "bbox": {
+        "x": 1555,
+        "y": 3069,
+        "width": 50,
+        "height": 50
+      },
+      "text": "다음",
+      "type": "button",
+      "role": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-682",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.c-headline__title"
+        }
+      ],
+      "bbox": {
+        "x": 340,
+        "y": 3403,
+        "width": 110,
+        "height": 28
+      },
+      "text": "마트플러스",
+      "group": "main"
+    },
+    {
+      "id": "node-762",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "더보기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.c-relates__button-link"
+        }
+      ],
+      "bbox": {
+        "x": 784,
+        "y": 3813,
+        "width": 352,
+        "height": 20
+      },
+      "text": "더보기",
+      "href": "https://www.example-mart-b.com/display-view/deal-group?groupNo=10465771",
+      "group": "main"
+    },
+    {
+      "id": "node-846",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "더보기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.c-relates__button-link"
+        }
+      ],
+      "bbox": {
+        "x": 1631,
+        "y": 3813,
+        "width": 352,
+        "height": 20
+      },
+      "text": "더보기",
+      "href": "https://www.example-mart-b.com/display-view/deal-group?groupNo=11120083",
+      "group": "main"
+    },
+    {
+      "id": "node-854",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "이전"
+        },
+        {
+          "strategy": "text",
+          "value": "이전"
+        },
+        {
+          "strategy": "css",
+          "value": "button.c-pagination-slider__previous"
+        }
+      ],
+      "bbox": {
+        "x": 315,
+        "y": 3634,
+        "width": 50,
+        "height": 50
+      },
+      "text": "이전",
+      "type": "button",
+      "role": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-855",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "role",
+          "role": "button",
+          "name": "다음"
+        },
+        {
+          "strategy": "text",
+          "value": "다음"
+        },
+        {
+          "strategy": "css",
+          "value": "button.c-pagination-slider__next"
+        }
+      ],
+      "bbox": {
+        "x": 1555,
+        "y": 3634,
+        "width": 50,
+        "height": 50
+      },
+      "text": "다음",
+      "type": "button",
+      "role": "button",
+      "group": "nav"
+    },
+    {
+      "id": "node-872",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "광고표기"
+        },
+        {
+          "strategy": "css",
+          "value": "button.adtext_button"
+        }
+      ],
+      "bbox": {
+        "x": 1838,
+        "y": 737,
+        "width": 35,
+        "height": 15
+      },
+      "text": "광고표기",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-891",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "최상단으로 이동"
+        },
+        {
+          "strategy": "css",
+          "value": "button.c_wing_top"
+        }
+      ],
+      "bbox": {
+        "x": 1825,
+        "y": 990,
+        "width": 60,
+        "height": 60
+      },
+      "text": "최상단으로 이동",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-919",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "셀러서비스"
+        },
+        {
+          "strategy": "css",
+          "value": "button"
+        }
+      ],
+      "bbox": {
+        "x": 1219,
+        "y": 6084,
+        "width": 175,
+        "height": 36
+      },
+      "text": "셀러서비스",
+      "type": "button",
+      "group": "footer"
+    },
+    {
+      "id": "node-921",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "FAMILY SITE"
+        },
+        {
+          "strategy": "css",
+          "value": "button"
+        }
+      ],
+      "bbox": {
+        "x": 1405,
+        "y": 6084,
+        "width": 175,
+        "height": 36
+      },
+      "text": "FAMILY SITE",
+      "type": "button",
+      "group": "footer"
+    },
+    {
+      "id": "node-937",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "고객센터"
+        },
+        {
+          "strategy": "css",
+          "value": "button.c-footer-contact__button"
+        }
+      ],
+      "bbox": {
+        "x": 1219,
+        "y": 6168,
+        "width": 208,
+        "height": 20
+      },
+      "text": "고객센터",
+      "type": "button",
+      "group": "footer"
+    }
+  ],
+  "triggerResults": [],
+  "nextCandidates": [
+    {
+      "url": "https://www.example-mart-b.com/main",
+      "normalizedPath": "/main",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/page/best",
+      "normalizedPath": "/page/best",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/page/martplus",
+      "normalizedPath": "/page/martplus",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/browsing/CouponPlace.tmall?method=getCouponZoneMain&addCtgrNo=950089",
+      "normalizedPath": "/browsing/CouponPlace.tmall",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/amazon/main",
+      "normalizedPath": "/amazon/main",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/products/3342580120",
+      "normalizedPath": "/products/{id}",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/display-view/pc/main/billboard",
+      "normalizedPath": "/display-view/pc/main/billboard",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/page/martplus/emart",
+      "normalizedPath": "/page/martplus/emart",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/biz11st/Biz11stMainAction.tmall",
+      "normalizedPath": "/biz11st/Biz11stMainAction.tmall",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/display-view/deal-group?groupNo=12893593",
+      "normalizedPath": "/display-view/deal-group",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/annc/AnncMainPreview.tmall?method=getProvision&anncCd=01",
+      "normalizedPath": "/annc/AnncMainPreview.tmall",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/commons/CommonAbout.tmall?method=serviceMap",
+      "normalizedPath": "/commons/CommonAbout.tmall",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/browsing/MembershipBenefitPlace.tmall?method=getCompensationBenefit&addCtgrNo=952020&tabIdx=2",
+      "normalizedPath": "/browsing/MembershipBenefitPlace.tmall",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/contents/Contents.tmall?method=dispContents&spceid=2103",
+      "normalizedPath": "/contents/Contents.tmall",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.example-mart-b.com/safety/SafetyMain.tmall",
+      "normalizedPath": "/safety/SafetyMain.tmall",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 650,
+    "compactElementCount": 51,
+    "droppedNodeCount": 599,
+    "compactRegionCount": 5,
+    "rawTriggerCount": 13,
+    "compactTriggerResultCount": 0,
+    "candidateCount": 15,
+    "estimatedReductionRatio": "92%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.example-mart-b.com/",
+    "requestUrl": "https://www.example-mart-b.com/",
+    "rootHost": "www.example-mart-b.com",
+    "inputPage": {
+      "requestUrl": "https://www.example-mart-b.com/",
+      "finalUrl": "https://www.example-mart-b.com/",
+      "nodeId": "fb0efe30-6455-44b3-9a71-83d8b9bcb576",
+      "dedupKey": "www.example-mart-b.com/",
+      "normalizedPath": "/",
+      "displayPath": "/",
+      "graphNodeCreated": true
+    },
+    "queueReadyCount": 15,
+    "holdCount": 0,
+    "skippedCount": 1,
+    "graphUpdate": {
+      "inputNodeCreated": true,
+      "candidateNodeCreated": 15,
+      "graphEdgeCreatedCount": 15
+    },
+    "phase1Summary": {
+      "rawNodeCount": 650,
+      "triggerCandidateCount": 13,
+      "triggerExecutedCount": 13,
+      "changedTriggerCount": 13,
+      "navigatedAwayCount": 0,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}
+
+[지시]
+계약 전체(12 스텝·13 매처·10 캡처·7 시그널)를 커버하는 종합 QA 스위트 JSON을 생성하세요. analysisContext.analysisJobId는 입력의 jobId와 일치시키고, 분석에서 발견된 locator를 locatorFallback으로 사용하세요. JSON 외 다른 설명은 포함하지 마세요.

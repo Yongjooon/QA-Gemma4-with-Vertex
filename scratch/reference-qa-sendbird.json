@@ -1,0 +1,1103 @@
+{
+  "_comment": "센드버드(sendbird.com/ko) 한국어 랜딩 기반 QA 스위트. analysisJobId 2026-04-22T06-39-41-d06e2586. B2B SaaS messaging API — 로그인 외부 dashboard.sendbird.com 이동 / 토글 클릭으로 dropdown 노출 (trigger-1) / 헤딩 다국 / pricing-contact-sales-products-solutions 다중 페이지 enqueue 패턴 활용.",
+  "suiteId": "SENDBIRD-COMPREHENSIVE-QA-SUITE-001",
+  "title": "센드버드 한국어 랜딩 종합 QA 스위트 (10 시나리오, B2B SaaS)",
+  "description": "헤더 nav/토글/로그인 (S1-S3) + 트리거 후 dropdown 상태 변화 (S4) + 히어로 헤딩 다층 캡처 (S5) + 다중 h2 카운트 (S6) + 외부 dashboard 이동 (S7) + 가상 contact-sales 폼 / pricing 네비게이션 / 네거티브 (S8-S10)",
+  "analysisContext": {
+    "analysisJobId": "2026-04-22T06-39-41-d06e2586",
+    "finalUrl": "https://sendbird.com/ko",
+    "pageTitle": "엔터프라이즈 맞춤형 AI 고객 경험 플랫폼 | 센드버드"
+  },
+  "environment": {
+    "baseURL": "https://sendbird.com",
+    "locale": "ko-KR",
+    "timezoneId": "Asia/Seoul",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false,
+      "maxStepRetries": 1,
+      "timeoutMs": 15000,
+      "expectTimeoutMs": 5000,
+      "captureOnFailure": true,
+      "captureOnSuccess": false
+    },
+    "reporting": {
+      "attachStepInputs": true,
+      "attachResolvedTargets": true,
+      "saveTrace": true,
+      "saveVideoOnFailure": true,
+      "saveScreenshotOnFailure": true
+    },
+    "safety": {
+      "_note": "센드버드 로그인 링크는 외부 dashboard.sendbird.com/auth/signin 으로 이동. allowExternalNavigation=true 필수. 실제 인증 자격증명 입력은 차단.",
+      "allowExternalNavigation": true,
+      "allowFileUpload": false,
+      "allowDestructiveAction": false,
+      "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 1 ━━",
+      "_covers": "스텝: goto·waitFor·expect·capture(text·visible) | 매처: toBeVisible·toHaveText·toContainText | 시그널: elementVisible",
+      "scenarioId": "SENDBIRD-LOGIN-001",
+      "title": "헤더 로그인 텍스트 가시성 — node-19 'span.slot'",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@login"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1-waitfor",
+          "type": "waitFor",
+          "name": "로그인 텍스트 렌더링 대기",
+          "targetRef": {
+            "nodeId": "node-19"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "span.slot"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "expectedSignals": [
+            {
+              "type": "elementVisible",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s1-expect-visible",
+          "type": "expect",
+          "name": "가시성 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-19"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "span.slot"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-text",
+          "type": "expect",
+          "name": "텍스트 정확 일치 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "로그인",
+            "targetRef": {
+              "nodeId": "node-19"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "span.slot"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-contain",
+          "type": "expect",
+          "name": "부분 포함 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "로그",
+            "targetRef": {
+              "nodeId": "node-19"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "span.slot"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-cap-text",
+          "type": "capture",
+          "name": "text 캡처",
+          "targetRef": {
+            "nodeId": "node-19"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "span.slot"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "loginText"
+          }
+        },
+        {
+          "stepId": "s1-cap-visible",
+          "type": "capture",
+          "name": "visible 캡처",
+          "targetRef": {
+            "nodeId": "node-19"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "span.slot"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "loginVisible"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 2 ━━",
+      "_covers": "스텝: capture(attribute·screenshot·innerText·textContent)·expect | 매처: toHaveAttribute·toContainURL | 외부 dashboard 링크 검증",
+      "scenarioId": "SENDBIRD-AUTHLINK-002",
+      "title": "로그인 링크 href 외부 도메인 검증 — node-18 (dashboard.sendbird.com)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@external_link"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s2-expect-href",
+          "type": "expect",
+          "name": "href 가 dashboard.sendbird.com 포함 — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "dashboard.sendbird.com",
+            "targetRef": {
+              "nodeId": "node-18"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "a.btn.theme-text"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-cap-href",
+          "type": "capture",
+          "name": "href 속성 캡처 — capture attribute",
+          "targetRef": {
+            "nodeId": "node-18"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a.btn.theme-text"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "loginHref",
+            "attributeName": "href"
+          }
+        },
+        {
+          "stepId": "s2-cap-shot",
+          "type": "capture",
+          "name": "로그인 영역 스크린샷",
+          "targetRef": {
+            "nodeId": "node-18"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a.btn.theme-text"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "loginShot"
+          }
+        },
+        {
+          "stepId": "s2-cap-innertext",
+          "type": "capture",
+          "name": "innerText 캡처",
+          "targetRef": {
+            "nodeId": "node-18"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a.btn.theme-text"
+            }
+          },
+          "capture": {
+            "kind": "innerText",
+            "saveAs": "loginInner"
+          }
+        },
+        {
+          "stepId": "s2-cap-textcontent",
+          "type": "capture",
+          "name": "textContent 캡처",
+          "targetRef": {
+            "nodeId": "node-18"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a.btn.theme-text"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "loginTextContent"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 3 ━━",
+      "_covers": "스텝: capture(aria·text)·click·expect | 매처: textOrAriaStateChanged·toChangeFromStored | 시그널: domChanged·domChangedOptional | trigger-1 재현 (dropdown 노출)",
+      "scenarioId": "SENDBIRD-TOGGLE-003",
+      "title": "헤더 토글 클릭 → dropdown 노출 — trigger-1 재현 (node-9)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@dropdown"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s3-cap-aria",
+          "type": "capture",
+          "name": "토글 aria 사전 캡처",
+          "targetRef": {
+            "nodeId": "node-9"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.toggle"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "toggleAriaBefore"
+          }
+        },
+        {
+          "stepId": "s3-cap-text",
+          "type": "capture",
+          "name": "토글 text 사전 캡처",
+          "targetRef": {
+            "nodeId": "node-9"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.toggle"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "toggleTextBefore"
+          }
+        },
+        {
+          "stepId": "s3-click-toggle",
+          "type": "click",
+          "name": "토글 클릭 — domChanged 필수",
+          "targetRef": {
+            "nodeId": "node-9"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.toggle"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s3-expect-changed",
+          "type": "expect",
+          "name": "aria/text 변화 — textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "storedTextKey": "toggleTextBefore",
+            "storedAriaKey": "toggleAriaBefore",
+            "targetRef": {
+              "nodeId": "node-9"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.toggle"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-aria-diff",
+          "type": "expect",
+          "name": "aria 변화 — toChangeFromStored",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "toggleAriaBefore",
+            "targetRef": {
+              "nodeId": "node-9"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.toggle"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 4 ━━",
+      "_covers": "스텝: waitFor·expect·capture(html) | 매처: toBeVisible·toHaveText·toContainText | 히어로 h1 검증",
+      "scenarioId": "SENDBIRD-HERO-004",
+      "title": "히어로 h1 한국어 카피 검증 — node-29",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@hero"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s4-waitfor",
+          "type": "waitFor",
+          "name": "h1 렌더링 대기",
+          "targetRef": {
+            "nodeId": "node-29"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h1"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s4-expect-visible",
+          "type": "expect",
+          "name": "히어로 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-29"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h1"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-text",
+          "type": "expect",
+          "name": "h1 텍스트 정확 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "초개인화 고객 경험의 시작 브랜드 맞춤형 AI 플랫폼",
+            "targetRef": {
+              "nodeId": "node-29"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h1"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-contain",
+          "type": "expect",
+          "name": "키워드 'AI 플랫폼' 포함 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "AI 플랫폼",
+            "targetRef": {
+              "nodeId": "node-29"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h1"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 5 ━━",
+      "_covers": "스텝: scroll·scrollToElement·expect | 매처: toHaveCountGreaterThan·toHaveScrollYLessThanOrEqual·toContainText | 다중 h2 + 스크롤",
+      "scenarioId": "SENDBIRD-SECTIONS-005",
+      "title": "섹션 h2 카운트 + 스크롤 — node-39 'delight.ai' / node-69 '센드버드 커뮤니케이션 API'",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@section",
+        "@scroll"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s5-scroll-down",
+          "type": "scroll",
+          "name": "300px 아래 스크롤",
+          "scroll": {
+            "direction": "down",
+            "by": 300
+          }
+        },
+        {
+          "stepId": "s5-expect-scrollY",
+          "type": "expect",
+          "name": "scrollY 1500 이하 — toHaveScrollYLessThanOrEqual",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 1500
+          }
+        },
+        {
+          "stepId": "s5-scrollTo-h2",
+          "type": "scrollToElement",
+          "name": "delight.ai 헤딩으로 스크롤",
+          "targetRef": {
+            "nodeId": "node-39"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h2.style-h1"
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-h2-count",
+          "type": "expect",
+          "name": "h2.style-h1 가 2개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 1,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2.style-h1"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-delight",
+          "type": "expect",
+          "name": "node-39 'delight.ai' 텍스트 포함 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "delight",
+            "targetRef": {
+              "nodeId": "node-39"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2.style-h1"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-api",
+          "type": "expect",
+          "name": "node-69 '센드버드 커뮤니케이션 API' 포함 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "센드버드",
+            "targetRef": {
+              "nodeId": "node-69"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2.style-h1"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 6 ━━",
+      "_covers": "스텝: click·waitFor·capture(url)·expect | 매처: toHaveURL·toContainURL·toSatisfyAny | 시그널: urlChanged·navigationComplete·networkRequest | 외부 dashboard 이동",
+      "scenarioId": "SENDBIRD-AUTHNAV-006",
+      "title": "로그인 클릭 → dashboard.sendbird.com 이동 (node-18)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@auth_redirect"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s6-click",
+          "type": "click",
+          "name": "로그인 클릭 — urlChanged 필수",
+          "targetRef": {
+            "nodeId": "node-18"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a.btn.theme-text"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            },
+            {
+              "type": "networkRequest",
+              "required": false,
+              "urlContains": "dashboard.sendbird.com"
+            }
+          ],
+          "timeoutMs": 10000
+        },
+        {
+          "stepId": "s6-waitfor",
+          "type": "waitFor",
+          "name": "외부 호스트 로드",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s6-expect-url",
+          "type": "expect",
+          "name": "URL 정확 — toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://dashboard.sendbird.com/auth/signin"
+          }
+        },
+        {
+          "stepId": "s6-expect-contain",
+          "type": "expect",
+          "name": "URL 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "dashboard.sendbird.com"
+          }
+        },
+        {
+          "stepId": "s6-expect-any",
+          "type": "expect",
+          "name": "host 또는 path 중 하나 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "urlContains",
+                "value": "dashboard"
+              },
+              {
+                "type": "urlContains",
+                "value": "/auth/signin"
+              }
+            ]
+          }
+        },
+        {
+          "stepId": "s6-cap-url",
+          "type": "capture",
+          "name": "최종 URL 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "dashboardUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 7 ━━",
+      "_covers": "스텝: fill·press·select·check·uncheck·expect | 매처: toHaveValue | Contact Sales 폼 (@virtual)",
+      "_virtual": "센드버드 /ko/contact-sales 폼 가상화. 실제 폼은 nextCandidates에 있으나 분석 페이지(랜딩)에는 없음. fill/select/check/uncheck/press 학습 신호.",
+      "scenarioId": "SENDBIRD-CONTACT-007",
+      "title": "Contact Sales 폼 — fill·select·check·uncheck·press (@virtual)",
+      "priority": "P2",
+      "tags": [
+        "@virtual",
+        "@form_coverage"
+      ],
+      "data": {
+        "email": "qa@example.com",
+        "industry": "saas"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko/contact-sales"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s7-fill-email",
+          "type": "fill",
+          "name": "이메일 입력",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='email']"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.email}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s7-expect-value",
+          "type": "expect",
+          "name": "값 일치 — toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "qa@example.com",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[name='email']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-cap-value",
+          "type": "capture",
+          "name": "value 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='email']"
+            }
+          },
+          "capture": {
+            "kind": "value",
+            "saveAs": "emailValue"
+          }
+        },
+        {
+          "stepId": "s7-select-industry",
+          "type": "select",
+          "name": "업종 select",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "select[name='industry']"
+            }
+          },
+          "timeoutMs": 5000,
+          "input": {
+            "value": "${data.industry}"
+          }
+        },
+        {
+          "stepId": "s7-check-tos",
+          "type": "check",
+          "name": "약관 체크",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='agree']"
+            }
+          }
+        },
+        {
+          "stepId": "s7-uncheck-tos",
+          "type": "uncheck",
+          "name": "약관 해제",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='agree']"
+            }
+          }
+        },
+        {
+          "stepId": "s7-press-tab",
+          "type": "press",
+          "name": "Tab 키",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='email']"
+            }
+          },
+          "key": "Tab"
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 8 ━━",
+      "_covers": "스텝: click·expect | 매처: toContainURL·toHaveURL | nextCandidates 활용 — pricing 페이지 이동 (@virtual)",
+      "_virtual": "/ko/pricing/chat 으로의 navigation 가상화. nextCandidates에서 enqueue_now로 식별되었으나 실제 nav 링크가 분석에 잡히지 않음.",
+      "scenarioId": "SENDBIRD-PRICING-008",
+      "title": "Pricing 페이지 navigation — /ko/pricing/chat (@virtual)",
+      "priority": "P2",
+      "tags": [
+        "@virtual",
+        "@navigation"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s8-click-pricing",
+          "type": "click",
+          "name": "Pricing 메뉴 클릭",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "Pricing"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            },
+            {
+              "type": "urlChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s8-expect-url",
+          "type": "expect",
+          "name": "URL 정확 — toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://sendbird.com/ko/pricing/chat"
+          }
+        },
+        {
+          "stepId": "s8-expect-contain",
+          "type": "expect",
+          "name": "URL 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "/pricing"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 9 ━━",
+      "_covers": "스텝: expect | 매처: toBeHidden·toSatisfyAny | 네거티브",
+      "scenarioId": "SENDBIRD-NEGATIVE-009",
+      "title": "네거티브 — 결제/체크박스 부재 + 핵심 카피 노출 보증",
+      "priority": "P2",
+      "tags": [
+        "@negative",
+        "@safety"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s9-expect-no-payform",
+          "type": "expect",
+          "name": "결제 폼 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "form[action*='payment']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-no-checkbox",
+          "type": "expect",
+          "name": "랜딩에 일반 checkbox 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[type='checkbox']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-any-key",
+          "type": "expect",
+          "name": "히어로 또는 로그인 노출 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "textVisible",
+                "value": "AI 플랫폼"
+              },
+              {
+                "type": "textVisible",
+                "value": "로그인"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 10 ━━",
+      "_covers": "스텝: scrollToElement·capture(text·screenshot)·expect | 매처: toBeVisible | 헤더 nav 컨테이너 (node-6)",
+      "scenarioId": "SENDBIRD-NAVCONT-010",
+      "title": "헤더 nav 컨테이너 (node-6 div.columns.max-w-l) 가시성 + 캡처",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@nav"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s10-scrollTo",
+          "type": "scrollToElement",
+          "name": "헤더로 스크롤",
+          "targetRef": {
+            "nodeId": "node-6"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "div.columns.max-w-l"
+            }
+          }
+        },
+        {
+          "stepId": "s10-expect-visible",
+          "type": "expect",
+          "name": "헤더 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-6"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "div.columns.max-w-l"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s10-cap-text",
+          "type": "capture",
+          "name": "헤더 text 캡처",
+          "targetRef": {
+            "nodeId": "node-6"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "div.columns.max-w-l"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "headerText"
+          }
+        },
+        {
+          "stepId": "s10-cap-shot",
+          "type": "capture",
+          "name": "헤더 스크린샷",
+          "targetRef": {
+            "nodeId": "node-6"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "div.columns.max-w-l"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "headerShot"
+          }
+        }
+      ]
+    }
+  ]
+}

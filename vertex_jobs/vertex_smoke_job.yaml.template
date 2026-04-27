@@ -1,0 +1,33 @@
+workerPoolSpecs:
+  - machineSpec:
+      machineType: n1-standard-4
+    replicaCount: 1
+    containerSpec:
+      imageUri: ${ARTIFACT_REGISTRY_PREFIX}/gemma4-mind2web:latest
+      args:
+        - --model_name_or_path
+        - hf-internal-testing/tiny-random-LlamaForCausalLM
+        - --train_file
+        - gs://${GCS_BUCKET}/mind2web/train.jsonl
+        - --validation_file
+        - gs://${GCS_BUCKET}/mind2web/valid.jsonl
+        - --output_dir
+        - gs://${GCS_BUCKET}/outputs/vertex-smoke-20260421-1700
+        - --per_device_train_batch_size
+        - "1"
+        - --gradient_accumulation_steps
+        - "1"
+        - --num_train_epochs
+        - "1"
+        - --logging_steps
+        - "1"
+        - --save_steps
+        - "2"
+        - --eval_steps
+        - "2"
+        - --max_seq_length
+        - "128"
+        - --use_qlora
+        - "false"
+        - --resume_from_checkpoint
+        - "false"

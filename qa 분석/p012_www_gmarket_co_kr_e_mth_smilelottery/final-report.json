@@ -1,0 +1,2265 @@
+{
+  "jobId": "2026-04-24T03-52-12-4250617b",
+  "startedAt": "2026-04-24T03:53:15.463Z",
+  "finishedAt": "2026-04-24T03:53:22.500Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://www.gmarket.co.kr/e/mth/smilelottery",
+    "title": "G마켓 - 지금부터의 마켓",
+    "hostname": "www.gmarket.co.kr",
+    "normalizedPath": "/e/mth/smilelottery",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p012_www_gmarket_co_kr_e_mth_smilelottery/baseline.png",
+      "baselineAnnotated": "outputs/p012_www_gmarket_co_kr_e_mth_smilelottery/baseline-annotated.png"
+    }
+  },
+  "pageReadiness": {
+    "introOverlay": {
+      "present": false
+    },
+    "requiresWaitBeforeAssertions": false
+  },
+  "regions": [
+    {
+      "regionType": "unknown",
+      "totalNodeCount": 438,
+      "keptElementCount": 82,
+      "note": "Showing 8 of 82 kept elements",
+      "elementIds": [
+        "node-10",
+        "node-11",
+        "node-13",
+        "node-14",
+        "node-21",
+        "node-25",
+        "node-34",
+        "node-38"
+      ]
+    },
+    {
+      "regionType": "footer",
+      "totalNodeCount": 52,
+      "keptElementCount": 4,
+      "elementIds": [
+        "node-814",
+        "node-832",
+        "node-847",
+        "node-853"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-10",
+      "category": "form",
+      "tag": "form",
+      "actionType": "fill",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "form.form"
+        }
+      ],
+      "bbox": {
+        "x": 537,
+        "y": 26,
+        "width": 549,
+        "height": 44
+      },
+      "purpose": "form_submit",
+      "group": "unknown"
+    },
+    {
+      "id": "node-11",
+      "category": "search",
+      "tag": "fieldset",
+      "actionType": "fill",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#skip-navigation-search"
+        }
+      ],
+      "bbox": {
+        "x": 537,
+        "y": 26,
+        "width": 549,
+        "height": 44
+      },
+      "purpose": "search_submit",
+      "group": "unknown"
+    },
+    {
+      "id": "node-13",
+      "category": "input",
+      "tag": "input",
+      "actionType": "fill",
+      "importance": "medium",
+      "interactionModel": "form_interaction",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#form__search-keyword"
+        }
+      ],
+      "bbox": {
+        "x": 545,
+        "y": 33,
+        "width": 533,
+        "height": 29
+      },
+      "purpose": "search_input",
+      "type": "text",
+      "group": "unknown"
+    },
+    {
+      "id": "node-14",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__search.general-clk-spm-d"
+        }
+      ],
+      "bbox": {
+        "x": 1037,
+        "y": 31,
+        "width": 32,
+        "height": 32
+      },
+      "purpose": "secondary_cta",
+      "type": "submit",
+      "group": "unknown"
+    },
+    {
+      "id": "node-21",
+      "category": "login",
+      "tag": "li",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "li.list-item.list-item--mypage"
+        }
+      ],
+      "bbox": {
+        "x": 1354,
+        "y": 8,
+        "width": 75,
+        "height": 80
+      },
+      "purpose": "auth_entry",
+      "group": "unknown"
+    },
+    {
+      "id": "node-25",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#button__recent-layer"
+        }
+      ],
+      "bbox": {
+        "x": 1429,
+        "y": 8,
+        "width": 74,
+        "height": 80
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-34",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "전체 카테고리"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__category-all"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 82,
+        "width": 150,
+        "height": 60
+      },
+      "purpose": "secondary_cta",
+      "text": "전체 카테고리",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-38",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "베스트"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__service"
+        }
+      ],
+      "bbox": {
+        "x": 535,
+        "y": 94,
+        "width": 41,
+        "height": 32
+      },
+      "purpose": "detail_link",
+      "text": "베스트",
+      "href": "https://www.gmarket.co.kr/n/best",
+      "group": "unknown"
+    },
+    {
+      "id": "node-40",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "슈퍼딜"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__service"
+        }
+      ],
+      "bbox": {
+        "x": 594,
+        "y": 94,
+        "width": 41,
+        "height": 32
+      },
+      "purpose": "detail_link",
+      "text": "슈퍼딜",
+      "href": "https://www.gmarket.co.kr/n/superdeal",
+      "group": "unknown"
+    },
+    {
+      "id": "node-45",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "이마트몰"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__service"
+        }
+      ],
+      "bbox": {
+        "x": 755,
+        "y": 94,
+        "width": 55,
+        "height": 32
+      },
+      "purpose": "detail_link",
+      "text": "이마트몰",
+      "href": "https://www.gmarket.co.kr/n/emartmall",
+      "group": "unknown"
+    },
+    {
+      "id": "node-47",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "스타배송"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__service"
+        }
+      ],
+      "bbox": {
+        "x": 828,
+        "y": 94,
+        "width": 55,
+        "height": 32
+      },
+      "purpose": "detail_link",
+      "text": "스타배송",
+      "href": "https://www.gmarket.co.kr/n/stardelivery",
+      "group": "unknown"
+    },
+    {
+      "id": "node-49",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "꼭 멤버십"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__service"
+        }
+      ],
+      "bbox": {
+        "x": 901,
+        "y": 94,
+        "width": 59,
+        "height": 32
+      },
+      "purpose": "external_link",
+      "text": "꼭 멤버십",
+      "href": "https://m.gmarket.co.kr/n/showroom/membership",
+      "group": "unknown"
+    },
+    {
+      "id": "node-56",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "로그인"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__usermenu"
+        }
+      ],
+      "bbox": {
+        "x": 1329,
+        "y": 94,
+        "width": 36,
+        "height": 32
+      },
+      "purpose": "auth_entry",
+      "text": "로그인",
+      "href": "https://signinssl.gmarket.co.kr/login/login?url=https%3A%2F%2Fwww.gmarket.co.kr%2Fe%2Fmth%2Fsmilelottery",
+      "group": "unknown"
+    },
+    {
+      "id": "node-58",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "회원가입"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__usermenu"
+        }
+      ],
+      "bbox": {
+        "x": 1382,
+        "y": 94,
+        "width": 48,
+        "height": 32
+      },
+      "purpose": "auth_entry",
+      "text": "회원가입",
+      "href": "https://sslmember2.gmarket.co.kr/Registration/MemberRegistrationBuyer",
+      "group": "unknown"
+    },
+    {
+      "id": "node-60",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "고객센터"
+        },
+        {
+          "strategy": "css",
+          "value": "a.link__usermenu"
+        }
+      ],
+      "bbox": {
+        "x": 1446,
+        "y": 94,
+        "width": 48,
+        "height": 32
+      },
+      "purpose": "external_link",
+      "text": "고객센터",
+      "href": "https://help.gmarket.co.kr/tcs/Main",
+      "group": "unknown"
+    },
+    {
+      "id": "node-62",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "Global"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__usermenu--global"
+        }
+      ],
+      "bbox": {
+        "x": 1511,
+        "y": 94,
+        "width": 49,
+        "height": 32
+      },
+      "purpose": "secondary_cta",
+      "text": "Global",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-69",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.text__title"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": 278,
+        "width": 1920,
+        "height": 60
+      },
+      "text": "꽝 없는 100% 당첨",
+      "group": "unknown"
+    },
+    {
+      "id": "node-107",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "스마일복권 이벤트 안내"
+        },
+        {
+          "strategy": "css",
+          "value": "button.button__notice"
+        }
+      ],
+      "bbox": {
+        "x": 740,
+        "y": 986,
+        "width": 440,
+        "height": 48
+      },
+      "purpose": "secondary_cta",
+      "text": "스마일복권 이벤트 안내",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-110",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.text__title"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": 1174,
+        "width": 1920,
+        "height": 120
+      },
+      "text": "오늘 당첨 받은 사라지기 전에",
+      "group": "unknown"
+    },
+    {
+      "id": "node-116",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.link__item-card"
+        }
+      ],
+      "bbox": {
+        "x": 448,
+        "y": 1334,
+        "width": 244,
+        "height": 376
+      },
+      "purpose": "secondary_cta",
+      "href": "javascript:window.open('https://item.gmarket.co.kr/Item?goodscode=2214017847');",
+      "role": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-136",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.link__item-card"
+        }
+      ],
+      "bbox": {
+        "x": 708,
+        "y": 1334,
+        "width": 244,
+        "height": 398
+      },
+      "purpose": "secondary_cta",
+      "href": "javascript:window.open('https://item.gmarket.co.kr/Item?goodscode=4628023357');",
+      "role": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-159",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.link__item-card"
+        }
+      ],
+      "bbox": {
+        "x": 968,
+        "y": 1334,
+        "width": 244,
+        "height": 356
+      },
+      "purpose": "secondary_cta",
+      "href": "javascript:window.open('https://item.gmarket.co.kr/Item?goodscode=4727274354');",
+      "role": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-174",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.link__item-card"
+        }
+      ],
+      "bbox": {
+        "x": 1228,
+        "y": 1334,
+        "width": 244,
+        "height": 356
+      },
+      "purpose": "secondary_cta",
+      "href": "javascript:window.open('https://item.gmarket.co.kr/Item?goodscode=2034946198');",
+      "role": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-189",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.link__item-card"
+        }
+      ],
+      "bbox": {
+        "x": 448,
+        "y": 1764,
+        "width": 244,
+        "height": 376
+      },
+      "purpose": "secondary_cta",
+      "href": "javascript:window.open('https://item.gmarket.co.kr/Item?goodscode=1562379826');",
+      "role": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-212",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.link__item-card"
+        }
+      ],
+      "bbox": {
+        "x": 708,
+        "y": 1764,
+        "width": 244,
+        "height": 376
+      },
+      "purpose": "secondary_cta",
+      "href": "javascript:window.open('https://item.gmarket.co.kr/Item?goodscode=1199195638');",
+      "role": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-232",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.link__item-card"
+        }
+      ],
+      "bbox": {
+        "x": 968,
+        "y": 1764,
+        "width": 244,
+        "height": 376
+      },
+      "purpose": "secondary_cta",
+      "href": "javascript:window.open('https://item.gmarket.co.kr/Item?goodscode=3039555146');",
+      "role": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-252",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.link__item-card"
+        }
+      ],
+      "bbox": {
+        "x": 1228,
+        "y": 1764,
+        "width": 244,
+        "height": 376
+      },
+      "purpose": "secondary_cta",
+      "href": "javascript:window.open('https://item.gmarket.co.kr/Item?goodscode=1158321387');",
+      "role": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-272",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.link__item-card"
+        }
+      ],
+      "bbox": {
+        "x": 448,
+        "y": 2172,
+        "width": 244,
+        "height": 376
+      },
+      "purpose": "secondary_cta",
+      "href": "javascript:window.open('https://item.gmarket.co.kr/Item?goodscode=2815677231');",
+      "role": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-292",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.link__item-card"
+        }
+      ],
+      "bbox": {
+        "x": 708,
+        "y": 2172,
+        "width": 244,
+        "height": 376
+      },
+      "purpose": "secondary_cta",
+      "href": "javascript:window.open('https://item.gmarket.co.kr/Item?goodscode=2191515947');",
+      "role": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-312",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.link__item-card"
+        }
+      ],
+      "bbox": {
+        "x": 968,
+        "y": 2172,
+        "width": 244,
+        "height": 376
+      },
+      "purpose": "secondary_cta",
+      "href": "javascript:window.open('https://item.gmarket.co.kr/Item?goodscode=4295143993');",
+      "role": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-332",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.link__item-card"
+        }
+      ],
+      "bbox": {
+        "x": 1228,
+        "y": 2172,
+        "width": 244,
+        "height": 356
+      },
+      "purpose": "secondary_cta",
+      "href": "javascript:window.open('https://item.gmarket.co.kr/Item?goodscode=2867884928');",
+      "role": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-355",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.text__title"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": 2967,
+        "width": 1920,
+        "height": 120
+      },
+      "text": "매일매일! 소원을 말해봐 응모하면 이루어질 지니",
+      "group": "unknown"
+    },
+    {
+      "id": "node-359",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "소원 쓰고 응모하기"
+        },
+        {
+          "strategy": "css",
+          "value": "button.button.button__apply"
+        }
+      ],
+      "bbox": {
+        "x": 750,
+        "y": 3543,
+        "width": 420,
+        "height": 72
+      },
+      "purpose": "secondary_cta",
+      "text": "소원 쓰고 응모하기",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-367",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "유의사항"
+        },
+        {
+          "strategy": "css",
+          "value": "button.button__notice"
+        }
+      ],
+      "bbox": {
+        "x": 740,
+        "y": 3811,
+        "width": 440,
+        "height": 48
+      },
+      "purpose": "secondary_cta",
+      "text": "유의사항",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-373",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.text__title"
+        }
+      ],
+      "bbox": {
+        "x": 522,
+        "y": 4043,
+        "width": 876,
+        "height": 60
+      },
+      "text": "을 함께 들어주세요!",
+      "group": "unknown"
+    },
+    {
+      "id": "node-378",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "최신순"
+        },
+        {
+          "strategy": "css",
+          "value": "button.button__sort.button__sort-date"
+        }
+      ],
+      "bbox": {
+        "x": 889,
+        "y": 4127,
+        "width": 59,
+        "height": 22
+      },
+      "purpose": "secondary_cta",
+      "text": "최신순",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-380",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "좋아요순"
+        },
+        {
+          "strategy": "css",
+          "value": "button.button__sort.button__sort-date"
+        }
+      ],
+      "bbox": {
+        "x": 949,
+        "y": 4127,
+        "width": 74,
+        "height": 22
+      },
+      "purpose": "secondary_cta",
+      "text": "좋아요순",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-398",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 542,
+        "y": 4480,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-400",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 589,
+        "y": 4480,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-418",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 714,
+        "y": 4500,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-420",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 761,
+        "y": 4500,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-438",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 887,
+        "y": 4460,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-440",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 933,
+        "y": 4460,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-458",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1059,
+        "y": 4500,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-460",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1106,
+        "y": 4500,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-474",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "더보기"
+        },
+        {
+          "strategy": "css",
+          "value": "button.button__detail-more"
+        }
+      ],
+      "bbox": {
+        "x": 1335,
+        "y": 4469,
+        "width": 36,
+        "height": 20
+      },
+      "purpose": "expand_more",
+      "text": "더보기",
+      "group": "unknown"
+    },
+    {
+      "id": "node-480",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 4540,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-482",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1278,
+        "y": 4540,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-500",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 542,
+        "y": 4843,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-502",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 589,
+        "y": 4843,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-520",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 714,
+        "y": 4863,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-522",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 761,
+        "y": 4863,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-540",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 887,
+        "y": 4803,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-542",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 933,
+        "y": 4803,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-556",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "더보기"
+        },
+        {
+          "strategy": "css",
+          "value": "button.button__detail-more"
+        }
+      ],
+      "bbox": {
+        "x": 1167,
+        "y": 4832,
+        "width": 36,
+        "height": 20
+      },
+      "purpose": "expand_more",
+      "text": "더보기",
+      "group": "unknown"
+    },
+    {
+      "id": "node-562",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1059,
+        "y": 4903,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-564",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1106,
+        "y": 4903,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-582",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 4883,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-584",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1278,
+        "y": 4883,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-602",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 542,
+        "y": 5206,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-604",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 589,
+        "y": 5206,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-622",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 714,
+        "y": 5206,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-624",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 761,
+        "y": 5206,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-638",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "더보기"
+        },
+        {
+          "strategy": "css",
+          "value": "button.button__detail-more"
+        }
+      ],
+      "bbox": {
+        "x": 990,
+        "y": 5135,
+        "width": 36,
+        "height": 20
+      },
+      "purpose": "expand_more",
+      "text": "더보기",
+      "group": "unknown"
+    },
+    {
+      "id": "node-644",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 887,
+        "y": 5206,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-646",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 933,
+        "y": 5206,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-664",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1059,
+        "y": 5226,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-666",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1106,
+        "y": 5226,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-680",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "더보기"
+        },
+        {
+          "strategy": "css",
+          "value": "button.button__detail-more"
+        }
+      ],
+      "bbox": {
+        "x": 1339,
+        "y": 5235,
+        "width": 36,
+        "height": 20
+      },
+      "purpose": "expand_more",
+      "text": "더보기",
+      "group": "unknown"
+    },
+    {
+      "id": "node-686",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 5306,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-688",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1278,
+        "y": 5306,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-706",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 542,
+        "y": 5549,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-708",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 589,
+        "y": 5549,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-726",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 714,
+        "y": 5549,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-728",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 761,
+        "y": 5549,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-746",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 887,
+        "y": 5549,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-748",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 933,
+        "y": 5549,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-766",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1059,
+        "y": 5589,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-768",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1106,
+        "y": 5589,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-786",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__favorite.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1232,
+        "y": 5649,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-788",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.button__reply.sprite__honeyitem--before"
+        }
+      ],
+      "bbox": {
+        "x": 1278,
+        "y": 5649,
+        "width": 31,
+        "height": 20
+      },
+      "purpose": "secondary_cta",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-793",
+      "category": "modal",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "내 친구에게 공유하기"
+        },
+        {
+          "strategy": "css",
+          "value": "#shareModal"
+        }
+      ],
+      "bbox": {
+        "x": 750,
+        "y": 7115,
+        "width": 420,
+        "height": 72
+      },
+      "purpose": "modal_open",
+      "text": "내 친구에게 공유하기",
+      "type": "button",
+      "group": "unknown"
+    },
+    {
+      "id": "node-814",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "판매자서비스"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__sellermenu"
+        }
+      ],
+      "bbox": {
+        "x": 1443,
+        "y": 7267,
+        "width": 117,
+        "height": 34
+      },
+      "purpose": "footer_navigation",
+      "text": "판매자서비스",
+      "type": "button",
+      "group": "footer"
+    },
+    {
+      "id": "node-832",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "전자상거래법상의 소비자분쟁해결기준"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__legal-info"
+        }
+      ],
+      "bbox": {
+        "x": 888,
+        "y": 7454,
+        "width": 208,
+        "height": 20
+      },
+      "purpose": "footer_navigation",
+      "text": "전자상거래법상의 소비자분쟁해결기준",
+      "type": "button",
+      "group": "footer"
+    },
+    {
+      "id": "node-847",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "콘텐츠산업 진흥법에 따른 표시"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__notice"
+        }
+      ],
+      "bbox": {
+        "x": 850,
+        "y": 7555,
+        "width": 139,
+        "height": 20
+      },
+      "purpose": "footer_navigation",
+      "text": "콘텐츠산업 진흥법에 따른 표시",
+      "type": "button",
+      "group": "footer"
+    },
+    {
+      "id": "node-853",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "interactionModel": "static_navigation",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "수상·인증 내역"
+        },
+        {
+          "strategy": "css",
+          "value": "#button__award-layer"
+        }
+      ],
+      "bbox": {
+        "x": 510,
+        "y": 7610,
+        "width": 83,
+        "height": 18
+      },
+      "purpose": "footer_navigation",
+      "text": "수상·인증 내역",
+      "type": "button",
+      "group": "footer"
+    }
+  ],
+  "triggerResults": [],
+  "nextCandidates": [
+    {
+      "url": "https://www.gmarket.co.kr/n/expressshop/home",
+      "normalizedPath": "/n/expressshop/home",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/expressshop/home is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/list?category=200001921&s=8",
+      "normalizedPath": "/n/list",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/list is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/e/mth/smilelottery/detail/435007",
+      "normalizedPath": "/e/mth/smilelottery/detail/{id}",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/e/accessibility/screenreader",
+      "normalizedPath": "/e/accessibility/screenreader",
+      "decision": "skip_existing_known_page",
+      "reason": "path /e/accessibility/screenreader is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "http://www.gmarket.co.kr/include/About01.asp",
+      "normalizedPath": "/include/About01.asp",
+      "decision": "skip_existing_known_page",
+      "reason": "path /include/About01.asp is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "http://www.gmarket.co.kr/include/About02.asp",
+      "normalizedPath": "/include/About02.asp",
+      "decision": "skip_existing_known_page",
+      "reason": "path /include/About02.asp is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "http://www.gmarket.co.kr/gmap/gmap_cp.asp",
+      "normalizedPath": "/gmap/gmap_cp.asp",
+      "decision": "skip_existing_known_page",
+      "reason": "path /gmap/gmap_cp.asp is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/gmap/vero_main.asp",
+      "normalizedPath": "/gmap/vero_main.asp",
+      "decision": "skip_existing_known_page",
+      "reason": "path /gmap/vero_main.asp is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.gmarket.co.kr/n/search",
+      "normalizedPath": "/n/search",
+      "decision": "skip_existing_known_page",
+      "reason": "path /n/search is already known in the graph (not yet analyzed)",
+      "authRequired": false
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 490,
+    "compactElementCount": 86,
+    "droppedNodeCount": 404,
+    "compactRegionCount": 2,
+    "rawTriggerCount": 0,
+    "compactTriggerResultCount": 0,
+    "candidateCount": 9,
+    "estimatedReductionRatio": "82%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.gmarket.co.kr/",
+    "requestUrl": "https://www.gmarket.co.kr/e/mth/smilelottery",
+    "rootHost": "www.gmarket.co.kr",
+    "inputPage": {
+      "requestUrl": "https://www.gmarket.co.kr/e/mth/smilelottery",
+      "finalUrl": "https://www.gmarket.co.kr/e/mth/smilelottery",
+      "nodeId": "1730b94d-4b0c-4fb8-9c0f-d3b10139fd42",
+      "dedupKey": "www.gmarket.co.kr/e/mth/smilelottery",
+      "normalizedPath": "/e/mth/smilelottery",
+      "displayPath": "/e/mth/smilelottery",
+      "graphNodeCreated": false
+    },
+    "queueReadyCount": 1,
+    "holdCount": 0,
+    "skippedCount": 15,
+    "graphUpdate": {
+      "inputNodeCreated": false,
+      "candidateNodeCreated": 1,
+      "graphEdgeCreatedCount": 15
+    },
+    "phase1Summary": {
+      "rawNodeCount": 490,
+      "triggerCandidateCount": 0,
+      "triggerExecutedCount": 0,
+      "changedTriggerCount": 0,
+      "navigatedAwayCount": 0,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

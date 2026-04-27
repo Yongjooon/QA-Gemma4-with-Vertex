@@ -1,0 +1,1325 @@
+{
+  "_comment": "몰로코(www.moloco.com/ko) 한국어 랜딩 기반 QA 스위트. analysisJobId 2026-04-22T06-38-09-417012bd. B2B AdTech/ML 마케팅 사이트 — 다중 dropdown nav / 검색 / 문의하기 CTA / 솔루션 탭 / 파트너 캐러셀 / 이메일 구독 폼(node-166/171/174) / 다국어(zh/ja/vi/id/de) / 풍부한 푸터 솔루션 링크 (몰로코 광고/SDK/커머스미디어/스트리밍/에이전시).",
+  "suiteId": "MOLOCO-COMPREHENSIVE-QA-SUITE-001",
+  "title": "몰로코 한국어 랜딩 종합 QA 스위트 (10 시나리오, B2B AdTech)",
+  "description": "헤더 nav + dropdown 다중 (S1-S2) + 문의하기/검색 (S3) + 히어로 + 솔루션 탭 (S4-S5) + 파트너 캐러셀 (S6) + 이메일 구독 폼 fill/submit (S7) + 다국어 + 푸터 솔루션 + 가상 (S8-S10)",
+  "analysisContext": {
+    "analysisJobId": "2026-04-22T06-38-09-417012bd",
+    "finalUrl": "https://www.moloco.com/ko",
+    "pageTitle": "Moloco | AI 광고로 비즈니스 성장과 수익을 극대화하세요"
+  },
+  "environment": {
+    "baseURL": "https://www.moloco.com",
+    "locale": "ko-KR",
+    "timezoneId": "Asia/Seoul",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false,
+      "maxStepRetries": 1,
+      "timeoutMs": 15000,
+      "expectTimeoutMs": 5000,
+      "captureOnFailure": true,
+      "captureOnSuccess": false
+    },
+    "reporting": {
+      "attachStepInputs": true,
+      "attachResolvedTargets": true,
+      "saveTrace": true,
+      "saveVideoOnFailure": true,
+      "saveScreenshotOnFailure": true
+    },
+    "safety": {
+      "_note": "몰로코는 모두 in-scope navigation. 외부 도메인 없음. allowExternalNavigation=false 가능. (단, 구독 폼은 HubSpot endpoint로 가능 — allowExternalNavigation=true 안전.)",
+      "allowExternalNavigation": true,
+      "allowFileUpload": false,
+      "allowDestructiveAction": false,
+      "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "_comment": "━━ SCENARIO 1 ━━",
+      "_covers": "스텝: goto·waitFor·expect·capture(text·visible·screenshot·html) | 매처: toBeVisible·toHaveText·toContainText | 시그널: elementVisible",
+      "scenarioId": "MOLOCO-HERO-001",
+      "title": "히어로 h1 — node-66 한국어 카피",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@hero"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko",
+          "timeoutMs": 15000
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1-waitfor",
+          "type": "waitFor",
+          "name": "히어로 렌더링 대기",
+          "targetRef": {
+            "nodeId": "node-66"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h1.is-semibold.h1-size"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "expectedSignals": [
+            {
+              "type": "elementVisible",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s1-expect-visible",
+          "type": "expect",
+          "name": "가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-66"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h1.is-semibold.h1-size"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-text",
+          "type": "expect",
+          "name": "h1 텍스트 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "유저 확보부터 리인게이지까지,앱 퍼포먼스 마케터를 위한",
+            "targetRef": {
+              "nodeId": "node-66"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h1.is-semibold.h1-size"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-contain",
+          "type": "expect",
+          "name": "키워드 '퍼포먼스 마케터' — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "퍼포먼스",
+            "targetRef": {
+              "nodeId": "node-66"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h1.is-semibold.h1-size"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-cap-text",
+          "type": "capture",
+          "name": "h1 text 캡처",
+          "targetRef": {
+            "nodeId": "node-66"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h1.is-semibold.h1-size"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "heroText"
+          }
+        },
+        {
+          "stepId": "s1-cap-visible",
+          "type": "capture",
+          "name": "visible 캡처",
+          "targetRef": {
+            "nodeId": "node-66"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h1.is-semibold.h1-size"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "heroVisible"
+          }
+        },
+        {
+          "stepId": "s1-cap-shot",
+          "type": "capture",
+          "name": "히어로 screenshot",
+          "targetRef": {
+            "nodeId": "node-66"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h1.is-semibold.h1-size"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "heroShot"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 2 ━━",
+      "_covers": "스텝: capture(aria·text)·click·expect | 매처: textOrAriaStateChanged·toChangeFromStored·toBeVisible | 시그널: domChanged·domChangedOptional | 헤더 dropdown 토글",
+      "scenarioId": "MOLOCO-DROPDOWN-002",
+      "title": "헤더 dropdown 토글 상태 변화 — node-9 (#w-dropdown-toggle-0)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@dropdown"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s2-cap-aria",
+          "type": "capture",
+          "name": "dropdown aria 사전",
+          "targetRef": {
+            "nodeId": "node-9"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#w-dropdown-toggle-0"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "dd0AriaBefore"
+          }
+        },
+        {
+          "stepId": "s2-cap-text",
+          "type": "capture",
+          "name": "dropdown text 사전",
+          "targetRef": {
+            "nodeId": "node-9"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#w-dropdown-toggle-0"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "dd0TextBefore"
+          }
+        },
+        {
+          "stepId": "s2-click",
+          "type": "click",
+          "name": "dropdown 클릭 — domChanged 필수",
+          "targetRef": {
+            "nodeId": "node-9"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#w-dropdown-toggle-0"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s2-expect-changed",
+          "type": "expect",
+          "name": "상태 변화 — textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "storedTextKey": "dd0TextBefore",
+            "storedAriaKey": "dd0AriaBefore",
+            "targetRef": {
+              "nodeId": "node-9"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#w-dropdown-toggle-0"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-expect-aria-diff",
+          "type": "expect",
+          "name": "aria 변화 — toChangeFromStored",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "dd0AriaBefore",
+            "targetRef": {
+              "nodeId": "node-9"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#w-dropdown-toggle-0"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-expect-nav-visible",
+          "type": "expect",
+          "name": "nav 컨테이너 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-2"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#Nav-bar-mobile"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 3 ━━",
+      "_covers": "스텝: click·waitFor·expect·capture(url·attribute) | 매처: toHaveURL·toContainURL·toHaveAttribute·toSatisfyAny | 시그널: urlChanged·navigationComplete·networkRequest | 문의하기 CTA",
+      "scenarioId": "MOLOCO-CONTACT-003",
+      "title": "문의하기 → /ko/contact-us (node-30)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@cta"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s3-expect-href",
+          "type": "expect",
+          "name": "href 검증 — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "/ko/contact-us",
+            "targetRef": {
+              "nodeId": "node-30"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "문의하기"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-cap-href",
+          "type": "capture",
+          "name": "href 캡처",
+          "targetRef": {
+            "nodeId": "node-30"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "문의하기"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "contactHref",
+            "attributeName": "href"
+          }
+        },
+        {
+          "stepId": "s3-click",
+          "type": "click",
+          "name": "문의하기 클릭",
+          "targetRef": {
+            "nodeId": "node-30"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "문의하기"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            },
+            {
+              "type": "networkRequest",
+              "required": false,
+              "urlContains": "contact"
+            }
+          ],
+          "timeoutMs": 10000
+        },
+        {
+          "stepId": "s3-waitfor",
+          "type": "waitFor",
+          "name": "페이지 로드 대기",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s3-expect-url",
+          "type": "expect",
+          "name": "URL 정확 — toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://www.moloco.com/ko/contact-us"
+          }
+        },
+        {
+          "stepId": "s3-expect-contain",
+          "type": "expect",
+          "name": "URL contact 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "/contact-us"
+          }
+        },
+        {
+          "stepId": "s3-expect-any",
+          "type": "expect",
+          "name": "moloco 또는 contact 중 하나 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "urlContains",
+                "value": "moloco"
+              },
+              {
+                "type": "urlContains",
+                "value": "contact"
+              }
+            ]
+          }
+        },
+        {
+          "stepId": "s3-cap-url",
+          "type": "capture",
+          "name": "URL 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "contactUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 4 ━━",
+      "_covers": "스텝: scrollToElement·click·waitFor·expect | 매처: toBeVisible·toHaveCountGreaterThan·toContainText | 솔루션 tablist (node-49-58)",
+      "scenarioId": "MOLOCO-TABS-004",
+      "title": "솔루션 tablist 클릭 — node-50/52/54 (3 탭)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@tabs"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s4-scrollTo",
+          "type": "scrollToElement",
+          "name": "tablist으로 스크롤",
+          "targetRef": {
+            "nodeId": "node-49"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "div.tabs-menu-2.w-tab-menu"
+            }
+          }
+        },
+        {
+          "stepId": "s4-waitfor-tabs",
+          "type": "waitFor",
+          "name": "탭 가시 대기",
+          "targetRef": {
+            "nodeId": "node-50"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#w-tabs-0-data-w-tab-0"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s4-expect-tab-count",
+          "type": "expect",
+          "name": "탭 3개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 2,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "[role='tab']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-click-tab2",
+          "type": "click",
+          "name": "두 번째 탭 클릭 — domChanged 옵션",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#w-tabs-0-data-w-tab-1"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": false
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s4-expect-panel",
+          "type": "expect",
+          "name": "탭 패널 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-58"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#w-tabs-0-data-w-pane-0"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-content-text",
+          "type": "expect",
+          "name": "탭 패널에 'Moloco' 또는 한국어 카피 — toContainText (locatorFallback)",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "Moloco",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "div.w-tab-content"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 5 ━━",
+      "_covers": "스텝: scrollToElement·waitFor·expect·capture(text·innerText) | 매처: toBeVisible·toHaveText | 섹션 헤딩 (node-86 / node-123)",
+      "scenarioId": "MOLOCO-SECTIONS-005",
+      "title": "섹션 헤딩 검증 — node-86 '파트너십' / node-123 '몰로코 최신 소식'",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@section"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s5-scrollTo-86",
+          "type": "scrollToElement",
+          "name": "파트너십 섹션 스크롤",
+          "targetRef": {
+            "nodeId": "node-86"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "세계적인 브랜드들과의 파트너십"
+            }
+          }
+        },
+        {
+          "stepId": "s5-waitfor-86",
+          "type": "waitFor",
+          "name": "h2 가시 대기",
+          "targetRef": {
+            "nodeId": "node-86"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h2.is-semibold.space-bottom-40px"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s5-expect-86-text",
+          "type": "expect",
+          "name": "node-86 텍스트 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "세계적인 브랜드들과의 파트너십",
+            "targetRef": {
+              "nodeId": "node-86"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2.is-semibold.space-bottom-40px"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-cap-86-inner",
+          "type": "capture",
+          "name": "node-86 innerText",
+          "targetRef": {
+            "nodeId": "node-86"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h2.is-semibold.space-bottom-40px"
+            }
+          },
+          "capture": {
+            "kind": "innerText",
+            "saveAs": "partnerInner"
+          }
+        },
+        {
+          "stepId": "s5-scrollTo-123",
+          "type": "scrollToElement",
+          "name": "몰로코 소식 섹션 스크롤",
+          "targetRef": {
+            "nodeId": "node-123"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "몰로코 최신 소식"
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-123-visible",
+          "type": "expect",
+          "name": "node-123 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-123"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2.is-dark-blue.is-semibold"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-cap-123-text",
+          "type": "capture",
+          "name": "node-123 text",
+          "targetRef": {
+            "nodeId": "node-123"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h2.is-dark-blue.is-semibold"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "newsHeading"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 6 ━━",
+      "_covers": "스텝: scroll·click·capture(textContent) | 매처: toHaveCountGreaterThan·toBeVisible·toHaveScrollYLessThanOrEqual | 파트너 캐러셀 화살표 + dot",
+      "scenarioId": "MOLOCO-CAROUSEL-006",
+      "title": "파트너 캐러셀 — 화살표 (node-95/96) + dot (node-98/99/100)",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@carousel"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s6-scroll",
+          "type": "scroll",
+          "name": "1500px 아래",
+          "scroll": {
+            "direction": "down",
+            "by": 1500
+          }
+        },
+        {
+          "stepId": "s6-expect-scrollY",
+          "type": "expect",
+          "name": "scrollY 5000 이하 — toHaveScrollYLessThanOrEqual",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 5000
+          }
+        },
+        {
+          "stepId": "s6-expect-dot-count",
+          "type": "expect",
+          "name": "slider dot 3개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 2,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "div.w-slider-dot"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-click-arrow",
+          "type": "click",
+          "name": "오른쪽 화살표 클릭",
+          "targetRef": {
+            "nodeId": "node-96"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "div.left-arrow-3-copy.hide-element"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s6-expect-active-visible",
+          "type": "expect",
+          "name": "활성 dot 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-99"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "div.w-slider-dot.w-active"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-cap-tc",
+          "type": "capture",
+          "name": "캐러셀 영역 textContent",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "div.w-slider"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "carouselTc"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 7 ━━",
+      "_covers": "스텝: fill·press·click·waitFor·expect·capture(value·attribute) | 매처: toHaveValue·toHaveAttribute | 시그널: networkRequest | 이메일 구독 폼 (실측)",
+      "scenarioId": "MOLOCO-SUBSCRIBE-007",
+      "title": "이메일 구독 폼 — fill node-171 + click node-174 (실측)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@form"
+      ],
+      "data": {
+        "email": "qa@example.com"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s7-scrollTo",
+          "type": "scrollToElement",
+          "name": "구독 폼으로 스크롤",
+          "targetRef": {
+            "nodeId": "node-166"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "form"
+            }
+          }
+        },
+        {
+          "stepId": "s7-fill-email",
+          "type": "fill",
+          "name": "이메일 입력",
+          "targetRef": {
+            "nodeId": "node-171"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[type='email']"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.email}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s7-expect-value",
+          "type": "expect",
+          "name": "이메일 값 — toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "qa@example.com",
+            "targetRef": {
+              "nodeId": "node-171"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[type='email']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-cap-value",
+          "type": "capture",
+          "name": "value 캡처",
+          "targetRef": {
+            "nodeId": "node-171"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[type='email']"
+            }
+          },
+          "capture": {
+            "kind": "value",
+            "saveAs": "emailValue"
+          }
+        },
+        {
+          "stepId": "s7-expect-type",
+          "type": "expect",
+          "name": "type=email 속성 — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "type",
+            "value": "email",
+            "targetRef": {
+              "nodeId": "node-171"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[type='email']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-cap-type",
+          "type": "capture",
+          "name": "type 속성 캡처",
+          "targetRef": {
+            "nodeId": "node-171"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[type='email']"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "emailType",
+            "attributeName": "type"
+          }
+        },
+        {
+          "stepId": "s7-press-tab",
+          "type": "press",
+          "name": "Tab 포커스 이동",
+          "targetRef": {
+            "nodeId": "node-171"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[type='email']"
+            }
+          },
+          "key": "Tab"
+        },
+        {
+          "stepId": "s7-click-submit",
+          "type": "click",
+          "name": "구독하기 클릭 — networkRequest 옵션",
+          "targetRef": {
+            "nodeId": "node-174"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "구독하기"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "networkRequest",
+              "required": false
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 10000
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 8 ━━",
+      "_covers": "스텝: scrollToElement·expect·capture(attribute) | 매처: toHaveAttribute·toContainText·toHaveCountGreaterThan | 푸터 솔루션 링크",
+      "scenarioId": "MOLOCO-FOOTER-008",
+      "title": "푸터 솔루션 5종 링크 — node-185~189",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@footer"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s8-scrollTo",
+          "type": "scrollToElement",
+          "name": "푸터로 스크롤",
+          "targetRef": {
+            "nodeId": "node-185"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "몰로코 광고"
+            }
+          }
+        },
+        {
+          "stepId": "s8-expect-count",
+          "type": "expect",
+          "name": "푸터 솔루션 링크 4개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 3,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "a.footer-link-new"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-expect-ads-href",
+          "type": "expect",
+          "name": "몰로코 광고 href — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "/ko/solutions/moloco-ads",
+            "targetRef": {
+              "nodeId": "node-185"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "몰로코 광고"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-expect-sdk-text",
+          "type": "expect",
+          "name": "SDK 텍스트 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "SDK",
+            "targetRef": {
+              "nodeId": "node-186"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "몰로코 SDK"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-cap-sdk-href",
+          "type": "capture",
+          "name": "SDK href 캡처",
+          "targetRef": {
+            "nodeId": "node-186"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "몰로코 SDK"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "sdkHref",
+            "attributeName": "href"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 9 ━━",
+      "_covers": "스텝: select·check·uncheck·expect | 매처: toHaveAttribute | 가상 데모 요청 폼",
+      "_virtual": "Get-a-Demo / Contact-Sales 다단 폼 가상화. select(역할/규모)/check/uncheck 학습.",
+      "scenarioId": "MOLOCO-DEMO-009",
+      "title": "가상 데모 요청 폼 — select·check·uncheck (@virtual)",
+      "priority": "P3",
+      "tags": [
+        "@virtual",
+        "@form_coverage"
+      ],
+      "data": {
+        "role": "marketing-director",
+        "company-size": "100-500"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko/contact-us"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s9-select-role",
+          "type": "select",
+          "name": "역할 select",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "select[name='role']"
+            }
+          },
+          "input": {
+            "value": "${data.role}"
+          }
+        },
+        {
+          "stepId": "s9-check-newsletter",
+          "type": "check",
+          "name": "뉴스레터 체크",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='newsletter']"
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-checked",
+          "type": "expect",
+          "name": "checked — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "checked",
+            "value": "true",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[name='newsletter']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-uncheck-newsletter",
+          "type": "uncheck",
+          "name": "뉴스레터 해제",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='newsletter']"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 10 ━━",
+      "_covers": "스텝: expect | 매처: toBeHidden·toSatisfyAny·toContainURL | 네거티브 + 다국어",
+      "scenarioId": "MOLOCO-NEGATIVE-010",
+      "title": "네거티브 — 결제 폼 부재 + 다국어 navigation 보장",
+      "priority": "P2",
+      "tags": [
+        "@negative",
+        "@i18n"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s10-expect-no-pay",
+          "type": "expect",
+          "name": "결제 폼 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "form[action*='payment']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s10-expect-current-ko",
+          "type": "expect",
+          "name": "현재 URL /ko 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "/ko"
+          }
+        },
+        {
+          "stepId": "s10-expect-key-or-key",
+          "type": "expect",
+          "name": "히어로 또는 문의하기 노출 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "textVisible",
+                "value": "퍼포먼스 마케터"
+              },
+              {
+                "type": "textVisible",
+                "value": "문의하기"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

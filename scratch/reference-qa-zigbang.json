@@ -1,0 +1,1030 @@
+{
+  "_comment": "직방(zigbang.com) 홈 기반 QA 스위트. 분석 결과 jobId 2026-04-22T06-31-35-cd2703d5 의 nodeId 매핑(node-10, node-30 — 둘 다 '로그인 및 회원가입' 버튼)을 사용. 부동산 도메인 — 매물/지도/필터/지역검색이 분석에서 잡히지 않아 (96 노드 중 2개만 keptElement) @virtual 시나리오 비중을 높여 부동산 도메인 인터랙션 패턴을 커버.",
+  "suiteId": "ZIGBANG-COMPREHENSIVE-QA-SUITE-001",
+  "title": "직방 홈 종합 QA 스위트 (실측 2 + 가상 8 시나리오, 부동산 도메인)",
+  "description": "실측 가능한 로그인 진입 검증 (S1, S2) + 외부 auth-host 이동 검증 (S3) + 가상 부동산 도메인 시나리오 (지도/검색/필터/매물카드/즐겨찾기/연락하기/로그인폼/네거티브) 총 10 시나리오. 분석 산출물의 한계(98% 노드 드롭)를 가상 시나리오로 보완해 계약 v2.0 전 스텝/매처 커버리지 확보.",
+  "analysisContext": {
+    "analysisJobId": "2026-04-22T06-31-35-cd2703d5",
+    "finalUrl": "https://www.zigbang.com/",
+    "pageTitle": "Beyond Home, Zigbang"
+  },
+  "environment": {
+    "baseURL": "https://www.zigbang.com",
+    "locale": "ko-KR",
+    "timezoneId": "Asia/Seoul",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false,
+      "maxStepRetries": 1,
+      "timeoutMs": 15000,
+      "expectTimeoutMs": 5000,
+      "captureOnFailure": true,
+      "captureOnSuccess": false
+    },
+    "reporting": {
+      "attachStepInputs": true,
+      "attachResolvedTargets": true,
+      "saveTrace": true,
+      "saveVideoOnFailure": true,
+      "saveScreenshotOnFailure": true
+    },
+    "safety": {
+      "_note": "직방 로그인 버튼 클릭은 외부 서브도메인 account.zigbang.com 으로 이동하므로 allowExternalNavigation=true 필수 (trigger-1 authScore 8 confirmed). 실제 인증 자격증명 입력은 차단(allowSensitiveAuthAction=false).",
+      "allowExternalNavigation": true,
+      "allowFileUpload": false,
+      "allowDestructiveAction": false,
+      "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 1 ━━",
+      "_covers": "스텝: goto·waitFor·expect·capture(text·innerText·visible·screenshot) | 매처: toBeVisible·toHaveText·toContainText | 시그널: elementVisible·domChanged",
+      "scenarioId": "ZIGBANG-LOGIN-001",
+      "title": "메인 로그인 버튼 가시성/텍스트 검증 — node-10 다층 캡처",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@login"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "직방 홈 진입",
+          "url": "/",
+          "timeoutMs": 15000
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1-waitfor-login",
+          "type": "waitFor",
+          "name": "로그인 버튼 렌더링 대기 — waitFor visible, elementVisible 시그널",
+          "targetRef": {
+            "nodeId": "node-10"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#animatedComponent"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "expectedSignals": [
+            {
+              "type": "elementVisible",
+              "required": true
+            },
+            {
+              "type": "domChanged",
+              "required": false
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s1-expect-visible",
+          "type": "expect",
+          "name": "로그인 버튼 가시성 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-10"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#animatedComponent"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-text",
+          "type": "expect",
+          "name": "버튼 텍스트 정확 일치 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "로그인 및 회원가입",
+            "targetRef": {
+              "nodeId": "node-10"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#animatedComponent"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-contain",
+          "type": "expect",
+          "name": "버튼 텍스트 부분 포함 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "로그인",
+            "targetRef": {
+              "nodeId": "node-10"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#animatedComponent"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-cap-text",
+          "type": "capture",
+          "name": "버튼 text 캡처",
+          "targetRef": {
+            "nodeId": "node-10"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#animatedComponent"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "loginBtnText"
+          }
+        },
+        {
+          "stepId": "s1-cap-innertext",
+          "type": "capture",
+          "name": "버튼 innerText 캡처",
+          "targetRef": {
+            "nodeId": "node-10"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#animatedComponent"
+            }
+          },
+          "capture": {
+            "kind": "innerText",
+            "saveAs": "loginBtnInnerText"
+          }
+        },
+        {
+          "stepId": "s1-cap-textcontent",
+          "type": "capture",
+          "name": "버튼 textContent 캡처",
+          "targetRef": {
+            "nodeId": "node-10"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#animatedComponent"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "loginBtnTextContent"
+          }
+        },
+        {
+          "stepId": "s1-cap-visible",
+          "type": "capture",
+          "name": "버튼 가시성 boolean 캡처",
+          "targetRef": {
+            "nodeId": "node-10"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#animatedComponent"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "loginBtnVisible"
+          }
+        },
+        {
+          "stepId": "s1-cap-screenshot",
+          "type": "capture",
+          "name": "버튼 스크린샷 캡처",
+          "targetRef": {
+            "nodeId": "node-10"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#animatedComponent"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "loginBtnShot"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 2 ━━",
+      "_covers": "스텝: scrollToElement·capture(aria·html)·expect | 매처: toHaveCountGreaterThan·toBeHidden | 두 번째 동일 element 비교 (node-10 visible / node-30 hidden by y=-60)",
+      "scenarioId": "ZIGBANG-DUP-002",
+      "title": "중복 요소 가시성 차이 — node-10(y=32 visible) vs node-30(y=-60 viewport 외부)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@layout"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s2-expect-second-hidden",
+          "type": "expect",
+          "name": "node-30 은 viewport 위쪽(y=-60)이라 가시영역 밖 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {
+              "nodeId": "node-30"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#animatedComponent[style*='-60']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-expect-count",
+          "type": "expect",
+          "name": "#animatedComponent 셀렉터 매칭이 2개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 1,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#animatedComponent"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-cap-aria",
+          "type": "capture",
+          "name": "node-10 aria 상태 캡처",
+          "targetRef": {
+            "nodeId": "node-10"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#animatedComponent"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "loginAria"
+          }
+        },
+        {
+          "stepId": "s2-scrollTo-login",
+          "type": "scrollToElement",
+          "name": "로그인 버튼으로 스크롤 (이미 보이지만 스텝 학습 신호 확보)",
+          "targetRef": {
+            "nodeId": "node-10"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#animatedComponent"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 3 ━━",
+      "_covers": "스텝: click·waitFor·capture(url) | 매처: toHaveURL·toContainURL·toSatisfyAny | 시그널: urlChanged·navigationComplete·networkRequest | trigger-1 재현",
+      "scenarioId": "ZIGBANG-AUTHNAV-003",
+      "title": "로그인 클릭 → account.zigbang.com 이동 — trigger-1 재현 (authScore 8)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@auth_redirect"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s3-click-login",
+          "type": "click",
+          "name": "로그인 버튼 클릭 — urlChanged 필수, navigationComplete 옵션",
+          "targetRef": {
+            "nodeId": "node-10"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#animatedComponent"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            },
+            {
+              "type": "networkRequest",
+              "required": false,
+              "urlContains": "account.zigbang.com"
+            }
+          ],
+          "timeoutMs": 10000
+        },
+        {
+          "stepId": "s3-waitfor-host",
+          "type": "waitFor",
+          "name": "auth host 로드 대기",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s3-expect-host",
+          "type": "expect",
+          "name": "URL 이 account.zigbang.com/login — toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://account.zigbang.com/login"
+          },
+          "timeoutMs": 7000
+        },
+        {
+          "stepId": "s3-expect-contain",
+          "type": "expect",
+          "name": "URL에 account 호스트 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "account.zigbang.com"
+          }
+        },
+        {
+          "stepId": "s3-expect-any",
+          "type": "expect",
+          "name": "auth host 또는 login 경로 중 하나 충족 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "urlContains",
+                "value": "account.zigbang.com"
+              },
+              {
+                "type": "urlContains",
+                "value": "/login"
+              }
+            ]
+          }
+        },
+        {
+          "stepId": "s3-cap-url",
+          "type": "capture",
+          "name": "최종 URL 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "authRedirectUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 4 ━━",
+      "_covers": "스텝: capture(text·aria)·click·expect | 매처: textOrAriaStateChanged·toChangeFromStored | 시그널: domChanged·domChangedOptional | nav 토글 패턴",
+      "_virtual": "직방 홈은 분석에서 nav/menu 가 keptElement로 잡히지 않아 가상화. 실제 페이지에는 메뉴 토글이 존재하나 importance 낮아 드롭됨. @virtual 태그 — 실행기는 skip 처리.",
+      "scenarioId": "ZIGBANG-NAVSTATE-004",
+      "title": "메뉴 토글 상태 변화 — aria 캡처 + textOrAriaStateChanged (@virtual)",
+      "priority": "P2",
+      "tags": [
+        "@virtual",
+        "@nav_state"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s4-cap-aria-before",
+          "type": "capture",
+          "name": "메뉴 aria 사전 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "[role='button'][aria-expanded]"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "menuAriaBefore"
+          }
+        },
+        {
+          "stepId": "s4-cap-text-before",
+          "type": "capture",
+          "name": "메뉴 텍스트 사전 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "[role='button'][aria-expanded]"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "menuTextBefore"
+          }
+        },
+        {
+          "stepId": "s4-click-toggle",
+          "type": "click",
+          "name": "메뉴 토글 클릭 — domChanged 필수",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "[role='button'][aria-expanded]"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s4-expect-changed",
+          "type": "expect",
+          "name": "메뉴 텍스트/aria 변화 — textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "storedTextKey": "menuTextBefore",
+            "storedAriaKey": "menuAriaBefore",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "[role='button'][aria-expanded]"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-aria-changed",
+          "type": "expect",
+          "name": "aria 값이 저장된 값과 다름 — toChangeFromStored",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "menuAriaBefore",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "[role='button'][aria-expanded]"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 5 ━━",
+      "_covers": "스텝: fill·press·waitFor·capture(value·attribute)·expect | 매처: toHaveValue·toHaveAttribute | 부동산 검색 폼 (@virtual)",
+      "_virtual": "직방 홈은 검색 입력창이 분석에서 잡히지 않아 가상화. 실제 직방은 지역/매물 검색 input이 존재. @virtual.",
+      "scenarioId": "ZIGBANG-SEARCH-005",
+      "title": "지역 검색 입력 — fill · press Enter · toHaveValue (@virtual)",
+      "priority": "P2",
+      "tags": [
+        "@virtual",
+        "@search"
+      ],
+      "data": {
+        "region": "강남구"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s5-fill-region",
+          "type": "fill",
+          "name": "지역명 입력 — fill + valueTemplate (data.region)",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[placeholder*='지역']"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.region}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s5-expect-value",
+          "type": "expect",
+          "name": "입력값 일치 — toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "강남구",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[placeholder*='지역']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-cap-value",
+          "type": "capture",
+          "name": "입력 값 캡처 — capture value",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[placeholder*='지역']"
+            }
+          },
+          "capture": {
+            "kind": "value",
+            "saveAs": "regionValue"
+          }
+        },
+        {
+          "stepId": "s5-cap-placeholder",
+          "type": "capture",
+          "name": "placeholder 속성 캡처 — capture attribute",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[placeholder*='지역']"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "searchPlaceholder",
+            "attributeName": "placeholder"
+          }
+        },
+        {
+          "stepId": "s5-expect-placeholder",
+          "type": "expect",
+          "name": "placeholder 속성에 '지역' 포함 — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "placeholder",
+            "value": "지역",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[placeholder*='지역']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-press-enter",
+          "type": "press",
+          "name": "Enter 키 입력 — press 스텝, urlChanged 옵션",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[placeholder*='지역']"
+            }
+          },
+          "key": "Enter",
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": false
+            },
+            {
+              "type": "urlChangedOptional",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 6 ━━",
+      "_covers": "스텝: select·check·uncheck·expect | 매처: toHaveAttribute | 부동산 필터 (매물 종류 / 거래 종류) (@virtual)",
+      "_virtual": "직방 매물 필터 (원룸/투룸/아파트, 월세/전세/매매) 패턴 가상화. select/check/uncheck 학습 신호 확보용.",
+      "scenarioId": "ZIGBANG-FILTER-006",
+      "title": "매물 필터 — select 매물종류 + check/uncheck 거래종류 (@virtual)",
+      "priority": "P2",
+      "tags": [
+        "@virtual",
+        "@filter"
+      ],
+      "data": {
+        "propertyType": "apartment"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s6-select-type",
+          "type": "select",
+          "name": "매물 종류 선택 — select",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "select[name='propertyType']"
+            }
+          },
+          "timeoutMs": 5000,
+          "input": {
+            "value": "${data.propertyType}"
+          }
+        },
+        {
+          "stepId": "s6-check-monthly",
+          "type": "check",
+          "name": "월세 체크박스 — check",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[type='checkbox'][name='monthly']"
+            }
+          }
+        },
+        {
+          "stepId": "s6-expect-checked",
+          "type": "expect",
+          "name": "checked 속성 확인 — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "checked",
+            "value": "true",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[type='checkbox'][name='monthly']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-uncheck-monthly",
+          "type": "uncheck",
+          "name": "월세 체크박스 해제 — uncheck",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[type='checkbox'][name='monthly']"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 7 ━━",
+      "_covers": "스텝: scroll·scrollToElement·capture·expect | 매처: toHaveScrollYLessThanOrEqual | 지도 영역 스크롤 (@virtual)",
+      "_virtual": "직방 메인 지도 영역 스크롤 패턴 가상화 — scroll/scrollY matcher 학습 신호.",
+      "scenarioId": "ZIGBANG-MAP-007",
+      "title": "지도 영역 스크롤 + scrollY 매처 (@virtual)",
+      "priority": "P3",
+      "tags": [
+        "@virtual",
+        "@scroll"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s7-scroll-down",
+          "type": "scroll",
+          "name": "300px 아래 스크롤",
+          "scroll": {
+            "direction": "down",
+            "by": 300
+          }
+        },
+        {
+          "stepId": "s7-expect-scrollY",
+          "type": "expect",
+          "name": "scrollY 가 1000 이하 — toHaveScrollYLessThanOrEqual",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 1000
+          }
+        },
+        {
+          "stepId": "s7-scrollTo-map",
+          "type": "scrollToElement",
+          "name": "지도 컨테이너로 스크롤",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "[id*='map']"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 8 ━━",
+      "_covers": "스텝: expect | 매처: toBeHidden·toSatisfyAny | 네거티브 + analysis 한계 검증",
+      "scenarioId": "ZIGBANG-NEGATIVE-008",
+      "title": "네거티브 — 분석에 잡히지 않은 요소 부재 / 또는 로그인 표시 검증",
+      "priority": "P2",
+      "tags": [
+        "@negative",
+        "@safety"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s8-expect-no-payment",
+          "type": "expect",
+          "name": "결제 폼 부재 — toBeHidden (직방 홈은 결제 페이지 아님)",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "form[action*='payment']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-expect-no-iframe-ads",
+          "type": "expect",
+          "name": "외부 광고 iframe 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "iframe[src*='ads']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-expect-login-or-title",
+          "type": "expect",
+          "name": "로그인 텍스트 또는 페이지 타이틀 중 하나 노출 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "textVisible",
+                "value": "로그인 및 회원가입"
+              },
+              {
+                "type": "textVisible",
+                "value": "Beyond Home"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 9 ━━",
+      "_covers": "스텝: click·waitFor·expect | 매처: toContainURL | 매물 카드 → 상세 navigation 체인 (@virtual)",
+      "_virtual": "직방 매물 카드 → 상세 페이지 진입 가상화. analysisRef가 없는 환경에서 locatorFallback 우선 사용 패턴.",
+      "scenarioId": "ZIGBANG-LISTING-009",
+      "title": "매물 카드 클릭 → 상세 진입 (@virtual)",
+      "priority": "P2",
+      "tags": [
+        "@virtual",
+        "@listing"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s9-waitfor-card",
+          "type": "waitFor",
+          "name": "매물 카드 렌더링 대기",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "[data-testid*='item-card']:first-child"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s9-click-card",
+          "type": "click",
+          "name": "첫 매물 카드 클릭 — urlChanged 필수",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "[data-testid*='item-card']:first-child"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s9-expect-detail-url",
+          "type": "expect",
+          "name": "URL에 /home/ 또는 /detail/ 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "/home/"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 10 ━━",
+      "_covers": "스텝: capture(screenshot)·expect | 매처: toBeVisible | 분석 metrics 기반 검증 (compactElementCount=2 확인)",
+      "scenarioId": "ZIGBANG-META-010",
+      "title": "페이지 메타 검증 — 타이틀 / 키 요소 카운트",
+      "priority": "P3",
+      "tags": [
+        "@regression",
+        "@meta"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s10-expect-title-area",
+          "type": "expect",
+          "name": "페이지에 'Beyond Home' 또는 'Zigbang' 텍스트 노출 — toBeVisible (locatorFallback)",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "title"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s10-cap-fullshot",
+          "type": "capture",
+          "name": "페이지 전체 스크린샷 — capture screenshot",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "body"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "fullPageShot"
+          }
+        }
+      ]
+    }
+  ]
+}

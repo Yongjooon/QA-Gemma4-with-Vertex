@@ -1,0 +1,1123 @@
+{
+  "_comment": "배달의민족(www.baemin.com) 홈 기반 QA 스위트. analysisJobId 2026-04-22T06-29-37-f24f0ab5. 음식배달 도메인. 핵심 패턴: 앱다운로드 CTA 3종(Play Store/App Store/QR) / 라이더 모집 외부 navigation / pagination carousel(node-111~129) 점프 / trigger-3 클릭으로 QR 모달 노출.",
+  "suiteId": "BAEMIN-COMPREHENSIVE-QA-SUITE-001",
+  "title": "배달의민족 홈 종합 QA 스위트 (10 시나리오, food delivery)",
+  "description": "앱 다운로드 CTA (S1-S2) + 라이더 모집 외부 nav (S3) + 캐러셀 pagination (S4-S5) + QR 모달 트리거 (S6) + 가상 주소검색/카테고리/네거티브/메타 (S7-S10)",
+  "analysisContext": {
+    "analysisJobId": "2026-04-22T06-29-37-f24f0ab5",
+    "finalUrl": "https://www.baemin.com/",
+    "pageTitle": "배달의민족 - 배달팁 무료 배민클럽"
+  },
+  "environment": {
+    "baseURL": "https://www.baemin.com",
+    "locale": "ko-KR",
+    "timezoneId": "Asia/Seoul",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false,
+      "maxStepRetries": 1,
+      "timeoutMs": 15000,
+      "expectTimeoutMs": 5000,
+      "captureOnFailure": true,
+      "captureOnSuccess": false
+    },
+    "reporting": {
+      "attachStepInputs": true,
+      "attachResolvedTargets": true,
+      "saveTrace": true,
+      "saveVideoOnFailure": true,
+      "saveScreenshotOnFailure": true
+    },
+    "safety": {
+      "_note": "라이더 모집 링크는 외부 join.baeminconnect.com 으로 이동. 앱 다운로드 버튼은 외부 스토어 진입 가능. allowExternalNavigation=true.",
+      "allowExternalNavigation": true,
+      "allowFileUpload": false,
+      "allowDestructiveAction": false,
+      "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "_comment": "━━ SCENARIO 1 ━━",
+      "_covers": "스텝: goto·waitFor·expect·capture(visible·text·screenshot) | 매처: toBeVisible·toHaveAttribute·toHaveCountGreaterThan | 시그널: elementVisible",
+      "scenarioId": "BAEMIN-CTA-001",
+      "title": "앱 다운로드 CTA 3종 가시성 검증 — node-12/14/16",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@cta"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 15000
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1-waitfor-cta1",
+          "type": "waitFor",
+          "name": "첫 CTA 버튼 렌더링 대기",
+          "targetRef": {
+            "nodeId": "node-12"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.AppDownloadCTA-styles__PlayStoreCTAButton-sc-6c07d3a9-2.fHDPr"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "expectedSignals": [
+            {
+              "type": "elementVisible",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s1-expect-cta1-visible",
+          "type": "expect",
+          "name": "node-12 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-12"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.AppDownloadCTA-styles__PlayStoreCTAButton-sc-6c07d3a9-2.fHDPr"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-cta-count",
+          "type": "expect",
+          "name": "AppDownload CTA 버튼 2개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 1,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.AppDownloadCTA-styles__PlayStoreCTAButton-sc-6c07d3a9-2.fHDPr"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-cta3-type",
+          "type": "expect",
+          "name": "node-16 button type 검증 — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "type",
+            "value": "button",
+            "targetRef": {
+              "nodeId": "node-16"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "main button:nth-of-type(3)"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-cap-cta1-visible",
+          "type": "capture",
+          "name": "CTA1 visible 캡처",
+          "targetRef": {
+            "nodeId": "node-12"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.AppDownloadCTA-styles__PlayStoreCTAButton-sc-6c07d3a9-2.fHDPr"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "cta1Visible"
+          }
+        },
+        {
+          "stepId": "s1-cap-shot",
+          "type": "capture",
+          "name": "CTA 영역 screenshot",
+          "targetRef": {
+            "nodeId": "node-12"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.AppDownloadCTA-styles__PlayStoreCTAButton-sc-6c07d3a9-2.fHDPr"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "cta1Shot"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 2 ━━",
+      "_covers": "스텝: capture(text·innerText·textContent·html) | 매처: toBeVisible | 페이지 메타 검증",
+      "scenarioId": "BAEMIN-META-002",
+      "title": "페이지 타이틀 / html 메타 캡처",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@meta"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s2-cap-title-text",
+          "type": "capture",
+          "name": "title text",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "title"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "pageTitleText"
+          }
+        },
+        {
+          "stepId": "s2-cap-title-inner",
+          "type": "capture",
+          "name": "title innerText",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "title"
+            }
+          },
+          "capture": {
+            "kind": "innerText",
+            "saveAs": "pageTitleInner"
+          }
+        },
+        {
+          "stepId": "s2-cap-title-tc",
+          "type": "capture",
+          "name": "title textContent",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "title"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "pageTitleTc"
+          }
+        },
+        {
+          "stepId": "s2-expect-body-visible",
+          "type": "expect",
+          "name": "body 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "body"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 3 ━━",
+      "_covers": "스텝: scrollToElement·click·waitFor·capture(url·attribute) | 매처: toHaveURL·toContainURL·toHaveAttribute | 시그널: urlChanged·navigationComplete | 외부 도메인 이동",
+      "scenarioId": "BAEMIN-RIDER-003",
+      "title": "라이더 모집 외부 navigation — node-105 (join.baeminconnect.com)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@external_link"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s3-scrollTo",
+          "type": "scrollToElement",
+          "name": "라이더 모집 링크로 스크롤",
+          "targetRef": {
+            "nodeId": "node-105"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "라이더 모집"
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-href",
+          "type": "expect",
+          "name": "href 검증 — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "join.baeminconnect.com",
+            "targetRef": {
+              "nodeId": "node-105"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "라이더 모집"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-cap-href",
+          "type": "capture",
+          "name": "href 캡처",
+          "targetRef": {
+            "nodeId": "node-105"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "라이더 모집"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "riderHref",
+            "attributeName": "href"
+          }
+        },
+        {
+          "stepId": "s3-click",
+          "type": "click",
+          "name": "클릭 → 외부 호스트 이동",
+          "targetRef": {
+            "nodeId": "node-105"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "라이더 모집"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 10000
+        },
+        {
+          "stepId": "s3-waitfor-host",
+          "type": "waitFor",
+          "name": "외부 호스트 로드",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s3-expect-url",
+          "type": "expect",
+          "name": "URL 정확 — toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://join.baeminconnect.com"
+          }
+        },
+        {
+          "stepId": "s3-expect-contain",
+          "type": "expect",
+          "name": "URL 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "baeminconnect.com"
+          }
+        },
+        {
+          "stepId": "s3-cap-url",
+          "type": "capture",
+          "name": "최종 URL",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "riderUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 4 ━━",
+      "_covers": "스텝: scroll·scrollToElement·click·waitFor·expect | 매처: toBeVisible·toHaveCountGreaterThan·toHaveScrollYLessThanOrEqual | 캐러셀 pagination",
+      "scenarioId": "BAEMIN-CAROUSEL-004",
+      "title": "캐러셀 pagination 점프 — node-113 dot 클릭",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@carousel"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s4-scroll-down",
+          "type": "scroll",
+          "name": "캐러셀 영역으로 스크롤 (300px)",
+          "scroll": {
+            "direction": "down",
+            "by": 300
+          }
+        },
+        {
+          "stepId": "s4-expect-scrollY",
+          "type": "expect",
+          "name": "scrollY 1500 이하 — toHaveScrollYLessThanOrEqual",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 1500
+          }
+        },
+        {
+          "stepId": "s4-scrollTo-pagination",
+          "type": "scrollToElement",
+          "name": "pagination nav으로 스크롤",
+          "targetRef": {
+            "nodeId": "node-110"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "nav.Pagination-styles__Wrapper-sc-aa0f896b-1.eMVdic"
+            }
+          }
+        },
+        {
+          "stepId": "s4-waitfor-dots",
+          "type": "waitFor",
+          "name": "dot 리스트 가시 대기",
+          "targetRef": {
+            "nodeId": "node-111"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "ul.Pagination-styles__DotList-sc-aa0f896b-2.fpJvQg"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s4-expect-dot-count",
+          "type": "expect",
+          "name": "dot 버튼 5개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 4,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.Pagination-styles__Dot-sc-aa0f896b-3"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-click-dot",
+          "type": "click",
+          "name": "node-115 dot 클릭 — domChanged 옵션",
+          "targetRef": {
+            "nodeId": "node-115"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "li.Pagination-styles__DotWrapper-sc-aa0f896b-4:nth-child(2) button"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": false
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s4-expect-active-visible",
+          "type": "expect",
+          "name": "활성 dot 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-113"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.gTYlzB"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 5 ━━",
+      "_covers": "스텝: capture(aria·text)·click·expect | 매처: textOrAriaStateChanged·toChangeFromStored | 시그널: domChanged | dot 클릭 시 활성 상태 변화",
+      "scenarioId": "BAEMIN-DOTSTATE-005",
+      "title": "캐러셀 dot 활성 상태 변화 — aria + textOrAriaStateChanged (node-113)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@state"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s5-cap-aria-before",
+          "type": "capture",
+          "name": "node-113 aria 사전",
+          "targetRef": {
+            "nodeId": "node-113"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.gTYlzB"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "dotAriaBefore"
+          }
+        },
+        {
+          "stepId": "s5-cap-text-before",
+          "type": "capture",
+          "name": "node-113 text 사전",
+          "targetRef": {
+            "nodeId": "node-113"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.gTYlzB"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "dotTextBefore"
+          }
+        },
+        {
+          "stepId": "s5-click-other-dot",
+          "type": "click",
+          "name": "다른 dot 클릭 (node-117)",
+          "targetRef": {
+            "nodeId": "node-117"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "li.Pagination-styles__DotWrapper-sc-aa0f896b-4:nth-child(3) button"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            }
+          ]
+        },
+        {
+          "stepId": "s5-expect-changed",
+          "type": "expect",
+          "name": "node-113 상태 변화 — textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "storedTextKey": "dotTextBefore",
+            "storedAriaKey": "dotAriaBefore",
+            "targetRef": {
+              "nodeId": "node-113"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.gTYlzB"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-aria-diff",
+          "type": "expect",
+          "name": "aria 변화 — toChangeFromStored",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "dotAriaBefore",
+            "targetRef": {
+              "nodeId": "node-113"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.Pagination-styles__Dot-sc-aa0f896b-3.gTYlzB"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 6 ━━",
+      "_covers": "스텝: click·waitFor·expect·capture(text) | 매처: toBeVisible·toHaveText·toContainText·toSatisfyAny | 시그널: domChanged | trigger-3 재현 (QR 모달)",
+      "scenarioId": "BAEMIN-MODAL-006",
+      "title": "QR 다운로드 모달 — node-16 클릭 → 모달 노출 (trigger-3 재현)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@modal"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s6-click-qr",
+          "type": "click",
+          "name": "QR 버튼 클릭 (node-16) — domChanged 필수",
+          "targetRef": {
+            "nodeId": "node-16"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "main button:nth-of-type(3)"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s6-waitfor-modal",
+          "type": "waitFor",
+          "name": "모달 h2 가시 대기 (node-139)",
+          "targetRef": {
+            "nodeId": "node-139"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "배달의민족 앱 설치하기"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s6-expect-modal-title",
+          "type": "expect",
+          "name": "모달 타이틀 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "배달의민족 앱 설치하기",
+            "targetRef": {
+              "nodeId": "node-139"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "배달의민족 앱 설치하기"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-expect-modal-desc",
+          "type": "expect",
+          "name": "모달 설명 부분 포함 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "QR",
+            "targetRef": {
+              "nodeId": "node-140"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "스마트폰 카메라로 QR을 찍어주세요"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-expect-confirm-visible",
+          "type": "expect",
+          "name": "확인 버튼 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-141"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "확인"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-expect-modal-or-overlay",
+          "type": "expect",
+          "name": "모달 컨테이너 또는 오버레이 노출 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "elementVisible",
+                "value": "div[role='dialog']"
+              },
+              {
+                "type": "textVisible",
+                "value": "확인"
+              }
+            ]
+          }
+        },
+        {
+          "stepId": "s6-cap-modal-text",
+          "type": "capture",
+          "name": "모달 텍스트 캡처",
+          "targetRef": {
+            "nodeId": "node-139"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "배달의민족 앱 설치하기"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "modalTitle"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 7 ━━",
+      "_covers": "스텝: fill·press·expect·capture(value) | 매처: toHaveValue | 주소 검색 폼 (@virtual)",
+      "_virtual": "배민 홈에는 주소 검색창이 분석에 잡히지 않음. 실제 배민에는 주소 검색이 핵심 — fill/press 학습 신호 가상화.",
+      "scenarioId": "BAEMIN-ADDR-007",
+      "title": "주소 검색 — fill 도로명 + press Enter (@virtual)",
+      "priority": "P2",
+      "tags": [
+        "@virtual",
+        "@search"
+      ],
+      "data": {
+        "address": "서울시 강남구 테헤란로 152"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s7-fill-addr",
+          "type": "fill",
+          "name": "주소 입력 — fill",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[placeholder*='주소']"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.address}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s7-expect-value",
+          "type": "expect",
+          "name": "값 확인 — toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "서울시 강남구 테헤란로 152",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[placeholder*='주소']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-cap-value",
+          "type": "capture",
+          "name": "value 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[placeholder*='주소']"
+            }
+          },
+          "capture": {
+            "kind": "value",
+            "saveAs": "addrValue"
+          }
+        },
+        {
+          "stepId": "s7-press-enter",
+          "type": "press",
+          "name": "Enter 검색",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[placeholder*='주소']"
+            }
+          },
+          "key": "Enter",
+          "expectedSignals": [
+            {
+              "type": "urlChangedOptional",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 8 ━━",
+      "_covers": "스텝: select·check·uncheck·expect | 매처: toHaveAttribute | 카테고리 필터 (@virtual)",
+      "_virtual": "음식점 카테고리 필터/배달방식 토글 가상화. select/check/uncheck 학습 신호.",
+      "scenarioId": "BAEMIN-FILTER-008",
+      "title": "카테고리 필터 — select·check·uncheck (@virtual)",
+      "priority": "P3",
+      "tags": [
+        "@virtual",
+        "@filter"
+      ],
+      "data": {
+        "category": "korean"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s8-select-cat",
+          "type": "select",
+          "name": "카테고리 select",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "select[name='category']"
+            }
+          },
+          "input": {
+            "value": "${data.category}"
+          }
+        },
+        {
+          "stepId": "s8-check-deliv",
+          "type": "check",
+          "name": "배달 체크",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='delivery']"
+            }
+          }
+        },
+        {
+          "stepId": "s8-expect-checked",
+          "type": "expect",
+          "name": "checked — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "checked",
+            "value": "true",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[name='delivery']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-uncheck-deliv",
+          "type": "uncheck",
+          "name": "배달 해제",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='delivery']"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 9 ━━",
+      "_covers": "스텝: expect | 매처: toBeHidden·toSatisfyAny | 네거티브",
+      "scenarioId": "BAEMIN-NEGATIVE-009",
+      "title": "네거티브 — 결제 폼 부재 + 핵심 표시 보장",
+      "priority": "P2",
+      "tags": [
+        "@negative",
+        "@safety"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s9-expect-no-payment",
+          "type": "expect",
+          "name": "결제 폼 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "form[action*='payment']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-no-iframe",
+          "type": "expect",
+          "name": "외부 광고 iframe 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "iframe[src*='ads']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-key-or-key",
+          "type": "expect",
+          "name": "라이더 모집 또는 배민클럽 노출 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "textVisible",
+                "value": "라이더 모집"
+              },
+              {
+                "type": "textVisible",
+                "value": "배민클럽"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 10 ━━",
+      "_covers": "스텝: click·expect | 매처: toContainURL | URL fragment / hash 검증 (@virtual)",
+      "_virtual": "단순 in-page 앵커 navigation 가상화 — toContainURL 매처와 다른 URL fragment 패턴 학습.",
+      "scenarioId": "BAEMIN-INPAGE-010",
+      "title": "in-page 앵커 navigation (@virtual)",
+      "priority": "P3",
+      "tags": [
+        "@virtual",
+        "@navigation"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s10-click-anchor",
+          "type": "click",
+          "name": "헤더 메뉴 anchor 클릭",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a[href*='#']"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChangedOptional",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s10-expect-hash",
+          "type": "expect",
+          "name": "URL에 # 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "#"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "jobId": "2026-04-22T06-39-41-d06e2586",
+  "startedAt": "2026-04-22T06:39:41.383Z",
+  "finishedAt": "2026-04-22T06:40:02.727Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://sendbird.com/ko",
+    "title": "엔터프라이즈 맞춤형 AI 고객 경험 플랫폼 | 센드버드",
+    "hostname": "sendbird.com",
+    "normalizedPath": "/ko",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p001_sendbird_com_ko/baseline.png",
+      "baselineAnnotated": "outputs/p001_sendbird_com_ko/baseline-annotated.png"
+    }
+  },
+  "regions": [
+    {
+      "regionType": "header",
+      "totalNodeCount": 12,
+      "keptElementCount": 4,
+      "elementIds": [
+        "node-6",
+        "node-9",
+        "node-18",
+        "node-19"
+      ]
+    },
+    {
+      "regionType": "section",
+      "totalNodeCount": 44,
+      "keptElementCount": 3,
+      "elementIds": [
+        "node-29",
+        "node-39",
+        "node-69"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-6",
+      "category": "nav",
+      "tag": "div",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.columns.max-w-l"
+        }
+      ],
+      "bbox": {
+        "x": 152,
+        "y": 0,
+        "width": 1616,
+        "height": 71
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-9",
+      "category": "checkbox",
+      "tag": "button",
+      "actionType": "toggle",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.toggle"
+        }
+      ],
+      "bbox": {
+        "x": 184,
+        "y": 11,
+        "width": 74,
+        "height": 50
+      },
+      "type": "button",
+      "role": "button",
+      "group": "header"
+    },
+    {
+      "id": "node-18",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.btn.theme-text"
+        }
+      ],
+      "bbox": {
+        "x": 1512,
+        "y": 12,
+        "width": 77,
+        "height": 48
+      },
+      "href": "https://dashboard.sendbird.com/auth/signin",
+      "role": "link",
+      "group": "header"
+    },
+    {
+      "id": "node-19",
+      "category": "login",
+      "tag": "span",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "span.slot"
+        }
+      ],
+      "bbox": {
+        "x": 1527,
+        "y": 25,
+        "width": 47,
+        "height": 22
+      },
+      "text": "로그인",
+      "group": "header"
+    },
+    {
+      "id": "node-29",
+      "category": "heading",
+      "tag": "h1",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h1"
+        }
+      ],
+      "bbox": {
+        "x": 184,
+        "y": 136,
+        "width": 1552,
+        "height": 144
+      },
+      "text": "초개인화 고객 경험의 시작 브랜드 맞춤형 AI 플랫폼",
+      "group": "section"
+    },
+    {
+      "id": "node-39",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.style-h1"
+        }
+      ],
+      "bbox": {
+        "x": 224,
+        "y": 384,
+        "width": 531,
+        "height": 36
+      },
+      "text": "delight.ai",
+      "group": "section"
+    },
+    {
+      "id": "node-69",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.style-h1"
+        }
+      ],
+      "bbox": {
+        "x": 1015,
+        "y": 384,
+        "width": 531,
+        "height": 36
+      },
+      "text": "센드버드 커뮤니케이션 API",
+      "group": "section"
+    }
+  ],
+  "triggerResults": [
+    {
+      "triggerId": "trigger-1",
+      "status": "success",
+      "action": "click",
+      "summary": "Detected 13 new node(s) and 10 mutation(s).",
+      "newElementCount": 3,
+      "screenshot": "outputs/p001_sendbird_com_ko/trigger-results/trigger-1-annotated.png",
+      "newElements": [
+        {
+          "id": "node-16",
+          "category": "dropdown",
+          "tag": "ul",
+          "bbox": {
+            "x": 160,
+            "y": 72,
+            "width": 280,
+            "height": 160
+          }
+        },
+        {
+          "id": "node-18",
+          "category": "link",
+          "tag": "a",
+          "bbox": {
+            "x": 176,
+            "y": 88,
+            "width": 248,
+            "height": 62
+          },
+          "text": "delight.ai"
+        },
+        {
+          "id": "node-24",
+          "category": "link",
+          "tag": "a",
+          "bbox": {
+            "x": 176,
+            "y": 154,
+            "width": 248,
+            "height": 62
+          },
+          "text": "sendbird"
+        }
+      ]
+    }
+  ],
+  "nextCandidates": [
+    {
+      "url": "https://sendbird.com/ko/pricing/chat",
+      "normalizedPath": "/ko/pricing/chat",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/contact-sales",
+      "normalizedPath": "/ko/contact-sales",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/communications-api-platform",
+      "normalizedPath": "/ko/communications-api-platform",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/products/chat-messaging",
+      "normalizedPath": "/ko/products/chat-messaging",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/products/customer-support",
+      "normalizedPath": "/ko/products/customer-support",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/products/chat-messaging/content-moderation",
+      "normalizedPath": "/ko/products/chat-messaging/content-moderation",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/products/chat-messaging/salesforce-connector",
+      "normalizedPath": "/ko/products/chat-messaging/salesforce-connector",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/products/business-messaging",
+      "normalizedPath": "/ko/products/business-messaging",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/products/voice-and-video",
+      "normalizedPath": "/ko/products/voice-and-video",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/solutions/messaging-for-on-demand",
+      "normalizedPath": "/ko/solutions/messaging-for-on-demand",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/solutions/retail",
+      "normalizedPath": "/ko/solutions/retail",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/solutions/financial-services",
+      "normalizedPath": "/ko/solutions/financial-services",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/solutions/messaging-for-healthcare",
+      "normalizedPath": "/ko/solutions/messaging-for-healthcare",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/solutions/messaging-for-marketplaces",
+      "normalizedPath": "/ko/solutions/messaging-for-marketplaces",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/solutions/chat-support",
+      "normalizedPath": "/ko/solutions/chat-support",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/solutions/sales-concierge",
+      "normalizedPath": "/ko/solutions/sales-concierge",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/solutions/marketing-message",
+      "normalizedPath": "/ko/solutions/marketing-message",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/solutions/operations",
+      "normalizedPath": "/ko/solutions/operations",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://sendbird.com/ko/solutions/chat-for-live-streaming",
+      "normalizedPath": "/ko/solutions/chat-for-live-streaming",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 76,
+    "compactElementCount": 7,
+    "droppedNodeCount": 69,
+    "compactRegionCount": 2,
+    "rawTriggerCount": 2,
+    "compactTriggerResultCount": 1,
+    "candidateCount": 19,
+    "estimatedReductionRatio": "91%"
+  },
+  "_crawl": {
+    "originalUrl": "https://sendbird.com/ko",
+    "requestUrl": "https://sendbird.com/ko",
+    "rootHost": "sendbird.com",
+    "inputPage": {
+      "requestUrl": "https://sendbird.com/ko",
+      "finalUrl": "https://sendbird.com/ko",
+      "nodeId": "68db7368-b9f2-4665-896a-02856aba22de",
+      "dedupKey": "sendbird.com/ko",
+      "normalizedPath": "/ko",
+      "displayPath": "/ko",
+      "graphNodeCreated": true
+    },
+    "queueReadyCount": 19,
+    "holdCount": 0,
+    "skippedCount": 1,
+    "graphUpdate": {
+      "inputNodeCreated": true,
+      "candidateNodeCreated": 19,
+      "graphEdgeCreatedCount": 19
+    },
+    "phase1Summary": {
+      "rawNodeCount": 76,
+      "triggerCandidateCount": 2,
+      "triggerExecutedCount": 2,
+      "changedTriggerCount": 1,
+      "navigatedAwayCount": 0,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

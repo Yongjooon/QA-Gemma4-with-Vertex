@@ -1,0 +1,73 @@
+{
+  "jobId": "2026-04-24T03-52-12-4250617b",
+  "startedAt": "2026-04-24T03:53:24.666Z",
+  "finishedAt": "2026-04-24T03:53:28.288Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "http://www.gmarket.co.kr/include/About02.asp",
+    "title": "잠시만 기다리십시오…",
+    "hostname": "www.gmarket.co.kr",
+    "normalizedPath": "/include/About02.asp",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p016_www_gmarket_co_kr_include_About02_asp/baseline.png",
+      "baselineAnnotated": "outputs/p016_www_gmarket_co_kr_include_About02_asp/baseline-annotated.png"
+    }
+  },
+  "pageReadiness": {
+    "introOverlay": {
+      "present": false
+    },
+    "requiresWaitBeforeAssertions": false
+  },
+  "regions": [],
+  "elements": [],
+  "triggerResults": [],
+  "nextCandidates": [],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 12,
+    "compactElementCount": 0,
+    "droppedNodeCount": 12,
+    "compactRegionCount": 0,
+    "rawTriggerCount": 0,
+    "compactTriggerResultCount": 0,
+    "candidateCount": 0,
+    "estimatedReductionRatio": "100%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.gmarket.co.kr/",
+    "requestUrl": "http://www.gmarket.co.kr/include/About02.asp",
+    "rootHost": "www.gmarket.co.kr",
+    "inputPage": {
+      "requestUrl": "http://www.gmarket.co.kr/include/About02.asp",
+      "finalUrl": "http://www.gmarket.co.kr/include/About02.asp",
+      "nodeId": "1fea404a-ac92-40bf-b0cc-68a566376a36",
+      "dedupKey": "www.gmarket.co.kr/include/About02.asp",
+      "normalizedPath": "/include/About02.asp",
+      "displayPath": "/include/About02.asp",
+      "graphNodeCreated": false
+    },
+    "queueReadyCount": 0,
+    "holdCount": 0,
+    "skippedCount": 0,
+    "graphUpdate": {
+      "inputNodeCreated": false,
+      "candidateNodeCreated": 0,
+      "graphEdgeCreatedCount": 0
+    },
+    "phase1Summary": {
+      "rawNodeCount": 12,
+      "triggerCandidateCount": 0,
+      "triggerExecutedCount": 0,
+      "changedTriggerCount": 0,
+      "navigatedAwayCount": 0,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

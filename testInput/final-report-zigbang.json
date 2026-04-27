@@ -1,0 +1,142 @@
+{
+  "jobId": "2026-04-22T06-31-35-cd2703d5",
+  "startedAt": "2026-04-22T06:31:35.741Z",
+  "finishedAt": "2026-04-22T06:34:31.902Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://www.zigbang.com/",
+    "title": "Beyond Home, Zigbang",
+    "hostname": "www.zigbang.com",
+    "normalizedPath": "/",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p001_www_zigbang_com_/baseline.png",
+      "baselineAnnotated": "outputs/p001_www_zigbang_com_/baseline-annotated.png"
+    }
+  },
+  "regions": [
+    {
+      "regionType": "unknown",
+      "totalNodeCount": 96,
+      "keptElementCount": 2,
+      "elementIds": [
+        "node-10",
+        "node-30"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-10",
+      "category": "login",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#animatedComponent"
+        }
+      ],
+      "bbox": {
+        "x": 1582,
+        "y": 32,
+        "width": 120,
+        "height": 28
+      },
+      "text": "로그인 및 회원가입",
+      "group": "unknown"
+    },
+    {
+      "id": "node-30",
+      "category": "login",
+      "tag": "div",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#animatedComponent"
+        }
+      ],
+      "bbox": {
+        "x": 1582,
+        "y": -60,
+        "width": 120,
+        "height": 28
+      },
+      "text": "로그인 및 회원가입",
+      "group": "unknown"
+    }
+  ],
+  "triggerResults": [
+    {
+      "triggerId": "trigger-1",
+      "status": "navigated_to_login_auth_host",
+      "action": "click",
+      "summary": "trigger led to likely auth provider on another host",
+      "newElementCount": 0,
+      "navigationDetected": true,
+      "navigatedToUrl": "https://account.zigbang.com/login",
+      "authDetected": true,
+      "authScore": 8,
+      "authConfidence": "high"
+    }
+  ],
+  "authGatedDiscoveries": [
+    {
+      "triggerId": "trigger-1",
+      "targetUrl": "https://account.zigbang.com/login",
+      "navigationStatus": "navigated_to_login_auth_host",
+      "authScore": 8,
+      "requiresAuth": true
+    }
+  ],
+  "nextCandidates": [],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 126,
+    "compactElementCount": 2,
+    "droppedNodeCount": 124,
+    "compactRegionCount": 1,
+    "rawTriggerCount": 8,
+    "compactTriggerResultCount": 1,
+    "candidateCount": 0,
+    "estimatedReductionRatio": "98%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.zigbang.com/",
+    "requestUrl": "https://www.zigbang.com/",
+    "rootHost": "www.zigbang.com",
+    "inputPage": {
+      "requestUrl": "https://www.zigbang.com/",
+      "finalUrl": "https://www.zigbang.com/",
+      "nodeId": "8c2f8e7c-facb-4ef8-a623-2e629a1b28dd",
+      "dedupKey": "www.zigbang.com/",
+      "normalizedPath": "/",
+      "displayPath": "/",
+      "graphNodeCreated": true
+    },
+    "queueReadyCount": 0,
+    "holdCount": 0,
+    "skippedCount": 1,
+    "graphUpdate": {
+      "inputNodeCreated": true,
+      "candidateNodeCreated": 0,
+      "graphEdgeCreatedCount": 0
+    },
+    "phase1Summary": {
+      "rawNodeCount": 126,
+      "triggerCandidateCount": 8,
+      "triggerExecutedCount": 7,
+      "changedTriggerCount": 5,
+      "navigatedAwayCount": 1,
+      "authDetectedTriggerCount": 1,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

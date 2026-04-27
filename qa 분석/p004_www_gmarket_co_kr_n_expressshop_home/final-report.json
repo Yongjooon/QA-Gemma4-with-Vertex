@@ -1,0 +1,39 @@
+{
+  "jobId": "2026-04-24T03-52-12-4250617b",
+  "startedAt": "2026-04-24T03:52:28.741Z",
+  "finishedAt": "2026-04-24T03:52:43.882Z",
+  "currentPageStatus": "stopped_redirect_out_of_scope",
+  "input": {
+    "originalUrl": "https://www.gmarket.co.kr/",
+    "requestUrl": "https://www.gmarket.co.kr/n/expressshop/home"
+  },
+  "scope": {
+    "rootHost": "www.gmarket.co.kr",
+    "requestHost": "www.gmarket.co.kr",
+    "requestAllowed": true,
+    "finalRenderedHost": "signinssl.gmarket.co.kr",
+    "finalRenderedAllowed": false,
+    "stopReason": "final rendered URL moved to signinssl.gmarket.co.kr, outside root host www.gmarket.co.kr"
+  },
+  "phase1": {
+    "page": {
+      "finalUrl": "https://signinssl.gmarket.co.kr/login/login?url=https://www.gmarket.co.kr/n/expressshop/home",
+      "title": "로그인",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "document": {
+        "width": 1920,
+        "height": 1519
+      }
+    },
+    "screenshots": {
+      "baseline": "outputs/p004_www_gmarket_co_kr_n_expressshop_home/baseline.png"
+    }
+  },
+  "phase3": null,
+  "graphUpdate": null,
+  "candidateSummary": null,
+  "queueSummary": null
+}

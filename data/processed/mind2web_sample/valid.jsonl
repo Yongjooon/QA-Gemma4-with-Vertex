@@ -1,0 +1,1 @@
+{"input_text": "Mind2Web web task\nWebsite: sports.yahoo\nDomain: Entertainment\nSubdomain: Sports\nTask: Find the current roster of the Miami Heat.\nGenerate the human-readable web action sequence.", "output_text": "1. [link]  NBA . -> HOVER\n2. [img]   -> CLICK\n3. [link]  Roster -> CLICK"}

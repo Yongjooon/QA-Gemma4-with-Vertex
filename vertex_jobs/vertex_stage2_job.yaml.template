@@ -1,0 +1,64 @@
+# Stage 2: Site-grounded QA suite generation
+# Data: 136 train / 24 val. Char p99 ~57K -> ~26K Gemma tokens (heuristic).
+# max_seq_length=25600 chosen to keep activations ~27.5GB (vs v10 OOM at 30K=33GB).
+# Examples exceeding 25600 are dropped at dataset load (logged) — better than
+# silent right-truncation which would erase the assistant target.
+# initial_adapter_path chains from Stage 1 final adapter.
+# NOTE: upload data/qa_stage2/ to gs:// before launch; update Stage 1 adapter URI.
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 200
+    replicaCount: 1
+    containerSpec:
+      imageUri: ${ARTIFACT_REGISTRY_PREFIX}/gemma4-mind2web:v15-resume-gate
+      env:
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: "expandable_segments:True"
+        - name: LORA_TARGET_MODULES
+          value: "^model\\.language_model\\.layers\\.\\d+\\.(self_attn\\.(q|k|v|o)_proj|mlp\\.(gate|up|down)_proj)$"
+        # CPU offload 비활성: GPU에 모든 레이어 유지 (속도 우선, 사용자 요청).
+        # 36 GiB → E4B 4-bit 3.5 GB 모델 전체 GPU 수용 → 오프로드 0건.
+        # OOM 방지를 위해 max_seq_length를 25600 → 16384로 축소.
+        - name: CPU_OFFLOAD_GPU_MEM_GIB
+          value: "36"
+      args:
+        - --model_name_or_path
+        - google/gemma-4-E4B-it
+        - --train_file
+        - gs://${GCS_BUCKET}/qa-stage2-v3/qa-sft-train.jsonl
+        - --validation_file
+        - gs://${GCS_BUCKET}/qa-stage2-v3/qa-sft-val.jsonl
+        - --output_dir
+        - gs://${GCS_BUCKET}/outputs/gemma4-stage2-v3
+        - --learning_rate
+        - "0.000025"
+        - --per_device_train_batch_size
+        - "1"
+        - --gradient_accumulation_steps
+        - "4"
+        - --num_train_epochs
+        - "3"
+        - --logging_steps
+        - "5"
+        - --save_steps
+        - "30"
+        - --eval_steps
+        - "30"
+        - --max_seq_length
+        - "14336"
+        - --use_qlora
+        - "true"
+        - --resume_from_checkpoint
+        - "auto"
+        - --initial_adapter_path
+        - gs://${GCS_BUCKET}/outputs/gemma4-stage1-v1/
+        - --merge_adapter
+        - "false"
+scheduling:
+  strategy: FLEX_START
+  maxWaitDuration: 86400s

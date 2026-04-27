@@ -1,0 +1,53 @@
+# Stage 1: General web action understanding (Mind2Web)
+# Data: 917 train / 55 val, max ~1.3K tokens — trivially fits A100 40GB.
+# NOTE: upload data/qa_stage1/ to gs:// before launch.
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 200
+    replicaCount: 1
+    containerSpec:
+      imageUri: ${ARTIFACT_REGISTRY_PREFIX}/gemma4-mind2web:v11-overlong-filter
+      env:
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: "expandable_segments:True"
+        - name: LORA_TARGET_MODULES
+          value: "^model\\.language_model\\.layers\\.\\d+\\.(self_attn\\.(q|k|v|o)_proj|mlp\\.(gate|up|down)_proj)$"
+      args:
+        - --model_name_or_path
+        - google/gemma-4-E4B-it
+        - --train_file
+        - gs://${GCS_BUCKET}/qa-stage1-v1/web-action-sft-train.jsonl
+        - --validation_file
+        - gs://${GCS_BUCKET}/qa-stage1-v1/web-action-sft-val.jsonl
+        - --output_dir
+        - gs://${GCS_BUCKET}/outputs/gemma4-stage1-v1
+        - --learning_rate
+        - "0.0001"
+        - --per_device_train_batch_size
+        - "4"
+        - --gradient_accumulation_steps
+        - "4"
+        - --num_train_epochs
+        - "3"
+        - --logging_steps
+        - "10"
+        - --save_steps
+        - "100"
+        - --eval_steps
+        - "100"
+        - --max_seq_length
+        - "2048"
+        - --use_qlora
+        - "true"
+        - --resume_from_checkpoint
+        - "false"
+        - --merge_adapter
+        - "false"
+scheduling:
+  strategy: FLEX_START
+  maxWaitDuration: 86400s

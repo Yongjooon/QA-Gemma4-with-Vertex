@@ -1,0 +1,1410 @@
+{
+  "jobId": "2026-04-22T06-27-04-50573f01",
+  "startedAt": "2026-04-22T06:27:05.192Z",
+  "finishedAt": "2026-04-22T06:28:53.633Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://www.line.me/ko/",
+    "title": "LINE｜라인은 언제나 사용자와 함께 합니다.",
+    "hostname": "www.line.me",
+    "normalizedPath": "/ko",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p001_www_line_me_ko/baseline.png",
+      "baselineAnnotated": "outputs/p001_www_line_me_ko/baseline-annotated.png"
+    }
+  },
+  "regions": [
+    {
+      "regionType": "header",
+      "totalNodeCount": 19,
+      "keptElementCount": 3,
+      "elementIds": [
+        "node-9",
+        "node-11",
+        "node-13"
+      ]
+    },
+    {
+      "regionType": "main",
+      "totalNodeCount": 27,
+      "keptElementCount": 1,
+      "elementIds": [
+        "node-52"
+      ]
+    },
+    {
+      "regionType": "section",
+      "totalNodeCount": 502,
+      "keptElementCount": 53,
+      "note": "Showing 8 of 53 kept elements",
+      "elementIds": [
+        "node-64",
+        "node-83",
+        "node-103",
+        "node-110",
+        "node-116",
+        "node-122",
+        "node-128",
+        "node-134"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-9",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "Life on LINE"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 770,
+        "y": -51,
+        "width": 93,
+        "height": 17
+      },
+      "text": "Life on LINE",
+      "href": "/ko/#mainService",
+      "group": "header"
+    },
+    {
+      "id": "node-11",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "커뮤니케이션 앱"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 948,
+        "y": -51,
+        "width": 116,
+        "height": 17
+      },
+      "text": "커뮤니케이션 앱",
+      "href": "/ko/#communication",
+      "group": "header"
+    },
+    {
+      "id": "node-13",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "서비스"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 1150,
+        "y": -51,
+        "width": 48,
+        "height": 17
+      },
+      "text": "서비스",
+      "href": "/ko/#allProduct",
+      "group": "header"
+    },
+    {
+      "id": "node-52",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.fontL"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": 780,
+        "width": 1920,
+        "height": 93
+      },
+      "text": "Life on LINE",
+      "group": "main"
+    },
+    {
+      "id": "node-64",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 400,
+        "y": 1328,
+        "width": 480,
+        "height": 48
+      },
+      "text": "LINE NEWS",
+      "group": "section"
+    },
+    {
+      "id": "node-83",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1040,
+        "y": 2006,
+        "width": 480,
+        "height": 48
+      },
+      "text": "LINE MUSIC",
+      "group": "section"
+    },
+    {
+      "id": "node-103",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.fontB"
+        }
+      ],
+      "bbox": {
+        "x": 745,
+        "y": 2723,
+        "width": 431,
+        "height": 80
+      },
+      "text": "커뮤니케이션 앱",
+      "group": "section"
+    },
+    {
+      "id": "node-110",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.onlyPc"
+        }
+      ],
+      "bbox": {
+        "x": 380,
+        "y": 3260,
+        "width": 320,
+        "height": 35
+      },
+      "text": "대화, 음성통화, 영상통화",
+      "group": "section"
+    },
+    {
+      "id": "node-116",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.onlyPc"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 3260,
+        "width": 320,
+        "height": 35
+      },
+      "text": "스티커, 이모티콘, 테마",
+      "group": "section"
+    },
+    {
+      "id": "node-122",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.onlyPc"
+        }
+      ],
+      "bbox": {
+        "x": 1220,
+        "y": 3260,
+        "width": 320,
+        "height": 35
+      },
+      "text": "오픈챗",
+      "group": "section"
+    },
+    {
+      "id": "node-128",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.onlyPc"
+        }
+      ],
+      "bbox": {
+        "x": 380,
+        "y": 3721,
+        "width": 320,
+        "height": 35
+      },
+      "text": "홈 탭",
+      "group": "section"
+    },
+    {
+      "id": "node-134",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.onlyPc"
+        }
+      ],
+      "bbox": {
+        "x": 800,
+        "y": 3721,
+        "width": 320,
+        "height": 28
+      },
+      "text": "LINE VOOM",
+      "group": "section"
+    },
+    {
+      "id": "node-140",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.onlyPc"
+        }
+      ],
+      "bbox": {
+        "x": 1220,
+        "y": 3721,
+        "width": 320,
+        "height": 35
+      },
+      "text": "미니앱 탭",
+      "group": "section"
+    },
+    {
+      "id": "node-149",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.fontB"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": 4493,
+        "width": 1920,
+        "height": 76
+      },
+      "text": "서비스",
+      "group": "section"
+    },
+    {
+      "id": "node-155",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "All Product"
+        },
+        {
+          "strategy": "css",
+          "value": "button.productCategory.fontB"
+        }
+      ],
+      "bbox": {
+        "x": 400,
+        "y": 4679,
+        "width": 101,
+        "height": 36
+      },
+      "text": "All Product",
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-157",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "커뮤니케이션"
+        },
+        {
+          "strategy": "css",
+          "value": "button.productCategory.fontB"
+        }
+      ],
+      "bbox": {
+        "x": 400,
+        "y": 4731,
+        "width": 104,
+        "height": 36
+      },
+      "text": "커뮤니케이션",
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-159",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "엔터테인먼트"
+        },
+        {
+          "strategy": "css",
+          "value": "button.productCategory.fontB"
+        }
+      ],
+      "bbox": {
+        "x": 400,
+        "y": 4784,
+        "width": 104,
+        "height": 36
+      },
+      "text": "엔터테인먼트",
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-161",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "라이프 스타일"
+        },
+        {
+          "strategy": "css",
+          "value": "button.productCategory.fontB"
+        }
+      ],
+      "bbox": {
+        "x": 400,
+        "y": 4836,
+        "width": 107,
+        "height": 36
+      },
+      "text": "라이프 스타일",
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-163",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "쇼핑"
+        },
+        {
+          "strategy": "css",
+          "value": "button.productCategory.fontB"
+        }
+      ],
+      "bbox": {
+        "x": 400,
+        "y": 4888,
+        "width": 56,
+        "height": 36
+      },
+      "text": "쇼핑",
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-165",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "핀테크"
+        },
+        {
+          "strategy": "css",
+          "value": "button.productCategory.fontB"
+        }
+      ],
+      "bbox": {
+        "x": 400,
+        "y": 4940,
+        "width": 68,
+        "height": 36
+      },
+      "text": "핀테크",
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-167",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "비즈니스"
+        },
+        {
+          "strategy": "css",
+          "value": "button.productCategory.fontB"
+        }
+      ],
+      "bbox": {
+        "x": 400,
+        "y": 4992,
+        "width": 80,
+        "height": 36
+      },
+      "text": "비즈니스",
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-169",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "뉴스"
+        },
+        {
+          "strategy": "css",
+          "value": "button.productCategory.fontB"
+        }
+      ],
+      "bbox": {
+        "x": 400,
+        "y": 5044,
+        "width": 56,
+        "height": 36
+      },
+      "text": "뉴스",
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-171",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "게임"
+        },
+        {
+          "strategy": "css",
+          "value": "button.productCategory.fontB"
+        }
+      ],
+      "bbox": {
+        "x": 400,
+        "y": 5097,
+        "width": 56,
+        "height": 36
+      },
+      "text": "게임",
+      "type": "button",
+      "group": "section"
+    },
+    {
+      "id": "node-178",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 705,
+        "y": 4795,
+        "width": 200,
+        "height": 26
+      },
+      "text": "LINE",
+      "group": "section"
+    },
+    {
+      "id": "node-204",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1015,
+        "y": 4795,
+        "width": 200,
+        "height": 26
+      },
+      "text": "오픈챗",
+      "group": "section"
+    },
+    {
+      "id": "node-218",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1325,
+        "y": 4795,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 망가",
+      "group": "section"
+    },
+    {
+      "id": "node-244",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 705,
+        "y": 5175,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 뮤직",
+      "group": "section"
+    },
+    {
+      "id": "node-270",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1015,
+        "y": 5175,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 레코즈",
+      "group": "section"
+    },
+    {
+      "id": "node-284",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1325,
+        "y": 5175,
+        "width": 200,
+        "height": 26
+      },
+      "text": "Charmmy",
+      "group": "section"
+    },
+    {
+      "id": "node-298",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 705,
+        "y": 5555,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 포인트클럽",
+      "group": "section"
+    },
+    {
+      "id": "node-312",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1015,
+        "y": 5555,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 아르바이트",
+      "group": "section"
+    },
+    {
+      "id": "node-326",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1325,
+        "y": 5555,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인프렌즈 스토어",
+      "group": "section"
+    },
+    {
+      "id": "node-340",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 705,
+        "y": 5935,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 플라이어",
+      "group": "section"
+    },
+    {
+      "id": "node-354",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1015,
+        "y": 5935,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 기프트",
+      "group": "section"
+    },
+    {
+      "id": "node-368",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1325,
+        "y": 5935,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 증권",
+      "group": "section"
+    },
+    {
+      "id": "node-382",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 705,
+        "y": 6315,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 포켓 머니",
+      "group": "section"
+    },
+    {
+      "id": "node-396",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1015,
+        "y": 6315,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 FX",
+      "group": "section"
+    },
+    {
+      "id": "node-410",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1325,
+        "y": 6315,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 광고",
+      "group": "section"
+    },
+    {
+      "id": "node-424",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 705,
+        "y": 6695,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 광고 네트워크",
+      "group": "section"
+    },
+    {
+      "id": "node-438",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1015,
+        "y": 6695,
+        "width": 200,
+        "height": 26
+      },
+      "text": "Talk Head View",
+      "group": "section"
+    },
+    {
+      "id": "node-452",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1325,
+        "y": 6695,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 세일즈 프로모션",
+      "group": "section"
+    },
+    {
+      "id": "node-466",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 705,
+        "y": 7075,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 공식 계정",
+      "group": "section"
+    },
+    {
+      "id": "node-480",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1015,
+        "y": 7075,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 포인트 AD",
+      "group": "section"
+    },
+    {
+      "id": "node-494",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1325,
+        "y": 7075,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 프로모션 스티커",
+      "group": "section"
+    },
+    {
+      "id": "node-508",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 705,
+        "y": 7455,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 미니 앱",
+      "group": "section"
+    },
+    {
+      "id": "node-522",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1015,
+        "y": 7455,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 리서치",
+      "group": "section"
+    },
+    {
+      "id": "node-536",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1325,
+        "y": 7455,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 뉴스",
+      "group": "section"
+    },
+    {
+      "id": "node-550",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 705,
+        "y": 7835,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 셰프",
+      "group": "section"
+    },
+    {
+      "id": "node-570",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1015,
+        "y": 7835,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 버블 2",
+      "group": "section"
+    },
+    {
+      "id": "node-590",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1325,
+        "y": 7835,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 포코포코",
+      "group": "section"
+    },
+    {
+      "id": "node-610",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 705,
+        "y": 8215,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 레인저스",
+      "group": "section"
+    },
+    {
+      "id": "node-630",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1015,
+        "y": 8215,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 디즈니 썸썸",
+      "group": "section"
+    },
+    {
+      "id": "node-650",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1325,
+        "y": 8215,
+        "width": 200,
+        "height": 26
+      },
+      "text": "LINE 포코팡 타운",
+      "group": "section"
+    },
+    {
+      "id": "node-676",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 705,
+        "y": 8595,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인팝2",
+      "group": "section"
+    },
+    {
+      "id": "node-702",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1015,
+        "y": 8595,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 퍼즐탄탄",
+      "group": "section"
+    },
+    {
+      "id": "node-722",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 1325,
+        "y": 8595,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 버블",
+      "group": "section"
+    },
+    {
+      "id": "node-742",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3"
+        }
+      ],
+      "bbox": {
+        "x": 705,
+        "y": 8975,
+        "width": 200,
+        "height": 26
+      },
+      "text": "라인 브라운팜",
+      "group": "section"
+    }
+  ],
+  "triggerResults": [],
+  "nextCandidates": [
+    {
+      "url": "https://www.line.me/",
+      "normalizedPath": "/",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.line.me/en/",
+      "normalizedPath": "/en",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.line.me/ja/",
+      "normalizedPath": "/ja",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.line.me/tw/",
+      "normalizedPath": "/tw",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.line.me/th/",
+      "normalizedPath": "/th",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.line.me/id/",
+      "normalizedPath": "/id",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.line.me/ko/null",
+      "normalizedPath": "/ko/null",
+      "decision": "hold_unreachable",
+      "reason": "held because pre-flight failed: HEAD 403",
+      "authRequired": false
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 589,
+    "compactElementCount": 57,
+    "droppedNodeCount": 532,
+    "compactRegionCount": 3,
+    "rawTriggerCount": 1,
+    "compactTriggerResultCount": 0,
+    "candidateCount": 7,
+    "estimatedReductionRatio": "90%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.line.me/ko/",
+    "requestUrl": "https://www.line.me/ko/",
+    "rootHost": "www.line.me",
+    "inputPage": {
+      "requestUrl": "https://www.line.me/ko/",
+      "finalUrl": "https://www.line.me/ko/",
+      "nodeId": "1ea680e8-c532-4186-a7b6-8ec1b6896c5c",
+      "dedupKey": "www.line.me/ko",
+      "normalizedPath": "/ko",
+      "displayPath": "/ko",
+      "graphNodeCreated": true
+    },
+    "queueReadyCount": 6,
+    "holdCount": 1,
+    "skippedCount": 1,
+    "graphUpdate": {
+      "inputNodeCreated": true,
+      "candidateNodeCreated": 7,
+      "graphEdgeCreatedCount": 7
+    },
+    "phase1Summary": {
+      "rawNodeCount": 589,
+      "triggerCandidateCount": 1,
+      "triggerExecutedCount": 1,
+      "changedTriggerCount": 0,
+      "navigatedAwayCount": 0,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

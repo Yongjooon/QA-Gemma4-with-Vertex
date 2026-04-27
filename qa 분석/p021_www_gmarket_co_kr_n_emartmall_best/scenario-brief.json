@@ -1,0 +1,946 @@
+{
+  "briefVersion": "2.1",
+  "jobId": "2026-04-24T03-52-12-4250617b",
+  "page": {
+    "url": "https://www.gmarket.co.kr/n/emartmall/best",
+    "title": "이마트몰 - 전체 베스트",
+    "hostname": "www.gmarket.co.kr",
+    "normalizedPath": "/n/emartmall/best"
+  },
+  "pageReadiness": {
+    "requiresWaitBeforeAssertions": false,
+    "introPresent": false,
+    "recommendedWaitMs": null
+  },
+  "actionCandidates": [
+    {
+      "nodeId": "node-24",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.95,
+      "confidenceBasis": "strong_text_match",
+      "autoScenarioEligible": true,
+      "text": "로그인",
+      "group": "unknown",
+      "targetUrl": "https://signinssl.gmarket.co.kr/login/login?url=https%3A%2F%2Fwww.gmarket.co.kr%2Fn%2Femartmall%2Fbest"
+    },
+    {
+      "nodeId": "node-26",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.95,
+      "confidenceBasis": "strong_text_match",
+      "autoScenarioEligible": true,
+      "text": "회원가입",
+      "group": "unknown",
+      "targetUrl": "https://sslmember2.gmarket.co.kr/Registration/MemberRegistrationBuyer"
+    },
+    {
+      "nodeId": "node-75",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.95,
+      "confidenceBasis": "strong_text_match",
+      "autoScenarioEligible": true,
+      "text": "로그인",
+      "group": "main",
+      "targetUrl": "https://signinssl.gmarket.co.kr/login/login?url=https%3A%2F%2Fwww.gmarket.co.kr%2Fn%2Femartmall%2Fbest"
+    },
+    {
+      "nodeId": "node-12",
+      "category": "search",
+      "purpose": "search_submit",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "scenarioHints": [
+        "search_flow"
+      ],
+      "assertionHints": [
+        "url_changed",
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.72,
+      "confidenceBasis": "category_match",
+      "autoScenarioEligible": true,
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-191",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-193",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-194",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-213",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-224",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-226",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-227",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-250",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-261",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-263",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-264",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-282",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-293",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-295",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-296",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-317",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-328",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-330",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-331",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-354",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-365",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-367",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-368",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-387",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-398",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-400",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-401",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-419",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-430",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-432",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-433",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-452",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-463",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-465",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-466",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-484",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    }
+  ],
+  "assertionTargets": [
+    {
+      "nodeId": "node-82",
+      "category": "heading",
+      "tag": "h2",
+      "text": "이마트몰 베스트",
+      "importance": "low"
+    }
+  ],
+  "elements": [
+    {
+      "nodeId": "node-11",
+      "category": "form",
+      "importance": "high",
+      "purpose": "form_submit"
+    },
+    {
+      "nodeId": "node-48",
+      "category": "form",
+      "importance": "high",
+      "purpose": "form_submit"
+    },
+    {
+      "nodeId": "node-12",
+      "category": "search",
+      "importance": "high",
+      "purpose": "search_submit"
+    },
+    {
+      "nodeId": "node-14",
+      "category": "input",
+      "importance": "medium",
+      "purpose": "search_input"
+    },
+    {
+      "nodeId": "node-50",
+      "category": "input",
+      "importance": "medium"
+    },
+    {
+      "nodeId": "node-15",
+      "category": "button",
+      "importance": "high",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-19",
+      "category": "button",
+      "importance": "high",
+      "text": "카테고리",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-21",
+      "category": "button",
+      "importance": "high",
+      "text": "서비스",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-30",
+      "category": "button",
+      "importance": "high",
+      "text": "최근본상품",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-39",
+      "category": "button",
+      "importance": "high",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-24",
+      "category": "login",
+      "importance": "high",
+      "text": "로그인",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-26",
+      "category": "login",
+      "importance": "high",
+      "text": "회원가입",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-75",
+      "category": "login",
+      "importance": "high",
+      "text": "로그인",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-28",
+      "category": "link",
+      "importance": "low",
+      "text": "나의 G마켓",
+      "purpose": "external_link"
+    },
+    {
+      "nodeId": "node-32",
+      "category": "link",
+      "importance": "low",
+      "text": "장바구니",
+      "purpose": "external_link"
+    },
+    {
+      "nodeId": "node-34",
+      "category": "link",
+      "importance": "low",
+      "text": "고객센터",
+      "purpose": "external_link"
+    },
+    {
+      "nodeId": "node-53",
+      "category": "link",
+      "importance": "low",
+      "text": "장본내역",
+      "purpose": "external_link"
+    },
+    {
+      "nodeId": "node-60",
+      "category": "link",
+      "importance": "low",
+      "text": "홈",
+      "purpose": "detail_link"
+    },
+    {
+      "nodeId": "node-82",
+      "category": "heading",
+      "importance": "low",
+      "text": "이마트몰 베스트"
+    },
+    {
+      "nodeId": "node-83",
+      "category": "nav",
+      "importance": "medium",
+      "purpose": "global_nav"
+    }
+  ],
+  "nextCandidates": [
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/expressshop/home",
+      "reason": "path /n/expressshop/home is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/list?category=200001921&s=8",
+      "reason": "path /n/list is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/emartmall/freq-buy",
+      "reason": "path /n/emartmall/freq-buy is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/emartmall/guide",
+      "reason": "path /n/emartmall/guide is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/search",
+      "reason": "path /n/search is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/emartmall/search",
+      "reason": "path /n/emartmall/search is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    }
+  ],
+  "handoffPolicy": {
+    "summaryFirstRequired": true,
+    "directScenarioFromBriefAlone": false,
+    "autoEligibleCandidateCount": 4,
+    "recheckRequiredCandidateCount": 36,
+    "note": "Apply site-summary.json directGenerationAllowed / requiresPageBriefRecheck before consuming this brief. Filter actionCandidates to autoScenarioEligible=true for direct use. Candidates with autoScenarioEligible=false require manual review or summary-level recheck first."
+  },
+  "explorationPolicy": {
+    "dynamicExpansionDuringCrawl": false,
+    "deferredDynamicCheckCount": 0,
+    "note": "Exploration is candidate-discovery only. Dynamic verification (accordions, tabs, modals, dropdowns, carousels) is deferred to the QA execution phase."
+  },
+  "counts": {
+    "totalElements": 433,
+    "briefElements": 20,
+    "actionCandidates": 40,
+    "assertionTargets": 1,
+    "nextCandidates": 6,
+    "interactionBreakdown": {
+      "auth_required_action": 3,
+      "form_interaction": 1,
+      "static_action": 36
+    }
+  }
+}

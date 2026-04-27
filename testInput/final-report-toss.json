@@ -1,0 +1,668 @@
+{
+  "jobId": "2026-04-22T06-34-41-9aaf47bd",
+  "startedAt": "2026-04-22T06:34:41.775Z",
+  "finishedAt": "2026-04-22T06:35:22.246Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://toss.im/",
+    "title": "토스",
+    "hostname": "toss.im",
+    "normalizedPath": "/",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p001_toss_im_/baseline.png",
+      "baselineAnnotated": "outputs/p001_toss_im_/baseline-annotated.png"
+    }
+  },
+  "regions": [
+    {
+      "regionType": "nav",
+      "totalNodeCount": 36,
+      "keptElementCount": 3,
+      "elementIds": [
+        "node-2",
+        "node-37",
+        "node-40"
+      ]
+    },
+    {
+      "regionType": "section",
+      "totalNodeCount": 53,
+      "keptElementCount": 13,
+      "note": "Showing 8 of 13 kept elements",
+      "elementIds": [
+        "node-50",
+        "node-52",
+        "node-54",
+        "node-56",
+        "node-99",
+        "node-102",
+        "node-103",
+        "node-107"
+      ]
+    },
+    {
+      "regionType": "footer",
+      "totalNodeCount": 142,
+      "keptElementCount": 1,
+      "elementIds": [
+        "node-201"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-2",
+      "category": "nav",
+      "tag": "nav",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "nav.p-navbar"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 60
+      },
+      "group": "nav"
+    },
+    {
+      "id": "node-37",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "KOR"
+        },
+        {
+          "strategy": "css",
+          "value": "a.css-q4wciz"
+        }
+      ],
+      "bbox": {
+        "x": 1340,
+        "y": 8,
+        "width": 49,
+        "height": 44
+      },
+      "text": "KOR",
+      "href": "/",
+      "group": "nav"
+    },
+    {
+      "id": "node-40",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "ENG"
+        },
+        {
+          "strategy": "css",
+          "value": "a.css-yqj2g8"
+        }
+      ],
+      "bbox": {
+        "x": 1409,
+        "y": 8,
+        "width": 51,
+        "height": 44
+      },
+      "text": "ENG",
+      "href": "/en",
+      "group": "nav"
+    },
+    {
+      "id": "node-50",
+      "category": "heading",
+      "tag": "h1",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h1.css-1v4pzss.eadyikr4"
+        }
+      ],
+      "bbox": {
+        "x": 661,
+        "y": 170,
+        "width": 598,
+        "height": 185
+      },
+      "text": "금융의 모든 것\n토스에서 쉽고 간편하게",
+      "group": "section"
+    },
+    {
+      "id": "node-52",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "App Store"
+        },
+        {
+          "strategy": "css",
+          "value": "a.p-button.p-button--default"
+        }
+      ],
+      "bbox": {
+        "x": 812,
+        "y": 405,
+        "width": 139,
+        "height": 46
+      },
+      "text": "App Store",
+      "href": "https://itunes.apple.com/kr/app/%ED%86%A0%EC%8A%A4/id839333328?mt=8",
+      "group": "section"
+    },
+    {
+      "id": "node-54",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "Google Play"
+        },
+        {
+          "strategy": "css",
+          "value": "a.p-button.p-button--default"
+        }
+      ],
+      "bbox": {
+        "x": 955,
+        "y": 405,
+        "width": 153,
+        "height": 46
+      },
+      "text": "Google Play",
+      "href": "https://play.google.com/store/apps/details?id=viva.republica.toss",
+      "group": "section"
+    },
+    {
+      "id": "node-56",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.css-19m6557.eadyikr3"
+        }
+      ],
+      "bbox": {
+        "x": 935,
+        "y": 1000,
+        "width": 50,
+        "height": 50
+      },
+      "group": "section"
+    },
+    {
+      "id": "node-99",
+      "category": "heading",
+      "tag": "h1",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h1.css-1td7vhm.e1bj2vbm0"
+        }
+      ],
+      "bbox": {
+        "x": 436,
+        "y": 11467,
+        "width": 1049,
+        "height": 168
+      },
+      "text": "금융을 넘어\n일상을 더 편리하게",
+      "group": "section"
+    },
+    {
+      "id": "node-102",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.css-143q40w.e1ic1dlk2"
+        }
+      ],
+      "bbox": {
+        "x": 436,
+        "y": 12652,
+        "width": 1049,
+        "height": 52
+      },
+      "text": "세금 납부, 등본 발급까지",
+      "group": "section"
+    },
+    {
+      "id": "node-103",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.css-tanovw.e1ic1dlk1"
+        }
+      ],
+      "bbox": {
+        "x": 436,
+        "y": 12709,
+        "width": 1049,
+        "height": 52
+      },
+      "text": "토스로 한 번에",
+      "group": "section"
+    },
+    {
+      "id": "node-107",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.css-1clxw5a.e1ic1dlk2"
+        }
+      ],
+      "bbox": {
+        "x": 436,
+        "y": 13963,
+        "width": 673,
+        "height": 52
+      },
+      "text": "보험",
+      "group": "section"
+    },
+    {
+      "id": "node-108",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.css-tanovw.e1ic1dlk1"
+        }
+      ],
+      "bbox": {
+        "x": 436,
+        "y": 14020,
+        "width": 673,
+        "height": 104
+      },
+      "text": "조회부터 상담,\n병원비 돌려받기를 간편하게",
+      "group": "section"
+    },
+    {
+      "id": "node-112",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.css-19s534x.e1ic1dlk2"
+        }
+      ],
+      "bbox": {
+        "x": 436,
+        "y": 15100,
+        "width": 524,
+        "height": 52
+      },
+      "text": "내 부동산 · 자동차",
+      "group": "section"
+    },
+    {
+      "id": "node-113",
+      "category": "heading",
+      "tag": "h3",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h3.css-tanovw.e1ic1dlk1"
+        }
+      ],
+      "bbox": {
+        "x": 436,
+        "y": 15157,
+        "width": 524,
+        "height": 52
+      },
+      "text": "정기적으로 관리해보세요",
+      "group": "section"
+    },
+    {
+      "id": "node-126",
+      "category": "heading",
+      "tag": "h1",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h1.css-1r35vxm.ewf0ewz1"
+        }
+      ],
+      "bbox": {
+        "x": 592,
+        "y": 19378,
+        "width": 264,
+        "height": 47
+      },
+      "text": "비즈니스 고객 제보",
+      "group": "section"
+    },
+    {
+      "id": "node-128",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "접수하기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.p-button.p-button--primary"
+        }
+      ],
+      "bbox": {
+        "x": 592,
+        "y": 19518,
+        "width": 84,
+        "height": 40
+      },
+      "text": "접수하기",
+      "href": "https://toss.im/ethics",
+      "group": "section"
+    },
+    {
+      "id": "node-201",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "광고 문의"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 832,
+        "y": 19766,
+        "width": 107,
+        "height": 30
+      },
+      "text": "광고 문의",
+      "href": "https://ads-platform.toss.im/login",
+      "group": "footer"
+    }
+  ],
+  "triggerResults": [
+    {
+      "triggerId": "trigger-2",
+      "status": "success",
+      "action": "click",
+      "summary": "Detected 31 new node(s) and 735 mutation(s).",
+      "newElementCount": 3,
+      "screenshot": "outputs/p001_toss_im_/trigger-results/trigger-2-annotated.png",
+      "newElements": [
+        {
+          "id": "node-2",
+          "category": "nav",
+          "tag": "nav",
+          "bbox": {
+            "x": 0,
+            "y": 1021,
+            "width": 1920,
+            "height": 60
+          }
+        },
+        {
+          "id": "node-69",
+          "category": "heading",
+          "tag": "h1",
+          "bbox": {
+            "x": 436,
+            "y": 1934,
+            "width": 1049,
+            "height": 36
+          },
+          "text": "홈 · 소비"
+        },
+        {
+          "id": "node-70",
+          "category": "heading",
+          "tag": "h2",
+          "bbox": {
+            "x": 436,
+            "y": 2000,
+            "width": 1049,
+            "height": 210
+          },
+          "text": "내 돈 관리,\n지출부터 일정까지\n똑똑하게"
+        }
+      ]
+    }
+  ],
+  "nextCandidates": [
+    {
+      "url": "https://toss.im/team",
+      "normalizedPath": "/team",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/notice",
+      "normalizedPath": "/notice",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/tosscert",
+      "normalizedPath": "/tosscert",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/career",
+      "normalizedPath": "/career",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/en",
+      "normalizedPath": "/en",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/pay",
+      "normalizedPath": "/pay",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/tossfeed/article/business-ledger",
+      "normalizedPath": "/tossfeed/article/business-ledger",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/ethics",
+      "normalizedPath": "/ethics",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/cert",
+      "normalizedPath": "/cert",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/user/privacy-history",
+      "normalizedPath": "/user/privacy-history",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/teens/uss-card",
+      "normalizedPath": "/teens/uss-card",
+      "decision": "hold_unreachable",
+      "reason": "held because pre-flight failed: HEAD 404",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/apps-in-toss",
+      "normalizedPath": "/apps-in-toss",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/insurance",
+      "normalizedPath": "/insurance",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/impact",
+      "normalizedPath": "/impact",
+      "decision": "hold_unreachable",
+      "reason": "held because pre-flight failed: HEAD 404",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/announcement",
+      "normalizedPath": "/announcement",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/shopping-seller?utm_source=homepage&utm_medium=homepage_lead&utm_campaign=traffic_homepage_performance&utm_content=traffic_homepage_231103",
+      "normalizedPath": "/shopping-seller",
+      "decision": "hold_unreachable",
+      "reason": "held because pre-flight failed: HEAD 404",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/terms",
+      "normalizedPath": "/terms",
+      "decision": "hold_unreachable",
+      "reason": "held because pre-flight failed: HEAD 404",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/docs/500",
+      "normalizedPath": "/docs/500",
+      "decision": "hold_unreachable",
+      "reason": "held because pre-flight failed: HEAD 404 → https://service.toss.im/terms/101",
+      "authRequired": false
+    },
+    {
+      "url": "https://toss.im/docs/11567",
+      "normalizedPath": "/docs/{id}",
+      "decision": "hold_unreachable",
+      "reason": "held because pre-flight failed: HEAD 404 → https://service.toss.im/terms/2565",
+      "authRequired": false
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 237,
+    "compactElementCount": 17,
+    "droppedNodeCount": 220,
+    "compactRegionCount": 3,
+    "rawTriggerCount": 2,
+    "compactTriggerResultCount": 1,
+    "candidateCount": 19,
+    "estimatedReductionRatio": "93%"
+  },
+  "_crawl": {
+    "originalUrl": "https://toss.im/",
+    "requestUrl": "https://toss.im/",
+    "rootHost": "toss.im",
+    "inputPage": {
+      "requestUrl": "https://toss.im/",
+      "finalUrl": "https://toss.im/",
+      "nodeId": "f7ff33c6-3012-4256-9ec3-47e8ec018e99",
+      "dedupKey": "toss.im/",
+      "normalizedPath": "/",
+      "displayPath": "/",
+      "graphNodeCreated": true
+    },
+    "queueReadyCount": 13,
+    "holdCount": 6,
+    "skippedCount": 1,
+    "graphUpdate": {
+      "inputNodeCreated": true,
+      "candidateNodeCreated": 19,
+      "graphEdgeCreatedCount": 19
+    },
+    "phase1Summary": {
+      "rawNodeCount": 237,
+      "triggerCandidateCount": 2,
+      "triggerExecutedCount": 2,
+      "changedTriggerCount": 2,
+      "navigatedAwayCount": 0,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

@@ -1,0 +1,777 @@
+{
+  "jobId": "2026-04-22T06-39-11-e5532ac5",
+  "startedAt": "2026-04-22T06:39:11.923Z",
+  "finishedAt": "2026-04-22T06:39:31.664Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://www.dunamu.com/",
+    "title": "두나무",
+    "hostname": "www.dunamu.com",
+    "normalizedPath": "/",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p001_www_dunamu_com_/baseline.png",
+      "baselineAnnotated": "outputs/p001_www_dunamu_com_/baseline-annotated.png"
+    }
+  },
+  "regions": [
+    {
+      "regionType": "header",
+      "totalNodeCount": 18,
+      "keptElementCount": 12,
+      "note": "Showing 8 of 12 kept elements",
+      "elementIds": [
+        "node-4",
+        "node-5",
+        "node-6",
+        "node-7",
+        "node-8",
+        "node-9",
+        "node-10",
+        "node-13"
+      ]
+    },
+    {
+      "regionType": "main",
+      "totalNodeCount": 44,
+      "keptElementCount": 6,
+      "elementIds": [
+        "node-34",
+        "node-68",
+        "node-71",
+        "node-73",
+        "node-75",
+        "node-78"
+      ]
+    },
+    {
+      "regionType": "footer",
+      "totalNodeCount": 15,
+      "keptElementCount": 3,
+      "elementIds": [
+        "node-85",
+        "node-86",
+        "node-92"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-4",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "두나무"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 80,
+        "y": 35,
+        "width": 88,
+        "height": 31
+      },
+      "text": "두나무",
+      "href": "/",
+      "group": "header"
+    },
+    {
+      "id": "node-5",
+      "category": "nav",
+      "tag": "div",
+      "actionType": "navigate",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "div.gnb.pc"
+        }
+      ],
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 100
+      },
+      "group": "header"
+    },
+    {
+      "id": "node-6",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "두나무 소개"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 473,
+        "y": 0,
+        "width": 148,
+        "height": 100
+      },
+      "text": "두나무 소개",
+      "href": "/about/vision",
+      "group": "header"
+    },
+    {
+      "id": "node-7",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "서비스"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 621,
+        "y": 0,
+        "width": 107,
+        "height": 100
+      },
+      "text": "서비스",
+      "href": "/services/blockchain",
+      "group": "header"
+    },
+    {
+      "id": "node-8",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "IR"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 728,
+        "y": 0,
+        "width": 69,
+        "height": 100
+      },
+      "text": "IR",
+      "href": "/ir/announcement",
+      "group": "header"
+    },
+    {
+      "id": "node-9",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "뉴스룸"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 798,
+        "y": 0,
+        "width": 107,
+        "height": 100
+      },
+      "text": "뉴스룸",
+      "href": "/news",
+      "group": "header"
+    },
+    {
+      "id": "node-10",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "채용"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 904,
+        "y": 0,
+        "width": 98,
+        "height": 100
+      },
+      "text": "채용",
+      "href": "/careers/story",
+      "group": "header"
+    },
+    {
+      "id": "node-13",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "ESG 경영"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 1003,
+        "y": 0,
+        "width": 130,
+        "height": 100
+      },
+      "text": "ESG 경영",
+      "href": "/esg/management",
+      "group": "header"
+    },
+    {
+      "id": "node-14",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "투자자보호센터"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 1132,
+        "y": 0,
+        "width": 202,
+        "height": 100
+      },
+      "text": "투자자보호센터",
+      "href": "https://www.upbitcare.com",
+      "group": "header"
+    },
+    {
+      "id": "node-16",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "UDC"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 1334,
+        "y": 0,
+        "width": 113,
+        "height": 100
+      },
+      "text": "UDC",
+      "href": "https://udc.upbit.com",
+      "group": "header"
+    },
+    {
+      "id": "node-19",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "KOR"
+        },
+        {
+          "strategy": "css",
+          "value": "a.on"
+        }
+      ],
+      "bbox": {
+        "x": 1768,
+        "y": 44,
+        "width": 38,
+        "height": 18
+      },
+      "text": "KOR",
+      "href": "/",
+      "group": "header"
+    },
+    {
+      "id": "node-20",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "ENG"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 1806,
+        "y": 44,
+        "width": 39,
+        "height": 18
+      },
+      "text": "ENG",
+      "href": "/en",
+      "group": "header"
+    },
+    {
+      "id": "node-34",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "서비스 보기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.btn_view"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 1295,
+        "width": 156,
+        "height": 60
+      },
+      "text": "서비스 보기",
+      "href": "/services/blockchain",
+      "group": "main"
+    },
+    {
+      "id": "node-68",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "뉴스룸 보기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.btn_view"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 3199,
+        "width": 158,
+        "height": 60
+      },
+      "text": "뉴스룸 보기",
+      "href": "/news",
+      "group": "main"
+    },
+    {
+      "id": "node-71",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "[뉴스] 업비트-써클, 국내 디지털자산 혁신 및 교육 위한 MOU"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 3308,
+        "width": 485,
+        "height": 36
+      },
+      "text": "[뉴스] 업비트-써클, 국내 디지털자산 혁신 및 교육 위한 MOU",
+      "href": "/news/1705",
+      "group": "main"
+    },
+    {
+      "id": "node-73",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "[뉴스] 두나무, ‘에너지 사용 절감 5대 실천 계획’ 시행…   정부 정책 적극 동참"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 3375,
+        "width": 500,
+        "height": 72
+      },
+      "text": "[뉴스] 두나무, ‘에너지 사용 절감 5대 실천 계획’ 시행…   정부 정책 적극 동참",
+      "href": "/news/1704",
+      "group": "main"
+    },
+    {
+      "id": "node-75",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "[뉴스] 두나무-경찰대 금융범죄분석센터, 디지털자산 범죄 근절 위해 민관 협력 ‘맞손’"
+        },
+        {
+          "strategy": "css",
+          "value": "a"
+        }
+      ],
+      "bbox": {
+        "x": 360,
+        "y": 3478,
+        "width": 500,
+        "height": 72
+      },
+      "text": "[뉴스] 두나무-경찰대 금융범죄분석센터, 디지털자산 범죄 근절 위해 민관 협력 ‘맞손’",
+      "href": "/news/1701",
+      "group": "main"
+    },
+    {
+      "id": "node-78",
+      "category": "button",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "채용공고 보기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.btn_view"
+        }
+      ],
+      "bbox": {
+        "x": 1110,
+        "y": 3199,
+        "width": 176,
+        "height": 60
+      },
+      "text": "채용공고 보기",
+      "href": "/careers/jobs",
+      "group": "main"
+    },
+    {
+      "id": "node-85",
+      "category": "dropdown",
+      "tag": "a",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "이용약관"
+        },
+        {
+          "strategy": "css",
+          "value": "a.select"
+        }
+      ],
+      "bbox": {
+        "x": 660,
+        "y": 3809,
+        "width": 97,
+        "height": 23
+      },
+      "text": "이용약관",
+      "href": "#",
+      "group": "footer"
+    },
+    {
+      "id": "node-86",
+      "category": "dropdown",
+      "tag": "a",
+      "actionType": "select",
+      "importance": "medium",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "a.select"
+        }
+      ],
+      "bbox": {
+        "x": 817,
+        "y": 3809,
+        "width": 170,
+        "height": 23
+      },
+      "href": "#",
+      "group": "footer"
+    },
+    {
+      "id": "node-92",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "N"
+        },
+        {
+          "strategy": "css",
+          "value": "a.naver"
+        }
+      ],
+      "bbox": {
+        "x": 1518,
+        "y": 3809,
+        "width": 42,
+        "height": 42
+      },
+      "text": "N",
+      "href": "https://blog.naver.com/dunamupr",
+      "group": "footer"
+    }
+  ],
+  "triggerResults": [],
+  "nextCandidates": [
+    {
+      "url": "https://www.dunamu.com/about/vision",
+      "normalizedPath": "/about/vision",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/services/blockchain",
+      "normalizedPath": "/services/blockchain",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/ir/announcement",
+      "normalizedPath": "/ir/announcement",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/news",
+      "normalizedPath": "/news",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/careers/story",
+      "normalizedPath": "/careers/story",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/esg/management",
+      "normalizedPath": "/esg/management",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/en",
+      "normalizedPath": "/en",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/about/company",
+      "normalizedPath": "/about/company",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/services/securities",
+      "normalizedPath": "/services/securities",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/ir/disclosure",
+      "normalizedPath": "/ir/disclosure",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/careers/jobs",
+      "normalizedPath": "/careers/jobs",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/esg/ethics",
+      "normalizedPath": "/esg/ethics",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/esg/environmental",
+      "normalizedPath": "/esg/environmental",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/esg/social",
+      "normalizedPath": "/esg/social",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/esg/information",
+      "normalizedPath": "/esg/information",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/news/1705",
+      "normalizedPath": "/news/1705",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/news/1704",
+      "normalizedPath": "/news/1704",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/news/1701",
+      "normalizedPath": "/news/1701",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.dunamu.com/terms/dunamu_media.html",
+      "normalizedPath": "/terms/dunamu_media.html",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 78,
+    "compactElementCount": 21,
+    "droppedNodeCount": 57,
+    "compactRegionCount": 3,
+    "rawTriggerCount": 3,
+    "compactTriggerResultCount": 0,
+    "candidateCount": 19,
+    "estimatedReductionRatio": "73%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.dunamu.com/",
+    "requestUrl": "https://www.dunamu.com/",
+    "rootHost": "www.dunamu.com",
+    "inputPage": {
+      "requestUrl": "https://www.dunamu.com/",
+      "finalUrl": "https://www.dunamu.com/",
+      "nodeId": "df999ebf-03bf-4d7a-81bc-fcc1ae7a69fb",
+      "dedupKey": "www.dunamu.com/",
+      "normalizedPath": "/",
+      "displayPath": "/",
+      "graphNodeCreated": true
+    },
+    "queueReadyCount": 19,
+    "holdCount": 0,
+    "skippedCount": 1,
+    "graphUpdate": {
+      "inputNodeCreated": true,
+      "candidateNodeCreated": 19,
+      "graphEdgeCreatedCount": 19
+    },
+    "phase1Summary": {
+      "rawNodeCount": 78,
+      "triggerCandidateCount": 3,
+      "triggerExecutedCount": 3,
+      "changedTriggerCount": 0,
+      "navigatedAwayCount": 0,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

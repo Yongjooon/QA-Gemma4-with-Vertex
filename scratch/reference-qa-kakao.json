@@ -1,0 +1,1534 @@
+{
+  "_comment": "카카오(www.kakaocorp.com) 코퍼레이트 사이트 QA 스위트. analysisJobId 2026-04-22T06-24-51-3e5078ea. 한국 빅테크 코퍼레이트 — 4 메뉴 button(소개/기술과서비스/약속과책임/소식) + 투자정보 link + search/lang/mode button 3종 + 카카오톡 다운로드 + 검색 form (실측 input node-65) + 캐러셀 prev/next + 매우 긴 페이지(y=9000+) + 다중 섹션 헤딩.",
+  "suiteId": "KAKAO-COMPREHENSIVE-QA-SUITE-001",
+  "title": "카카오 코퍼레이트 종합 QA 스위트 (12 시나리오, 빅테크 코퍼레이트)",
+  "description": "skip-links + GNB 4 메뉴 (S1-S2) + 헤더 control 3종 (search/lang/mode) (S3) + 카카오톡 다운로드 + #Kanana tag (S4) + 실측 검색 폼 fill/submit (S5) + 캐러셀 prev/next (S6) + 자세히보기 nav (S7) + 매우 긴 페이지 스크롤 (S8) + 가상 다국어/필터 + 네거티브 + 푸터 (S9-S12)",
+  "analysisContext": {
+    "analysisJobId": "2026-04-22T06-24-51-3e5078ea",
+    "finalUrl": "https://www.kakaocorp.com/page/",
+    "pageTitle": "카카오"
+  },
+  "environment": {
+    "baseURL": "https://www.kakaocorp.com",
+    "locale": "ko-KR",
+    "timezoneId": "Asia/Seoul",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false,
+      "maxStepRetries": 1,
+      "timeoutMs": 15000,
+      "expectTimeoutMs": 5000,
+      "captureOnFailure": true,
+      "captureOnSuccess": false
+    },
+    "reporting": {
+      "attachStepInputs": true,
+      "attachResolvedTargets": true,
+      "saveTrace": true,
+      "saveVideoOnFailure": true,
+      "saveScreenshotOnFailure": true
+    },
+    "safety": {
+      "_note": "카카오 코퍼레이트는 같은 호스트(www.kakaocorp.com) 내부 navigation 위주. 카카오톡 다운로드는 같은 페이지의 service detail. 외부 도메인 노출 없음.",
+      "allowExternalNavigation": false,
+      "allowFileUpload": false,
+      "allowDestructiveAction": false,
+      "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "_comment": "━━ SCENARIO 1 ━━",
+      "_covers": "스텝: goto·waitFor·expect·capture(text·attribute) | 매처: toBeVisible·toHaveText·toContainText·toHaveAttribute | 시그널: elementVisible | GNB 4 메뉴 button",
+      "scenarioId": "KAKAO-GNB-001",
+      "title": "GNB 4 메뉴 button — 소개/기술과 서비스/약속과 책임/소식 (node-24/26/28/30)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@nav"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/page/",
+          "timeoutMs": 15000
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1-waitfor",
+          "type": "waitFor",
+          "name": "GNB 컨테이너 가시 대기 (node-21)",
+          "targetRef": {
+            "nodeId": "node-21"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#gnbContentPC"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "expectedSignals": [
+            {
+              "type": "elementVisible",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s1-expect-intro",
+          "type": "expect",
+          "name": "소개 button 텍스트 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "소개",
+            "targetRef": {
+              "nodeId": "node-24"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "소개"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-tech",
+          "type": "expect",
+          "name": "기술과 서비스 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "기술",
+            "targetRef": {
+              "nodeId": "node-26"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "기술과 서비스"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-news-visible",
+          "type": "expect",
+          "name": "소식 button 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-30"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "소식"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-cap-intro-text",
+          "type": "capture",
+          "name": "소개 text 캡처",
+          "targetRef": {
+            "nodeId": "node-24"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "소개"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "introText"
+          }
+        },
+        {
+          "stepId": "s1-cap-tech-attr",
+          "type": "capture",
+          "name": "기술과 서비스 type 속성",
+          "targetRef": {
+            "nodeId": "node-26"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "기술과 서비스"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "techType",
+            "attributeName": "type"
+          }
+        },
+        {
+          "stepId": "s1-expect-tech-type",
+          "type": "expect",
+          "name": "type=button — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "type",
+            "value": "button",
+            "targetRef": {
+              "nodeId": "node-26"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "기술과 서비스"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 2 ━━",
+      "_covers": "스텝: click·waitFor·expect·capture(url) | 매처: toHaveURL·toContainURL·toSatisfyAny | 시그널: urlChanged·navigationComplete·networkRequest | 투자정보 link",
+      "scenarioId": "KAKAO-IR-002",
+      "title": "투자정보 link → /ir/main (node-32)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@nav"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/page/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s2-expect-href",
+          "type": "expect",
+          "name": "투자정보 href — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "/ir/main",
+            "targetRef": {
+              "nodeId": "node-32"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "투자정보"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-click",
+          "type": "click",
+          "name": "투자정보 클릭 — urlChanged 필수",
+          "targetRef": {
+            "nodeId": "node-32"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "투자정보"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            },
+            {
+              "type": "networkRequest",
+              "required": false,
+              "urlContains": "/ir/"
+            }
+          ],
+          "timeoutMs": 10000
+        },
+        {
+          "stepId": "s2-waitfor",
+          "type": "waitFor",
+          "name": "IR 페이지 로드",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s2-expect-url",
+          "type": "expect",
+          "name": "URL 정확 — toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://www.kakaocorp.com/ir/main"
+          }
+        },
+        {
+          "stepId": "s2-expect-contain",
+          "type": "expect",
+          "name": "URL /ir/ 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "/ir/"
+          }
+        },
+        {
+          "stepId": "s2-expect-any",
+          "type": "expect",
+          "name": "ir 또는 main — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "urlContains",
+                "value": "ir"
+              },
+              {
+                "type": "urlContains",
+                "value": "main"
+              }
+            ]
+          }
+        },
+        {
+          "stepId": "s2-cap-url",
+          "type": "capture",
+          "name": "IR URL 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "irUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 3 ━━",
+      "_covers": "스텝: capture(aria·text·screenshot)·click·expect | 매처: textOrAriaStateChanged·toChangeFromStored·toBeVisible·toHaveCountGreaterThan | 시그널: domChanged | 헤더 control 3종 (search/lang/mode)",
+      "scenarioId": "KAKAO-HEADER-003",
+      "title": "헤더 control 3종 — search/lang/mode (node-37/44/52)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@header"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/page/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s3-expect-count",
+          "type": "expect",
+          "name": "헤더 control button 3개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 2,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "header button[class^='btn_']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-cap-mode-aria",
+          "type": "capture",
+          "name": "mode button aria 사전",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.btn_mode"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "modeAriaBefore"
+          }
+        },
+        {
+          "stepId": "s3-cap-mode-text",
+          "type": "capture",
+          "name": "mode text 사전",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.btn_mode"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "modeTextBefore"
+          }
+        },
+        {
+          "stepId": "s3-click-mode",
+          "type": "click",
+          "name": "다크모드 토글 클릭 — domChanged",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.btn_mode"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s3-expect-state",
+          "type": "expect",
+          "name": "mode 상태 변화 — textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "storedTextKey": "modeTextBefore",
+            "storedAriaKey": "modeAriaBefore",
+            "targetRef": {
+              "nodeId": "node-52"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.btn_mode"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-aria-diff",
+          "type": "expect",
+          "name": "aria 변화 — toChangeFromStored",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "modeAriaBefore",
+            "targetRef": {
+              "nodeId": "node-52"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.btn_mode"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-search-visible",
+          "type": "expect",
+          "name": "search button 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-37"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.btn_search"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-cap-shot",
+          "type": "capture",
+          "name": "헤더 우측 control 영역 screenshot",
+          "targetRef": {
+            "nodeId": "node-44"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.btn_language"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "ctrlShot"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 4 ━━",
+      "_covers": "스텝: scrollToElement·expect·capture(text·innerText·textContent) | 매처: toHaveText·toHaveAttribute·toContainText | 카카오톡 다운로드 + #Kanana tag",
+      "scenarioId": "KAKAO-DOWNLOAD-004",
+      "title": "카카오톡 다운로드 + #Kanana tag — node-62 / node-63",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@cta"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/page/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s4-scrollTo",
+          "type": "scrollToElement",
+          "name": "다운로드 button 스크롤",
+          "targetRef": {
+            "nodeId": "node-62"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "카카오톡 다운로드"
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-text",
+          "type": "expect",
+          "name": "카카오톡 다운로드 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "카카오톡 다운로드",
+            "targetRef": {
+              "nodeId": "node-62"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "카카오톡 다운로드"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-href",
+          "type": "expect",
+          "name": "href에 KakaoTalk 포함 — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "KakaoTalk",
+            "targetRef": {
+              "nodeId": "node-62"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "카카오톡 다운로드"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-cap-text",
+          "type": "capture",
+          "name": "다운로드 text",
+          "targetRef": {
+            "nodeId": "node-62"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "카카오톡 다운로드"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "dlText"
+          }
+        },
+        {
+          "stepId": "s4-cap-inner",
+          "type": "capture",
+          "name": "다운로드 innerText",
+          "targetRef": {
+            "nodeId": "node-62"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "카카오톡 다운로드"
+            }
+          },
+          "capture": {
+            "kind": "innerText",
+            "saveAs": "dlInner"
+          }
+        },
+        {
+          "stepId": "s4-cap-tc",
+          "type": "capture",
+          "name": "다운로드 textContent",
+          "targetRef": {
+            "nodeId": "node-62"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "카카오톡 다운로드"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "dlTc"
+          }
+        },
+        {
+          "stepId": "s4-expect-kanana",
+          "type": "expect",
+          "name": "#Kanana tag — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "Kanana",
+            "targetRef": {
+              "nodeId": "node-63"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "#Kanana"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 5 ━━",
+      "_covers": "스텝: fill·press·click·waitFor·expect·capture(value·attribute·visible·html) | 매처: toHaveValue·toHaveAttribute·toBeHidden·toContainURL | 시그널: urlChangedOptional | 검색 form (실측 input)",
+      "scenarioId": "KAKAO-SEARCH-005",
+      "title": "검색 form fill/press — node-65 input + #Kanana 검색",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@search"
+      ],
+      "data": {
+        "keyword": "Kanana"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/page/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s5-click-search",
+          "type": "click",
+          "name": "검색 button 활성화 (node-37)",
+          "targetRef": {
+            "nodeId": "node-37"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.btn_search"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s5-waitfor-input",
+          "type": "waitFor",
+          "name": "검색 input 가시 대기 (node-65)",
+          "targetRef": {
+            "nodeId": "node-65"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#inpSearchEtc"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s5-fill",
+          "type": "fill",
+          "name": "키워드 입력",
+          "targetRef": {
+            "nodeId": "node-65"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#inpSearchEtc"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.keyword}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s5-expect-value",
+          "type": "expect",
+          "name": "값 — toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "Kanana",
+            "targetRef": {
+              "nodeId": "node-65"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#inpSearchEtc"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-cap-value",
+          "type": "capture",
+          "name": "value 캡처",
+          "targetRef": {
+            "nodeId": "node-65"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#inpSearchEtc"
+            }
+          },
+          "capture": {
+            "kind": "value",
+            "saveAs": "searchValue"
+          }
+        },
+        {
+          "stepId": "s5-cap-type",
+          "type": "capture",
+          "name": "type 속성 캡처",
+          "targetRef": {
+            "nodeId": "node-65"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#inpSearchEtc"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "inputType",
+            "attributeName": "type"
+          }
+        },
+        {
+          "stepId": "s5-expect-type",
+          "type": "expect",
+          "name": "type=text — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "type",
+            "value": "text",
+            "targetRef": {
+              "nodeId": "node-65"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#inpSearchEtc"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-cap-visible",
+          "type": "capture",
+          "name": "input visible 캡처",
+          "targetRef": {
+            "nodeId": "node-65"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#inpSearchEtc"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "inputVisible"
+          }
+        },
+        {
+          "stepId": "s5-press-enter",
+          "type": "press",
+          "name": "Enter 검색 — urlChangedOptional",
+          "targetRef": {
+            "nodeId": "node-65"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#inpSearchEtc"
+            }
+          },
+          "key": "Enter",
+          "expectedSignals": [
+            {
+              "type": "urlChangedOptional",
+              "required": false
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 6 ━━",
+      "_covers": "스텝: scrollToElement·click·expect | 매처: toBeVisible·toHaveCountGreaterThan | 시그널: domChanged·domChangedOptional | 캐러셀 prev/next",
+      "scenarioId": "KAKAO-CAROUSEL-006",
+      "title": "메인 캐러셀 — slick prev/next (node-91/93)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@carousel"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/page/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s6-scrollTo",
+          "type": "scrollToElement",
+          "name": "캐러셀 영역 스크롤",
+          "targetRef": {
+            "nodeId": "node-91"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.slick-arrow.slick-prev"
+            }
+          }
+        },
+        {
+          "stepId": "s6-expect-arrow-count",
+          "type": "expect",
+          "name": "slick-arrow 2개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 1,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.slick-arrow"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-click-next",
+          "type": "click",
+          "name": "next 클릭 — domChanged",
+          "targetRef": {
+            "nodeId": "node-93"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.slick-arrow.slick-next"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s6-expect-prev-visible",
+          "type": "expect",
+          "name": "prev 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-91"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.slick-arrow.slick-prev"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-click-prev",
+          "type": "click",
+          "name": "prev 클릭 (다시)",
+          "targetRef": {
+            "nodeId": "node-91"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.slick-arrow.slick-prev"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 7 ━━",
+      "_covers": "스텝: scrollToElement·click·waitFor·expect | 매처: toHaveURL·toContainURL | 시그널: urlChanged | 자세히 보기 → press-release",
+      "scenarioId": "KAKAO-PRESS-007",
+      "title": "자세히 보기 → /presskit/press-release (node-98)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@navigation"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/page/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s7-scrollTo",
+          "type": "scrollToElement",
+          "name": "자세히 보기 link 스크롤",
+          "targetRef": {
+            "nodeId": "node-98"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "자세히 보기"
+            }
+          }
+        },
+        {
+          "stepId": "s7-click",
+          "type": "click",
+          "name": "클릭 → urlChanged 필수",
+          "targetRef": {
+            "nodeId": "node-98"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "자세히 보기"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s7-waitfor",
+          "type": "waitFor",
+          "name": "프레스킷 페이지 로드",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s7-expect-url",
+          "type": "expect",
+          "name": "URL 정확 — toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://www.kakaocorp.com/page/presskit/press-release"
+          }
+        },
+        {
+          "stepId": "s7-expect-contain",
+          "type": "expect",
+          "name": "presskit 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "presskit"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 8 ━━",
+      "_covers": "스텝: scroll·scrollToElement·waitFor·expect·capture(text) | 매처: toBeVisible·toHaveScrollYLessThanOrEqual·toContainText | 매우 긴 페이지 (y=9000+)",
+      "scenarioId": "KAKAO-SCROLL-008",
+      "title": "긴 페이지 스크롤 — node-126/146 섹션 헤딩",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@scroll"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/page/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s8-scroll",
+          "type": "scroll",
+          "name": "2000px 아래",
+          "scroll": {
+            "direction": "down",
+            "by": 2000
+          }
+        },
+        {
+          "stepId": "s8-expect-scrollY",
+          "type": "expect",
+          "name": "scrollY 5000 이하 — toHaveScrollYLessThanOrEqual",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 5000
+          }
+        },
+        {
+          "stepId": "s8-scrollTo-126",
+          "type": "scrollToElement",
+          "name": "node-126 카카오의 다양한 모습 (y=7588)",
+          "targetRef": {
+            "nodeId": "node-126"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "카카오의 다양한 모습"
+            }
+          }
+        },
+        {
+          "stepId": "s8-waitfor",
+          "type": "waitFor",
+          "name": "헤딩 가시",
+          "targetRef": {
+            "nodeId": "node-126"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "카카오의 다양한 모습"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s8-expect-126-visible",
+          "type": "expect",
+          "name": "node-126 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-126"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "카카오의 다양한 모습"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-scrollTo-146",
+          "type": "scrollToElement",
+          "name": "node-146 더 나은 세상 (y=9055)",
+          "targetRef": {
+            "nodeId": "node-146"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "더 나은 세상을 만드는"
+            }
+          }
+        },
+        {
+          "stepId": "s8-expect-146-text",
+          "type": "expect",
+          "name": "node-146 카피 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "카카오 서비스",
+            "targetRef": {
+              "nodeId": "node-146"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "더 나은 세상"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-cap-text",
+          "type": "capture",
+          "name": "node-126 text",
+          "targetRef": {
+            "nodeId": "node-126"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "카카오의 다양한 모습"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "section126Text"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 9 ━━",
+      "_covers": "스텝: select·check·uncheck·expect | 매처: toHaveAttribute | 가상 다국어 picker / 필터",
+      "_virtual": "카카오 language picker 는 button만 분석에 잡힘. 실제는 modal/popover. select/check/uncheck 학습 신호 가상화.",
+      "scenarioId": "KAKAO-LANG-009",
+      "title": "가상 언어 picker — select·check·uncheck (@virtual)",
+      "priority": "P3",
+      "tags": [
+        "@virtual",
+        "@form_coverage"
+      ],
+      "data": {
+        "lang": "EN"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/page/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s9-select-lang",
+          "type": "select",
+          "name": "언어 select",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "select[name='lang']"
+            }
+          },
+          "input": {
+            "value": "${data.lang}"
+          }
+        },
+        {
+          "stepId": "s9-check-default",
+          "type": "check",
+          "name": "기본 언어 체크",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='set-default']"
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-checked",
+          "type": "expect",
+          "name": "checked — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "checked",
+            "value": "true",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[name='set-default']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-uncheck-default",
+          "type": "uncheck",
+          "name": "체크 해제",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='set-default']"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 10 ━━",
+      "_covers": "스텝: expect | 매처: toBeHidden·toSatisfyAny | 네거티브",
+      "scenarioId": "KAKAO-NEGATIVE-010",
+      "title": "네거티브 — 결제 폼 부재 + 핵심 카피 노출",
+      "priority": "P2",
+      "tags": [
+        "@negative",
+        "@safety"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/page/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s10-expect-no-pay",
+          "type": "expect",
+          "name": "결제 폼 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "form[action*='payment']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s10-expect-no-iframe",
+          "type": "expect",
+          "name": "외부 광고 iframe 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "iframe[src*='ads.']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s10-expect-key",
+          "type": "expect",
+          "name": "투자정보 또는 카카오 노출 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "textVisible",
+                "value": "투자정보"
+              },
+              {
+                "type": "textVisible",
+                "value": "카카오톡"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 11 ━━",
+      "_covers": "스텝: click·expect | 매처: toBeVisible | search 닫기 button (node-66)",
+      "scenarioId": "KAKAO-CLOSEBTN-011",
+      "title": "검색 닫기 button — node-66",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@search"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/page/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s11-click-search",
+          "type": "click",
+          "name": "search 활성화",
+          "targetRef": {
+            "nodeId": "node-37"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.btn_search"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s11-expect-close-visible",
+          "type": "expect",
+          "name": "닫기 button 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-66"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.btn_close"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s11-click-close",
+          "type": "click",
+          "name": "닫기 클릭 — domChanged",
+          "targetRef": {
+            "nodeId": "node-66"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.btn_close"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 12 ━━",
+      "_covers": "스텝: expect·capture(text) | 매처: toHaveText | skip-link 접근성 (node-4/5)",
+      "scenarioId": "KAKAO-A11Y-012",
+      "title": "접근성 skip-link — '본문 바로가기' / '메뉴 바로가기' (node-4/5)",
+      "priority": "P3",
+      "tags": [
+        "@regression",
+        "@a11y"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/page/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s12-expect-main-text",
+          "type": "expect",
+          "name": "본문 바로가기 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "본문 바로가기",
+            "targetRef": {
+              "nodeId": "node-4"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "본문 바로가기"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s12-expect-menu-text",
+          "type": "expect",
+          "name": "메뉴 바로가기 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "메뉴 바로가기",
+            "targetRef": {
+              "nodeId": "node-5"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "메뉴 바로가기"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s12-cap-main-text",
+          "type": "capture",
+          "name": "skip text 캡처",
+          "targetRef": {
+            "nodeId": "node-4"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "본문 바로가기"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "skipText"
+          }
+        }
+      ]
+    }
+  ]
+}

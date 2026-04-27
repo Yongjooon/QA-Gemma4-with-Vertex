@@ -1,0 +1,1008 @@
+{
+  "briefVersion": "2.1",
+  "jobId": "2026-04-24T03-52-12-4250617b",
+  "page": {
+    "url": "https://www.gmarket.co.kr/n/emartmall/sale?promotionCode=1",
+    "title": "이마트몰 - 하나더",
+    "hostname": "www.gmarket.co.kr",
+    "normalizedPath": "/n/emartmall/sale"
+  },
+  "pageReadiness": {
+    "requiresWaitBeforeAssertions": false,
+    "introPresent": false,
+    "recommendedWaitMs": null
+  },
+  "actionCandidates": [
+    {
+      "nodeId": "node-24",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.95,
+      "confidenceBasis": "strong_text_match",
+      "autoScenarioEligible": true,
+      "text": "로그인",
+      "group": "unknown",
+      "targetUrl": "https://signinssl.gmarket.co.kr/login/login?url=https%3A%2F%2Fwww.gmarket.co.kr%2Fn%2Femartmall%2Fsale%3FpromotionCode%3D1"
+    },
+    {
+      "nodeId": "node-26",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.95,
+      "confidenceBasis": "strong_text_match",
+      "autoScenarioEligible": true,
+      "text": "회원가입",
+      "group": "unknown",
+      "targetUrl": "https://sslmember2.gmarket.co.kr/Registration/MemberRegistrationBuyer"
+    },
+    {
+      "nodeId": "node-75",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.95,
+      "confidenceBasis": "strong_text_match",
+      "autoScenarioEligible": true,
+      "text": "로그인",
+      "group": "main",
+      "targetUrl": "https://signinssl.gmarket.co.kr/login/login?url=https%3A%2F%2Fwww.gmarket.co.kr%2Fn%2Femartmall%2Fsale%3FpromotionCode%3D1"
+    },
+    {
+      "nodeId": "node-12",
+      "category": "search",
+      "purpose": "search_submit",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "scenarioHints": [
+        "search_flow"
+      ],
+      "assertionHints": [
+        "url_changed",
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.72,
+      "confidenceBasis": "category_match",
+      "autoScenarioEligible": true,
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-123",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "판매인기순",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-125",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "낮은가격순",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-127",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "높은가격순",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-132",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-137",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "과일",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-139",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "채소/두부",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-141",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "쌀/잡곡/견과",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-143",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "정육/계란",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-145",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "우유/유제품/유아식",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-147",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "냉장/냉동/간편식",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-149",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "밀키트/김치/반찬",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-151",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "생수/음료/주류",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-153",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "커피/원두/차",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-155",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "라면/면류/즉석식품/통조림",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-157",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "장류/양념/가루/오일",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-159",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "과자/시리얼/빙과/떡",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-161",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "베이커리/잼/샐러드",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-163",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "건강식품",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-165",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "제지/위생/건강용품",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-167",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "세탁/청소/욕실/생활용품",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-169",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "주방용품",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-171",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "반려동물",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-173",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "뷰티",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-175",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "유아동/출산/완구",
+      "group": "main"
+    },
+    {
+      "nodeId": "node-177",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-211",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-214",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-225",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-227",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-232",
+      "category": "search",
+      "purpose": "search_input",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "scenarioHints": [
+        "search_flow"
+      ],
+      "assertionHints": [],
+      "candidateConfidence": 0.72,
+      "confidenceBasis": "category_match",
+      "autoScenarioEligible": true,
+      "group": "main"
+    },
+    {
+      "nodeId": "node-233",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-249",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-251",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-252",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-273",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-284",
+      "category": "button",
+      "purpose": "primary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "hero_banner_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "main",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    }
+  ],
+  "assertionTargets": [
+    {
+      "nodeId": "node-82",
+      "category": "heading",
+      "tag": "h2",
+      "text": "이마트몰 지금은 행사중",
+      "importance": "low"
+    },
+    {
+      "nodeId": "node-118",
+      "category": "heading",
+      "tag": "h1",
+      "text": "하나더",
+      "importance": "low"
+    }
+  ],
+  "elements": [
+    {
+      "nodeId": "node-11",
+      "category": "form",
+      "importance": "high",
+      "purpose": "form_submit"
+    },
+    {
+      "nodeId": "node-48",
+      "category": "form",
+      "importance": "high",
+      "purpose": "form_submit"
+    },
+    {
+      "nodeId": "node-12",
+      "category": "search",
+      "importance": "high",
+      "purpose": "search_submit"
+    },
+    {
+      "nodeId": "node-232",
+      "category": "search",
+      "importance": "high",
+      "purpose": "search_input"
+    },
+    {
+      "nodeId": "node-14",
+      "category": "input",
+      "importance": "medium",
+      "purpose": "search_input"
+    },
+    {
+      "nodeId": "node-50",
+      "category": "input",
+      "importance": "medium"
+    },
+    {
+      "nodeId": "node-219",
+      "category": "input",
+      "importance": "medium"
+    },
+    {
+      "nodeId": "node-223",
+      "category": "input",
+      "importance": "medium"
+    },
+    {
+      "nodeId": "node-15",
+      "category": "button",
+      "importance": "high",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-19",
+      "category": "button",
+      "importance": "high",
+      "text": "카테고리",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-21",
+      "category": "button",
+      "importance": "high",
+      "text": "서비스",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-30",
+      "category": "button",
+      "importance": "high",
+      "text": "최근본상품",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-39",
+      "category": "button",
+      "importance": "high",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-24",
+      "category": "login",
+      "importance": "high",
+      "text": "로그인",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-26",
+      "category": "login",
+      "importance": "high",
+      "text": "회원가입",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-75",
+      "category": "login",
+      "importance": "high",
+      "text": "로그인",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-28",
+      "category": "link",
+      "importance": "low",
+      "text": "나의 G마켓",
+      "purpose": "external_link"
+    },
+    {
+      "nodeId": "node-32",
+      "category": "link",
+      "importance": "low",
+      "text": "장바구니",
+      "purpose": "external_link"
+    },
+    {
+      "nodeId": "node-34",
+      "category": "link",
+      "importance": "low",
+      "text": "고객센터",
+      "purpose": "external_link"
+    },
+    {
+      "nodeId": "node-53",
+      "category": "link",
+      "importance": "low",
+      "text": "장본내역",
+      "purpose": "external_link"
+    },
+    {
+      "nodeId": "node-60",
+      "category": "link",
+      "importance": "low",
+      "text": "홈",
+      "purpose": "detail_link"
+    },
+    {
+      "nodeId": "node-82",
+      "category": "heading",
+      "importance": "low",
+      "text": "이마트몰 지금은 행사중"
+    },
+    {
+      "nodeId": "node-118",
+      "category": "heading",
+      "importance": "low",
+      "text": "하나더"
+    },
+    {
+      "nodeId": "node-182",
+      "category": "checkbox",
+      "importance": "medium",
+      "purpose": "toggle_state"
+    },
+    {
+      "nodeId": "node-185",
+      "category": "checkbox",
+      "importance": "medium",
+      "purpose": "toggle_state"
+    },
+    {
+      "nodeId": "node-188",
+      "category": "checkbox",
+      "importance": "medium",
+      "purpose": "toggle_state"
+    },
+    {
+      "nodeId": "node-191",
+      "category": "checkbox",
+      "importance": "medium",
+      "purpose": "toggle_state"
+    },
+    {
+      "nodeId": "node-194",
+      "category": "checkbox",
+      "importance": "medium",
+      "purpose": "toggle_state"
+    }
+  ],
+  "nextCandidates": [
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/expressshop/home",
+      "reason": "path /n/expressshop/home is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/list?category=200001921&s=8",
+      "reason": "path /n/list is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/emartmall/category?categoryCode=100001000",
+      "reason": "path /n/emartmall/category is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/emartmall/brand",
+      "reason": "path /n/emartmall/brand is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/emartmall/best",
+      "reason": "path /n/emartmall/best is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/emartmall/freq-buy",
+      "reason": "path /n/emartmall/freq-buy is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/emartmall/guide",
+      "reason": "path /n/emartmall/guide is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/e/accessibility/screenreader",
+      "reason": "path /e/accessibility/screenreader is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    }
+  ],
+  "handoffPolicy": {
+    "summaryFirstRequired": true,
+    "directScenarioFromBriefAlone": false,
+    "autoEligibleCandidateCount": 28,
+    "recheckRequiredCandidateCount": 12,
+    "note": "Apply site-summary.json directGenerationAllowed / requiresPageBriefRecheck before consuming this brief. Filter actionCandidates to autoScenarioEligible=true for direct use. Candidates with autoScenarioEligible=false require manual review or summary-level recheck first."
+  },
+  "explorationPolicy": {
+    "dynamicExpansionDuringCrawl": false,
+    "deferredDynamicCheckCount": 0,
+    "note": "Exploration is candidate-discovery only. Dynamic verification (accordions, tabs, modals, dropdowns, carousels) is deferred to the QA execution phase."
+  },
+  "counts": {
+    "totalElements": 322,
+    "briefElements": 28,
+    "actionCandidates": 40,
+    "assertionTargets": 2,
+    "nextCandidates": 14,
+    "interactionBreakdown": {
+      "auth_required_action": 3,
+      "form_interaction": 2,
+      "static_action": 35
+    }
+  }
+}

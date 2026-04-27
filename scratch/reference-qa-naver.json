@@ -1,0 +1,1582 @@
+{
+  "_comment": "네이버(www.naver.com) 메인 QA 스위트. analysisJobId 2026-04-22T06-23-23-18b18cf5. 한국 1위 포털 — 실측 검색 form (form#sform + input#query) + 6 뉴스 탭 (뉴스스탠드/언론사편집/엔터/스포츠/경제/쇼핑투데이) + 웨일 외부 링크 + 전체 서비스 button + 알림 button. (기존 데이터셋의 익명 portal-a/b/c 와 중복 회피 위해 실측 검색 input + 탭 카운트 + 다국 nav 패턴 강조)",
+  "suiteId": "NAVER-COMPREHENSIVE-QA-SUITE-001",
+  "title": "네이버 메인 종합 QA 스위트 (12 시나리오, 한국 1위 포털)",
+  "description": "검색 영역 input fill + submit (S1-S2) + 검색 옵션 button (S3) + 헤더 control / 알림 (S4) + 뉴스 6 탭 클릭 (S5-S6) + 전체 서비스 dropdown (S7) + 외부 웨일 도메인 (S8) + 가상 로그인 / 푸터 / 네거티브 + 메타 (S9-S12)",
+  "analysisContext": {
+    "analysisJobId": "2026-04-22T06-23-23-18b18cf5",
+    "finalUrl": "https://www.naver.com/",
+    "pageTitle": "NAVER"
+  },
+  "environment": {
+    "baseURL": "https://www.naver.com",
+    "locale": "ko-KR",
+    "timezoneId": "Asia/Seoul",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false,
+      "maxStepRetries": 1,
+      "timeoutMs": 15000,
+      "expectTimeoutMs": 5000,
+      "captureOnFailure": true,
+      "captureOnSuccess": false
+    },
+    "reporting": {
+      "attachStepInputs": true,
+      "attachResolvedTargets": true,
+      "saveTrace": true,
+      "saveVideoOnFailure": true,
+      "saveScreenshotOnFailure": true
+    },
+    "safety": {
+      "_note": "네이버 메인은 외부 서브도메인(whale.naver.com / search.naver.com / login 등) 다수. 검색은 search.naver.com 으로 이동. allowExternalNavigation=true.",
+      "allowExternalNavigation": true,
+      "allowFileUpload": false,
+      "allowDestructiveAction": false,
+      "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "_comment": "━━ SCENARIO 1 ━━",
+      "_covers": "스텝: goto·waitFor·fill·expect·capture(value·attribute·visible·text) | 매처: toBeVisible·toHaveValue·toHaveAttribute | 시그널: elementVisible | 실측 검색 input#query (node-28)",
+      "scenarioId": "NAVER-SEARCH-001",
+      "title": "검색 input fill — node-28 (input#query)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@search"
+      ],
+      "data": {
+        "keyword": "오늘 날씨"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 15000
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1-waitfor",
+          "type": "waitFor",
+          "name": "input#query 가시 대기",
+          "targetRef": {
+            "nodeId": "node-28"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#query"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "expectedSignals": [
+            {
+              "type": "elementVisible",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s1-expect-visible",
+          "type": "expect",
+          "name": "input 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-28"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#query"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-fill",
+          "type": "fill",
+          "name": "키워드 입력",
+          "targetRef": {
+            "nodeId": "node-28"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#query"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.keyword}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s1-expect-value",
+          "type": "expect",
+          "name": "값 — toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "오늘 날씨",
+            "targetRef": {
+              "nodeId": "node-28"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#query"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-cap-value",
+          "type": "capture",
+          "name": "value 캡처",
+          "targetRef": {
+            "nodeId": "node-28"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#query"
+            }
+          },
+          "capture": {
+            "kind": "value",
+            "saveAs": "queryValue"
+          }
+        },
+        {
+          "stepId": "s1-expect-type",
+          "type": "expect",
+          "name": "type=search — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "type",
+            "value": "search",
+            "targetRef": {
+              "nodeId": "node-28"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#query"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-cap-type",
+          "type": "capture",
+          "name": "type 속성",
+          "targetRef": {
+            "nodeId": "node-28"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#query"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "inputType",
+            "attributeName": "type"
+          }
+        },
+        {
+          "stepId": "s1-cap-visible",
+          "type": "capture",
+          "name": "visible 캡처",
+          "targetRef": {
+            "nodeId": "node-28"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#query"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "queryVisible"
+          }
+        },
+        {
+          "stepId": "s1-cap-text",
+          "type": "capture",
+          "name": "input text",
+          "targetRef": {
+            "nodeId": "node-28"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#query"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "queryText"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 2 ━━",
+      "_covers": "스텝: fill·press·click·waitFor·expect·capture(url·html) | 매처: toHaveURL·toContainURL·toSatisfyAny | 시그널: urlChanged·navigationComplete·networkRequest | 검색 submit",
+      "scenarioId": "NAVER-SUBMIT-002",
+      "title": "검색 submit — Enter + button(node-29) → search.naver.com",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@search"
+      ],
+      "data": {
+        "keyword": "tesla"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s2-fill",
+          "type": "fill",
+          "name": "사전 키워드 입력",
+          "targetRef": {
+            "nodeId": "node-28"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#query"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.keyword}"
+          }
+        },
+        {
+          "stepId": "s2-click-submit",
+          "type": "click",
+          "name": "검색 button 클릭 — urlChanged 필수",
+          "targetRef": {
+            "nodeId": "node-29"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.btn_search"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            },
+            {
+              "type": "networkRequest",
+              "required": false,
+              "urlContains": "search.naver.com"
+            }
+          ],
+          "timeoutMs": 10000
+        },
+        {
+          "stepId": "s2-waitfor",
+          "type": "waitFor",
+          "name": "검색 결과 페이지 로드",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s2-expect-host",
+          "type": "expect",
+          "name": "search.naver.com 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "search.naver.com"
+          }
+        },
+        {
+          "stepId": "s2-expect-query-param",
+          "type": "expect",
+          "name": "URL에 query 파라미터 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "query=tesla"
+          }
+        },
+        {
+          "stepId": "s2-expect-any",
+          "type": "expect",
+          "name": "search 또는 query — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "urlContains",
+                "value": "search"
+              },
+              {
+                "type": "urlContains",
+                "value": "tesla"
+              }
+            ]
+          }
+        },
+        {
+          "stepId": "s2-cap-url",
+          "type": "capture",
+          "name": "검색 URL 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "searchUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 3 ━━",
+      "_covers": "스텝: click·expect·capture(aria) | 매처: toBeVisible·textOrAriaStateChanged·toChangeFromStored | 시그널: domChanged | 키보드 button + 자동완성 button (node-34/35)",
+      "scenarioId": "NAVER-SEARCHOPT-003",
+      "title": "검색 옵션 button — 키보드(node-34) + 자동완성(node-35) 토글",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@search"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s3-cap-aria",
+          "type": "capture",
+          "name": "자동완성 aria 사전",
+          "targetRef": {
+            "nodeId": "node-35"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#nautocomplete"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "autoAriaBefore"
+          }
+        },
+        {
+          "stepId": "s3-cap-text",
+          "type": "capture",
+          "name": "자동완성 text 사전",
+          "targetRef": {
+            "nodeId": "node-35"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#nautocomplete"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "autoTextBefore"
+          }
+        },
+        {
+          "stepId": "s3-click-auto",
+          "type": "click",
+          "name": "자동완성 토글 — domChanged",
+          "targetRef": {
+            "nodeId": "node-35"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#nautocomplete"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            }
+          ]
+        },
+        {
+          "stepId": "s3-expect-state",
+          "type": "expect",
+          "name": "상태 변화 — textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "storedTextKey": "autoTextBefore",
+            "storedAriaKey": "autoAriaBefore",
+            "targetRef": {
+              "nodeId": "node-35"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#nautocomplete"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-aria-diff",
+          "type": "expect",
+          "name": "aria 변화 — toChangeFromStored",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "autoAriaBefore",
+            "targetRef": {
+              "nodeId": "node-35"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#nautocomplete"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-kbd-visible",
+          "type": "expect",
+          "name": "키보드 button 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-34"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#ke_kbd_btn"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 4 ━━",
+      "_covers": "스텝: click·waitFor·expect·capture(text·screenshot) | 매처: toBeVisible·toHaveCountGreaterThan | 시그널: domChangedOptional | 헤더 control (top aside / 알림)",
+      "scenarioId": "NAVER-HDR-004",
+      "title": "헤더 button — top aside(node-85) + 알림(node-89)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@header"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s4-expect-top-visible",
+          "type": "expect",
+          "name": "top aside button 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-85"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#topAsideButton"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-notify-visible",
+          "type": "expect",
+          "name": "알림 button 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-89"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.btn_notify"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-btn-count",
+          "type": "expect",
+          "name": "헤더 button 5개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 4,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "header button"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-click-top",
+          "type": "click",
+          "name": "top aside 클릭",
+          "targetRef": {
+            "nodeId": "node-85"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "#topAsideButton"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s4-cap-shot",
+          "type": "capture",
+          "name": "헤더 screenshot",
+          "targetRef": {
+            "nodeId": "node-89"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "header"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "hdrShot"
+          }
+        },
+        {
+          "stepId": "s4-cap-text",
+          "type": "capture",
+          "name": "헤더 text",
+          "targetRef": {
+            "nodeId": "node-89"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.btn_notify"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "notifyText"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 5 ━━",
+      "_covers": "스텝: scrollToElement·waitFor·click·expect·capture(text·innerText·textContent·visible) | 매처: toBeVisible·toHaveText·toContainText·toHaveCountGreaterThan | 6 뉴스 탭",
+      "scenarioId": "NAVER-NEWSTAB-005",
+      "title": "6 뉴스 탭 검증 — 뉴스스탠드/언론사편집/엔터/스포츠/경제/쇼핑투데이 (node-106-115)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@tabs"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s5-scrollTo",
+          "type": "scrollToElement",
+          "name": "tablist 스크롤",
+          "targetRef": {
+            "nodeId": "node-103"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "ul.ContentHeaderView-module__tab_list___BWrWe"
+            }
+          }
+        },
+        {
+          "stepId": "s5-waitfor",
+          "type": "waitFor",
+          "name": "탭 가시 대기",
+          "targetRef": {
+            "nodeId": "node-106"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "뉴스스탠드"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s5-expect-tab-count",
+          "type": "expect",
+          "name": "탭 6개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 5,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "[role='tab']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-newsstand",
+          "type": "expect",
+          "name": "뉴스스탠드 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "뉴스스탠드",
+            "targetRef": {
+              "nodeId": "node-106"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "뉴스스탠드"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-editor",
+          "type": "expect",
+          "name": "언론사편집 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "언론사",
+            "targetRef": {
+              "nodeId": "node-107"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "언론사편집"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-click-sports",
+          "type": "click",
+          "name": "스포츠 탭 클릭 — domChangedOptional",
+          "targetRef": {
+            "nodeId": "node-111"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "스포츠"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s5-expect-sports-visible",
+          "type": "expect",
+          "name": "스포츠 탭 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-111"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "스포츠"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-cap-text",
+          "type": "capture",
+          "name": "탭 text 캡처",
+          "targetRef": {
+            "nodeId": "node-111"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "스포츠"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "sportsText"
+          }
+        },
+        {
+          "stepId": "s5-cap-inner",
+          "type": "capture",
+          "name": "탭 innerText",
+          "targetRef": {
+            "nodeId": "node-115"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "쇼핑투데이"
+            }
+          },
+          "capture": {
+            "kind": "innerText",
+            "saveAs": "shopInner"
+          }
+        },
+        {
+          "stepId": "s5-cap-tc",
+          "type": "capture",
+          "name": "탭 textContent",
+          "targetRef": {
+            "nodeId": "node-113"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "경제"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "econTc"
+          }
+        },
+        {
+          "stepId": "s5-cap-visible",
+          "type": "capture",
+          "name": "탭 visible",
+          "targetRef": {
+            "nodeId": "node-109"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "엔터"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "enterVisible"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 6 ━━",
+      "_covers": "스텝: click·expect | 매처: toContainURL·toBeVisible | 시그널: urlChangedOptional | 전체언론사 button",
+      "scenarioId": "NAVER-PUBLISHERS-006",
+      "title": "전체언론사 button — node-117",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@news"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s6-scrollTo",
+          "type": "scrollToElement",
+          "name": "전체언론사 button 스크롤",
+          "targetRef": {
+            "nodeId": "node-117"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "전체언론사"
+            }
+          }
+        },
+        {
+          "stepId": "s6-expect-visible",
+          "type": "expect",
+          "name": "button 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-117"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "전체언론사"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-click",
+          "type": "click",
+          "name": "클릭 — urlChangedOptional",
+          "targetRef": {
+            "nodeId": "node-117"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "전체언론사"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChangedOptional",
+              "required": false
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 7 ━━",
+      "_covers": "스텝: capture(aria·text)·click·expect | 매처: textOrAriaStateChanged·toChangeFromStored·toBeVisible | 시그널: domChanged | 전체 서비스 dropdown (node-82)",
+      "scenarioId": "NAVER-SVCMENU-007",
+      "title": "전체 서비스 dropdown — node-82 link_service",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@dropdown"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s7-cap-aria",
+          "type": "capture",
+          "name": "service dropdown aria 사전",
+          "targetRef": {
+            "nodeId": "node-82"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a.link_service"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "svcAriaBefore"
+          }
+        },
+        {
+          "stepId": "s7-cap-text",
+          "type": "capture",
+          "name": "service text 사전",
+          "targetRef": {
+            "nodeId": "node-82"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a.link_service"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "svcTextBefore"
+          }
+        },
+        {
+          "stepId": "s7-click",
+          "type": "click",
+          "name": "클릭 — domChanged 필수",
+          "targetRef": {
+            "nodeId": "node-82"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a.link_service"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            }
+          ]
+        },
+        {
+          "stepId": "s7-expect-state",
+          "type": "expect",
+          "name": "상태 변화 — textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "storedTextKey": "svcTextBefore",
+            "storedAriaKey": "svcAriaBefore",
+            "targetRef": {
+              "nodeId": "node-82"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "a.link_service"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-expect-aria-diff",
+          "type": "expect",
+          "name": "aria 변화 — toChangeFromStored",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "svcAriaBefore",
+            "targetRef": {
+              "nodeId": "node-82"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "a.link_service"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-expect-shortcut-visible",
+          "type": "expect",
+          "name": "shortcutArea 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-36"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#shortcutArea"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 8 ━━",
+      "_covers": "스텝: scrollToElement·click·waitFor·expect·capture(url·attribute) | 매처: toHaveURL·toContainURL·toHaveAttribute | 시그널: urlChanged·navigationComplete·networkRequest | 외부 웨일 도메인",
+      "scenarioId": "NAVER-WHALE-008",
+      "title": "웨일 설치 외부 → whale.naver.com (node-14)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@external_link"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s8-scrollTo",
+          "type": "scrollToElement",
+          "name": "웨일 설치 link 스크롤",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "웨일 설치"
+            }
+          }
+        },
+        {
+          "stepId": "s8-expect-href",
+          "type": "expect",
+          "name": "href whale.naver.com — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "whale.naver.com",
+            "targetRef": {
+              "nodeId": "node-14"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "웨일 설치"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-cap-href",
+          "type": "capture",
+          "name": "href 캡처",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "웨일 설치"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "whaleHref",
+            "attributeName": "href"
+          }
+        },
+        {
+          "stepId": "s8-click",
+          "type": "click",
+          "name": "클릭 — urlChanged 필수",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "웨일 설치"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            },
+            {
+              "type": "networkRequest",
+              "required": false,
+              "urlContains": "whale.naver.com"
+            }
+          ],
+          "timeoutMs": 10000
+        },
+        {
+          "stepId": "s8-waitfor",
+          "type": "waitFor",
+          "name": "외부 호스트 로드",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s8-expect-url",
+          "type": "expect",
+          "name": "URL whale.naver.com — toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://whale.naver.com/ko?wpid=main_theme1"
+          }
+        },
+        {
+          "stepId": "s8-expect-contain",
+          "type": "expect",
+          "name": "URL whale 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "whale.naver.com"
+          }
+        },
+        {
+          "stepId": "s8-cap-url",
+          "type": "capture",
+          "name": "최종 URL",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "whaleUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 9 ━━",
+      "_covers": "스텝: scroll·press·expect | 매처: toHaveScrollYLessThanOrEqual·toBeVisible | 페이지 스크롤 검증",
+      "scenarioId": "NAVER-SCROLL-009",
+      "title": "메인 페이지 스크롤 + 키 입력 (Tab, Escape)",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@scroll"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s9-scroll",
+          "type": "scroll",
+          "name": "500px 스크롤",
+          "scroll": {
+            "direction": "down",
+            "by": 500
+          }
+        },
+        {
+          "stepId": "s9-expect-scrollY",
+          "type": "expect",
+          "name": "scrollY 2000 이하 — toHaveScrollYLessThanOrEqual",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 2000
+          }
+        },
+        {
+          "stepId": "s9-press-tab",
+          "type": "press",
+          "name": "Tab 키 (포커스 이동)",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "body"
+            }
+          },
+          "key": "Tab"
+        },
+        {
+          "stepId": "s9-press-escape",
+          "type": "press",
+          "name": "Escape 키",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "body"
+            }
+          },
+          "key": "Escape"
+        },
+        {
+          "stepId": "s9-expect-search-still-visible",
+          "type": "expect",
+          "name": "search 여전히 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-24"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "#search"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 10 ━━",
+      "_covers": "스텝: select·check·uncheck·expect | 매처: toHaveAttribute | 가상 검색 옵션 폼",
+      "_virtual": "네이버 검색 옵션 (정렬/기간 등)은 search.naver.com 결과 페이지에 있음 — 메인에서는 가상화. select/check/uncheck 학습.",
+      "scenarioId": "NAVER-SEARCHOPT-010",
+      "title": "가상 검색 옵션 — 정렬 select·기간 check (@virtual)",
+      "priority": "P3",
+      "tags": [
+        "@virtual",
+        "@form_coverage"
+      ],
+      "data": {
+        "sort": "date",
+        "period": "1week"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s10-select-sort",
+          "type": "select",
+          "name": "정렬 select",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "select[name='sort']"
+            }
+          },
+          "input": {
+            "value": "${data.sort}"
+          }
+        },
+        {
+          "stepId": "s10-check-period",
+          "type": "check",
+          "name": "기간 체크",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='period-1week']"
+            }
+          }
+        },
+        {
+          "stepId": "s10-expect-checked",
+          "type": "expect",
+          "name": "checked — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "checked",
+            "value": "true",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[name='period-1week']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s10-uncheck-period",
+          "type": "uncheck",
+          "name": "기간 해제",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='period-1week']"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 11 ━━",
+      "_covers": "스텝: expect | 매처: toBeHidden·toSatisfyAny | 네거티브",
+      "scenarioId": "NAVER-NEGATIVE-011",
+      "title": "네거티브 — 결제 폼 부재 + 핵심 요소 노출 (검색·뉴스)",
+      "priority": "P2",
+      "tags": [
+        "@negative",
+        "@safety"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s11-expect-no-pay",
+          "type": "expect",
+          "name": "결제 폼 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "form[action*='payment']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s11-expect-no-checkout",
+          "type": "expect",
+          "name": "checkout 위젯 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "[data-testid='checkout']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s11-expect-key",
+          "type": "expect",
+          "name": "검색 또는 뉴스 노출 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "elementVisible",
+                "value": "#query"
+              },
+              {
+                "type": "textVisible",
+                "value": "뉴스스탠드"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 12 ━━",
+      "_covers": "스텝: click·expect·capture(text) | 매처: toBeVisible·toHaveText | 웨일 close button (node-15)",
+      "scenarioId": "NAVER-CLOSE-012",
+      "title": "웨일 설치 배너 close button — node-15",
+      "priority": "P3",
+      "tags": [
+        "@regression",
+        "@aside"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s12-expect-close-visible",
+          "type": "expect",
+          "name": "close button 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-15"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.btn_close"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s12-cap-text",
+          "type": "capture",
+          "name": "웨일 link text",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "웨일 설치"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "whaleText"
+          }
+        },
+        {
+          "stepId": "s12-expect-text",
+          "type": "expect",
+          "name": "웨일 설치 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "웨일 설치",
+            "targetRef": {
+              "nodeId": "node-14"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "웨일 설치"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s12-click-close",
+          "type": "click",
+          "name": "close 클릭 — domChanged",
+          "targetRef": {
+            "nodeId": "node-15"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.btn_close"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

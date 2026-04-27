@@ -1,0 +1,1246 @@
+{
+  "_comment": "토스(toss.im) 홈 기반 QA 종합 스위트 — 계약 v2.0 12 스텝 / 13 매처 / 캡처 / 시그널을 골고루 커버. analysisJobId 2026-04-22T06-34-41-9aaf47bd 의 nodeId 매핑을 그대로 사용합니다. 핀테크 도메인 (이커머스/포털과 다른 인터랙션 패턴 — 외부 앱스토어 링크 / 언어 전환 / 긴 페이지 스크롤 / 트리거 후 nav 변화 / 외부 서브도메인 문의 페이지 중심).",
+  "suiteId": "TOSS-COMPREHENSIVE-QA-SUITE-001",
+  "title": "토스 홈 종합 QA 스위트 (계약 전체 커버 10 시나리오)",
+  "description": "계약 v2.0 (S1~S6) + 외부 앱스토어 링크 / 언어 전환 / 긴 페이지 스크롤 / 트리거 후 nav 상태 변화 / 외부 서브도메인 문의 / 네거티브 / SEO + 접근성 (S7~S10) 총 10 시나리오로 구성된 종합 회귀 스위트",
+  "analysisContext": {
+    "analysisJobId": "2026-04-22T06-34-41-9aaf47bd",
+    "finalUrl": "https://toss.im/",
+    "pageTitle": "토스"
+  },
+  "environment": {
+    "baseURL": "https://toss.im",
+    "locale": "ko-KR",
+    "timezoneId": "Asia/Seoul",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false,
+      "maxStepRetries": 1,
+      "timeoutMs": 15000,
+      "expectTimeoutMs": 5000,
+      "captureOnFailure": true,
+      "captureOnSuccess": false
+    },
+    "reporting": {
+      "attachStepInputs": true,
+      "attachResolvedTargets": true,
+      "saveTrace": true,
+      "saveVideoOnFailure": true,
+      "saveScreenshotOnFailure": true
+    },
+    "safety": {
+      "_note": "토스 홈은 App Store / Google Play / ads-platform.toss.im 등 외부 도메인으로 이동하는 링크가 있으므로 allowExternalNavigation=true 필수. 결제/송금/인증 같은 파괴적·민감 액션은 차단 유지.",
+      "allowExternalNavigation": true,
+      "allowFileUpload": false,
+      "allowDestructiveAction": false,
+      "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 1 ━━",
+      "_covers": "스텝: goto·click·expect·capture(url) | 매처: toHaveURL·toContainURL | 시그널: urlChanged·navigationComplete",
+      "scenarioId": "TOSS-LANG-001",
+      "title": "언어 전환 (KOR ↔ ENG) — click · toHaveURL · capture(url) (node-37, node-40)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@i18n"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "토스 홈 진입",
+          "url": "/",
+          "timeoutMs": 15000
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1-click-eng",
+          "type": "click",
+          "name": "ENG 링크 클릭 — analysisRef 우선, urlChanged 필수",
+          "targetRef": {
+            "nodeId": "node-40"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "strict": false,
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "ENG"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s1-expect-en-url",
+          "type": "expect",
+          "name": "URL이 /en 으로 끝남 — matcher: toHaveURL (정규식 허용)",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://toss.im/en"
+          },
+          "timeoutMs": 7000
+        },
+        {
+          "stepId": "s1-capture-en-url",
+          "type": "capture",
+          "name": "영문 페이지 URL 캡처 — capture kind: url (페이지 수준)",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "engUrl"
+          }
+        },
+        {
+          "stepId": "s1-click-kor",
+          "type": "click",
+          "name": "KOR 링크 클릭 — analysisRef, urlChanged 필수",
+          "targetRef": {
+            "nodeId": "node-37"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "KOR"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s1-expect-kor-url",
+          "type": "expect",
+          "name": "한국어 홈 URL 확인 — matcher: toContainURL (toss.im 도메인 + / 경로)",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "toss.im/"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 2 ━━",
+      "_covers": "스텝: waitFor·expect·capture(text·innerText·textContent·visible) | 매처: toBeVisible·toHaveText·toContainText | 시그널: elementVisible·domChanged",
+      "scenarioId": "TOSS-HERO-002",
+      "title": "히어로 헤딩 검증 — h1 다층 캡처 + 매처 (node-50)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@hero"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "토스 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s2-waitfor-hero",
+          "type": "waitFor",
+          "name": "히어로 h1 렌더링 대기 — waitFor kind: visible, elementVisible 시그널",
+          "targetRef": {
+            "nodeId": "node-50"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h1.css-1v4pzss.eadyikr4"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "expectedSignals": [
+            {
+              "type": "elementVisible",
+              "required": true
+            },
+            {
+              "type": "domChanged",
+              "required": false
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s2-expect-visible",
+          "type": "expect",
+          "name": "히어로 가시성 확인 — matcher: toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-50"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h1.css-1v4pzss.eadyikr4"
+              }
+            }
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s2-expect-have-text",
+          "type": "expect",
+          "name": "히어로 텍스트 정확 일치 — matcher: toHaveText (개행 포함 원문)",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "금융의 모든 것\n토스에서 쉽고 간편하게",
+            "targetRef": {
+              "nodeId": "node-50"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h1.css-1v4pzss.eadyikr4"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-expect-contain-text",
+          "type": "expect",
+          "name": "핵심 키워드 부분 포함 — matcher: toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "토스",
+            "targetRef": {
+              "nodeId": "node-50"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h1.css-1v4pzss.eadyikr4"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-capture-text",
+          "type": "capture",
+          "name": "히어로 텍스트 캡처 — capture kind: text",
+          "targetRef": {
+            "nodeId": "node-50"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h1.css-1v4pzss.eadyikr4"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "heroText"
+          }
+        },
+        {
+          "stepId": "s2-capture-innertext",
+          "type": "capture",
+          "name": "히어로 innerText 캡처 — capture kind: innerText (가시 텍스트만)",
+          "targetRef": {
+            "nodeId": "node-50"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h1.css-1v4pzss.eadyikr4"
+            }
+          },
+          "capture": {
+            "kind": "innerText",
+            "saveAs": "heroInnerText"
+          }
+        },
+        {
+          "stepId": "s2-capture-textcontent",
+          "type": "capture",
+          "name": "히어로 textContent 캡처 — capture kind: textContent (DOM 원문)",
+          "targetRef": {
+            "nodeId": "node-50"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h1.css-1v4pzss.eadyikr4"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "heroTextContent"
+          }
+        },
+        {
+          "stepId": "s2-capture-visible",
+          "type": "capture",
+          "name": "히어로 가시성 boolean 캡처 — capture kind: visible",
+          "targetRef": {
+            "nodeId": "node-50"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h1.css-1v4pzss.eadyikr4"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "heroVisible"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 3 ━━",
+      "_covers": "스텝: capture(attribute·screenshot)·expect | 매처: toHaveAttribute·toSatisfyAny | 외부 도메인 링크 검증 (allowExternalNavigation 모드)",
+      "scenarioId": "TOSS-APPSTORE-003",
+      "title": "App Store / Google Play 외부 링크 속성 검증 — toHaveAttribute · capture(attribute·screenshot) (node-52, node-54)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@external_link"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "토스 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s3-scrollTo-cta",
+          "type": "scrollToElement",
+          "name": "App Store 버튼이 보이도록 스크롤",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "App Store"
+            }
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s3-expect-appstore-href",
+          "type": "expect",
+          "name": "App Store 링크 href가 itunes.apple.com 도메인 — matcher: toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "itunes.apple.com",
+            "targetRef": {
+              "nodeId": "node-52"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "App Store"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-capture-appstore-href",
+          "type": "capture",
+          "name": "App Store href 속성 캡처 — capture kind: attribute",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "App Store"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "appStoreHref",
+            "attributeName": "href"
+          }
+        },
+        {
+          "stepId": "s3-capture-appstore-screenshot",
+          "type": "capture",
+          "name": "App Store 버튼 스크린샷 캡처 — capture kind: screenshot",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "App Store"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "appStoreShot"
+          }
+        },
+        {
+          "stepId": "s3-expect-play-href",
+          "type": "expect",
+          "name": "Google Play 링크 href에 play.google.com 포함 — matcher: toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "play.google.com",
+            "targetRef": {
+              "nodeId": "node-54"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "Google Play"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-play-text",
+          "type": "expect",
+          "name": "Google Play 버튼 텍스트 또는 href 중 하나 충족 — matcher: toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "textVisible",
+                "value": "Google Play"
+              },
+              {
+                "type": "attributeContains",
+                "attribute": "href",
+                "value": "viva.republica.toss"
+              }
+            ],
+            "targetRef": {
+              "nodeId": "node-54"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "Google Play"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 4 ━━",
+      "_covers": "스텝: scroll·scrollToElement·waitFor·capture(html)·expect | 매처: toHaveScrollYLessThanOrEqual·toBeVisible | 긴 페이지 스크롤 검증 (y=15000+)",
+      "scenarioId": "TOSS-SCROLL-004",
+      "title": "긴 페이지 스크롤 — scroll · scrollToElement · toHaveScrollYLessThanOrEqual (node-112)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@scroll"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "토스 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s4-scroll-down-fixed",
+          "type": "scroll",
+          "name": "고정 픽셀 만큼 아래로 스크롤 (1000px)",
+          "scroll": {
+            "direction": "down",
+            "by": 1000
+          },
+          "timeoutMs": 3000
+        },
+        {
+          "stepId": "s4-expect-after-scroll",
+          "type": "expect",
+          "name": "스크롤 후 scrollY가 5000 이하 (아직 중간 미만) — matcher: toHaveScrollYLessThanOrEqual",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 5000
+          }
+        },
+        {
+          "stepId": "s4-scrollTo-부동산",
+          "type": "scrollToElement",
+          "name": "'내 부동산 · 자동차' 섹션으로 점프 (y=15100 부근)",
+          "targetRef": {
+            "nodeId": "node-112"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "내 부동산 · 자동차"
+            }
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s4-waitfor-부동산",
+          "type": "waitFor",
+          "name": "섹션 헤딩 가시화 대기 — waitFor kind: visible",
+          "targetRef": {
+            "nodeId": "node-112"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "내 부동산 · 자동차"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s4-expect-부동산-visible",
+          "type": "expect",
+          "name": "스크롤 점프 후 헤딩 가시화 — matcher: toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-112"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "내 부동산 · 자동차"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 5 ━━",
+      "_covers": "스텝: expect | 매처: toHaveCountGreaterThan·toContainText | 다중 헤딩 카운트 (locatorFallback-only 사용)",
+      "scenarioId": "TOSS-SECTIONS-005",
+      "title": "섹션 헤딩 다중 카운트 검증 — toHaveCountGreaterThan + 키워드 검증 (node-99/102/107/112)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@section"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "토스 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s5-expect-h1-count",
+          "type": "expect",
+          "name": "페이지 내 h1 요소가 3개 이상 — matcher: toHaveCountGreaterThan (locatorFallback-only)",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 2,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h1"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-h2-count",
+          "type": "expect",
+          "name": "페이지 내 h2 요소가 2개 이상 — matcher: toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 1,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-tax-heading",
+          "type": "expect",
+          "name": "h2 '세금 납부' 키워드 포함 — matcher: toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "세금 납부",
+            "targetRef": {
+              "nodeId": "node-102"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "세금 납부, 등본 발급까지"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-insurance-heading",
+          "type": "expect",
+          "name": "h2 '보험' 텍스트 정확 일치 — matcher: toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "보험",
+            "targetRef": {
+              "nodeId": "node-107"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2.css-1clxw5a.e1ic1dlk2"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-h3-subtitle",
+          "type": "expect",
+          "name": "h3 보조 제목 키워드 포함 — matcher: toContainText (node-108)",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "병원비",
+            "targetRef": {
+              "nodeId": "node-108"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h3.css-tanovw.e1ic1dlk1"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 6 ━━",
+      "_covers": "스텝: capture(aria)·click·expect | 매처: textOrAriaStateChanged·toChangeFromStored | 시그널: domChanged·domChangedOptional | 트리거 후 nav 상태 변화 (triggerResults trigger-2 기반)",
+      "scenarioId": "TOSS-NAVSTATE-006",
+      "title": "트리거 후 네비게이션 상태 변화 — aria 캡처 · textOrAriaStateChanged · toChangeFromStored (node-2, node-56)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@nav_state"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "토스 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s6-capture-nav-aria-before",
+          "type": "capture",
+          "name": "nav.p-navbar aria 상태 사전 캡처 — capture kind: aria",
+          "targetRef": {
+            "nodeId": "node-2"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "nav.p-navbar"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "navAriaBefore"
+          }
+        },
+        {
+          "stepId": "s6-capture-nav-text-before",
+          "type": "capture",
+          "name": "nav 텍스트 사전 캡처 — toChangeFromStored 의 storedKey로 사용",
+          "targetRef": {
+            "nodeId": "node-2"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "nav.p-navbar"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "navTextBefore"
+          }
+        },
+        {
+          "stepId": "s6-click-trigger-button",
+          "type": "click",
+          "name": "히어로 영역 트리거 버튼 클릭 — trigger-2 재현, domChanged 필수",
+          "targetRef": {
+            "nodeId": "node-56"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.css-19m6557.eadyikr3"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s6-expect-nav-changed",
+          "type": "expect",
+          "name": "nav 텍스트 또는 aria 상태가 변경됨 — matcher: textOrAriaStateChanged (storedKey: navTextBefore + navAriaBefore)",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "storedTextKey": "navTextBefore",
+            "storedAriaKey": "navAriaBefore",
+            "targetRef": {
+              "nodeId": "node-2"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "nav.p-navbar"
+              }
+            }
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s6-expect-text-changed",
+          "type": "expect",
+          "name": "nav 텍스트가 저장된 값과 다름 — matcher: toChangeFromStored",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "navTextBefore",
+            "targetRef": {
+              "nodeId": "node-2"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "nav.p-navbar"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 7 ━━",
+      "_covers": "스텝: scrollToElement·click·expect·capture(url) | 매처: toHaveURL·toContainURL | 시그널: urlChanged·navigationComplete·networkRequest | 외부 페이지 이동 검증",
+      "scenarioId": "TOSS-ETHICS-007",
+      "title": "비즈니스 고객 제보 페이지 이동 — '접수하기' 클릭 → /ethics (node-128)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@navigation"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "토스 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s7-scrollTo-section",
+          "type": "scrollToElement",
+          "name": "'비즈니스 고객 제보' 섹션으로 스크롤 (node-126, y=19378)",
+          "targetRef": {
+            "nodeId": "node-126"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "비즈니스 고객 제보"
+            }
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s7-expect-section-visible",
+          "type": "expect",
+          "name": "섹션 헤딩 가시화 — matcher: toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-126"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "비즈니스 고객 제보"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-click-submit",
+          "type": "click",
+          "name": "'접수하기' 버튼 클릭 — urlChanged 필수, networkRequest 옵션",
+          "targetRef": {
+            "nodeId": "node-128"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "접수하기"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            },
+            {
+              "type": "networkRequest",
+              "required": false,
+              "urlContains": "ethics"
+            }
+          ],
+          "timeoutMs": 10000
+        },
+        {
+          "stepId": "s7-expect-ethics-url",
+          "type": "expect",
+          "name": "URL이 https://toss.im/ethics 와 일치 — matcher: toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://toss.im/ethics"
+          },
+          "timeoutMs": 7000
+        },
+        {
+          "stepId": "s7-expect-ethics-contain",
+          "type": "expect",
+          "name": "URL에 ethics 포함 — matcher: toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "ethics"
+          }
+        },
+        {
+          "stepId": "s7-capture-final-url",
+          "type": "capture",
+          "name": "이동 후 최종 URL 캡처 — capture kind: url",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "ethicsUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 8 ━━",
+      "_covers": "스텝: scrollToElement·expect·capture(attribute·value) | 매처: toHaveAttribute·toHaveValue | 푸터 외부 서브도메인 링크 (ads-platform.toss.im)",
+      "scenarioId": "TOSS-FOOTER-008",
+      "title": "푸터 광고 문의 외부 서브도메인 링크 — toHaveAttribute (node-201)",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@footer"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "토스 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s8-scrollTo-footer",
+          "type": "scrollToElement",
+          "name": "푸터 광고 문의 링크로 스크롤 (y=19766)",
+          "targetRef": {
+            "nodeId": "node-201"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "광고 문의"
+            }
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s8-expect-href-domain",
+          "type": "expect",
+          "name": "광고 문의 href에 ads-platform.toss.im 포함 — matcher: toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "ads-platform.toss.im",
+            "targetRef": {
+              "nodeId": "node-201"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "광고 문의"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-capture-href",
+          "type": "capture",
+          "name": "광고 문의 href 캡처 — capture kind: attribute",
+          "targetRef": {
+            "nodeId": "node-201"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "광고 문의"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "adInquiryHref",
+            "attributeName": "href"
+          }
+        },
+        {
+          "stepId": "s8-expect-link-text",
+          "type": "expect",
+          "name": "링크 텍스트 정확 일치 — matcher: toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "광고 문의",
+            "targetRef": {
+              "nodeId": "node-201"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "광고 문의"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 9 ━━",
+      "_covers": "스텝: fill·press·waitFor·expect | 매처: toBeHidden·toSatisfyAny | 네거티브: 토스 홈에는 검색창 / 폼 / 셀렉트 / 체크박스가 없음을 검증 (체결 불가 보호)",
+      "scenarioId": "TOSS-NEGATIVE-009",
+      "title": "네거티브 — 존재하지 않는 검색창/폼 부재 검증 (toBeHidden · toSatisfyAny)",
+      "priority": "P2",
+      "tags": [
+        "@negative",
+        "@safety"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "토스 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s9-expect-no-search",
+          "type": "expect",
+          "name": "토스 홈에 검색 입력창이 없음 — matcher: toBeHidden (locatorFallback-only)",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[type='search']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-no-checkbox",
+          "type": "expect",
+          "name": "체크박스 부재 — matcher: toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[type='checkbox']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-no-select",
+          "type": "expect",
+          "name": "select 요소 부재 — matcher: toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "select"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-cta-or-hero",
+          "type": "expect",
+          "name": "App Store CTA 또는 히어로 텍스트 중 하나는 반드시 노출 — matcher: toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "textVisible",
+                "value": "App Store"
+              },
+              {
+                "type": "textVisible",
+                "value": "토스에서 쉽고 간편하게"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 10 ━━",
+      "_covers": "스텝: select·check·uncheck·expect | 매처: toHaveAttribute·toHaveValue·toBeVisible | 가상 폼 시나리오 (@virtual: 실제 페이지에 없으나 계약 커버리지 확보용 / 실행 시 skip 표시)",
+      "_virtual": "토스 홈에 폼이 없어 select/check/uncheck/fill·valueTemplate 학습 신호 부족 → 가상 시나리오로 해당 스텝 타입을 명시적 학습. 실행기는 @virtual 태그가 있으면 skip 처리.",
+      "scenarioId": "TOSS-FORM-010",
+      "title": "가상 폼 시나리오 — fill · select · check · uncheck · toHaveValue (@virtual)",
+      "priority": "P3",
+      "tags": [
+        "@virtual",
+        "@form_coverage"
+      ],
+      "data": {
+        "demoEmail": "qa@example.com",
+        "demoCountry": "KR"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "가상 진입 (실행 시 skip)",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s10-fill-email",
+          "type": "fill",
+          "name": "가상 이메일 입력 — fill + valueTemplate (data.demoEmail)",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='email']"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.demoEmail}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s10-expect-email-value",
+          "type": "expect",
+          "name": "입력된 값 일치 — matcher: toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "qa@example.com",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[name='email']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s10-select-country",
+          "type": "select",
+          "name": "국가 셀렉트 — select 스텝 (data.demoCountry)",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "select[name='country']"
+            }
+          },
+          "timeoutMs": 5000,
+          "input": {
+            "value": "${data.demoCountry}"
+          }
+        },
+        {
+          "stepId": "s10-check-agree",
+          "type": "check",
+          "name": "약관 동의 체크 — check 스텝",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='agree']"
+            }
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s10-expect-checked",
+          "type": "expect",
+          "name": "체크 상태 — matcher: toHaveAttribute (checked)",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "checked",
+            "value": "true",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[name='agree']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s10-uncheck-agree",
+          "type": "uncheck",
+          "name": "약관 동의 해제 — uncheck 스텝",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='agree']"
+            }
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s10-press-tab",
+          "type": "press",
+          "name": "Tab 키 입력 — press 스텝 (포커스 이동)",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='email']"
+            }
+          },
+          "key": "Tab",
+          "timeoutMs": 3000
+        }
+      ]
+    }
+  ]
+}

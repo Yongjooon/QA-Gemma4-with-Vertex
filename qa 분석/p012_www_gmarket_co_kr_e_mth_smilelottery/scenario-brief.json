@@ -1,0 +1,987 @@
+{
+  "briefVersion": "2.1",
+  "jobId": "2026-04-24T03-52-12-4250617b",
+  "page": {
+    "url": "https://www.gmarket.co.kr/e/mth/smilelottery",
+    "title": "G마켓 - 지금부터의 마켓",
+    "hostname": "www.gmarket.co.kr",
+    "normalizedPath": "/e/mth/smilelottery"
+  },
+  "pageReadiness": {
+    "requiresWaitBeforeAssertions": false,
+    "introPresent": false,
+    "recommendedWaitMs": null
+  },
+  "actionCandidates": [
+    {
+      "nodeId": "node-21",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.3,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "reviewNeeded": true,
+      "exclusionReason": "very_low_confidence_no_text_or_class_only"
+    },
+    {
+      "nodeId": "node-56",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.95,
+      "confidenceBasis": "strong_text_match",
+      "autoScenarioEligible": true,
+      "text": "로그인",
+      "group": "unknown",
+      "targetUrl": "https://signinssl.gmarket.co.kr/login/login?url=https%3A%2F%2Fwww.gmarket.co.kr%2Fe%2Fmth%2Fsmilelottery"
+    },
+    {
+      "nodeId": "node-58",
+      "category": "login",
+      "purpose": "auth_entry",
+      "importance": "high",
+      "interactionModel": "auth_required_action",
+      "scenarioHints": [
+        "auth_entry_flow"
+      ],
+      "assertionHints": [
+        "auth_redirected",
+        "url_changed"
+      ],
+      "candidateConfidence": 0.95,
+      "confidenceBasis": "strong_text_match",
+      "autoScenarioEligible": true,
+      "text": "회원가입",
+      "group": "unknown",
+      "targetUrl": "https://sslmember2.gmarket.co.kr/Registration/MemberRegistrationBuyer"
+    },
+    {
+      "nodeId": "node-11",
+      "category": "search",
+      "purpose": "search_submit",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "scenarioHints": [
+        "search_flow"
+      ],
+      "assertionHints": [
+        "url_changed",
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.72,
+      "confidenceBasis": "category_match",
+      "autoScenarioEligible": true,
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-10",
+      "category": "form",
+      "purpose": "form_submit",
+      "importance": "high",
+      "interactionModel": "form_interaction",
+      "scenarioHints": [
+        "form_flow"
+      ],
+      "assertionHints": [
+        "url_changed",
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-13",
+      "category": "input",
+      "purpose": "search_input",
+      "importance": "medium",
+      "interactionModel": "form_interaction",
+      "scenarioHints": [
+        "search_flow"
+      ],
+      "assertionHints": [],
+      "candidateConfidence": 0.45,
+      "confidenceBasis": "id_pattern_match",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "reviewNeeded": true,
+      "exclusionReason": "weak_evidence_for_high_risk_purpose:search_input"
+    },
+    {
+      "nodeId": "node-793",
+      "category": "modal",
+      "purpose": "modal_open",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "scenarioHints": [
+        "interaction_state_change"
+      ],
+      "assertionHints": [
+        "modal_opened"
+      ],
+      "candidateConfidence": 0.72,
+      "confidenceBasis": "category_and_text",
+      "autoScenarioEligible": true,
+      "text": "내 친구에게 공유하기",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-474",
+      "category": "button",
+      "purpose": "expand_more",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "scenarioHints": [
+        "content_discovery"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.85,
+      "confidenceBasis": "text_pattern_match",
+      "autoScenarioEligible": true,
+      "text": "더보기",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-556",
+      "category": "button",
+      "purpose": "expand_more",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "scenarioHints": [
+        "content_discovery"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.85,
+      "confidenceBasis": "text_pattern_match",
+      "autoScenarioEligible": true,
+      "text": "더보기",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-638",
+      "category": "button",
+      "purpose": "expand_more",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "scenarioHints": [
+        "content_discovery"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.85,
+      "confidenceBasis": "text_pattern_match",
+      "autoScenarioEligible": true,
+      "text": "더보기",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-680",
+      "category": "button",
+      "purpose": "expand_more",
+      "importance": "high",
+      "interactionModel": "deferred_dynamic_check",
+      "scenarioHints": [
+        "content_discovery"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.85,
+      "confidenceBasis": "text_pattern_match",
+      "autoScenarioEligible": true,
+      "text": "더보기",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-14",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-25",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-34",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "전체 카테고리",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-62",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "Global",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-107",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "스마일복권 이벤트 안내",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-116",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-136",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-159",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-174",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-189",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-212",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-232",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-252",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-272",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-292",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-312",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-332",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-359",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "소원 쓰고 응모하기",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-367",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "유의사항",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-378",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "최신순",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-380",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.75,
+      "confidenceBasis": "text_and_category_match",
+      "autoScenarioEligible": true,
+      "text": "좋아요순",
+      "group": "unknown"
+    },
+    {
+      "nodeId": "node-398",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-400",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-418",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-420",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-438",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-440",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-458",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    },
+    {
+      "nodeId": "node-460",
+      "category": "button",
+      "purpose": "secondary_cta",
+      "importance": "high",
+      "interactionModel": "static_action",
+      "scenarioHints": [
+        "cta_interaction"
+      ],
+      "assertionHints": [
+        "visible_content_changed"
+      ],
+      "candidateConfidence": 0.5,
+      "confidenceBasis": "category_only",
+      "autoScenarioEligible": false,
+      "group": "unknown",
+      "exclusionReason": "below_threshold_for_auto_generation"
+    }
+  ],
+  "assertionTargets": [
+    {
+      "nodeId": "node-69",
+      "category": "heading",
+      "tag": "h3",
+      "text": "꽝 없는 100% 당첨",
+      "importance": "low"
+    },
+    {
+      "nodeId": "node-110",
+      "category": "heading",
+      "tag": "h3",
+      "text": "오늘 당첨 받은 사라지기 전에",
+      "importance": "low"
+    },
+    {
+      "nodeId": "node-355",
+      "category": "heading",
+      "tag": "h3",
+      "text": "매일매일! 소원을 말해봐 응모하면 이루어질 지니",
+      "importance": "low"
+    },
+    {
+      "nodeId": "node-373",
+      "category": "heading",
+      "tag": "h3",
+      "text": "을 함께 들어주세요!",
+      "importance": "low"
+    }
+  ],
+  "elements": [
+    {
+      "nodeId": "node-10",
+      "category": "form",
+      "importance": "high",
+      "purpose": "form_submit"
+    },
+    {
+      "nodeId": "node-11",
+      "category": "search",
+      "importance": "high",
+      "purpose": "search_submit"
+    },
+    {
+      "nodeId": "node-13",
+      "category": "input",
+      "importance": "medium",
+      "purpose": "search_input"
+    },
+    {
+      "nodeId": "node-14",
+      "category": "button",
+      "importance": "high",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-25",
+      "category": "button",
+      "importance": "high",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-34",
+      "category": "button",
+      "importance": "high",
+      "text": "전체 카테고리",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-62",
+      "category": "button",
+      "importance": "high",
+      "text": "Global",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-107",
+      "category": "button",
+      "importance": "high",
+      "text": "스마일복권 이벤트 안내",
+      "purpose": "secondary_cta"
+    },
+    {
+      "nodeId": "node-21",
+      "category": "login",
+      "importance": "high",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-56",
+      "category": "login",
+      "importance": "high",
+      "text": "로그인",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-58",
+      "category": "login",
+      "importance": "high",
+      "text": "회원가입",
+      "purpose": "auth_entry"
+    },
+    {
+      "nodeId": "node-38",
+      "category": "link",
+      "importance": "low",
+      "text": "베스트",
+      "purpose": "detail_link"
+    },
+    {
+      "nodeId": "node-40",
+      "category": "link",
+      "importance": "low",
+      "text": "슈퍼딜",
+      "purpose": "detail_link"
+    },
+    {
+      "nodeId": "node-45",
+      "category": "link",
+      "importance": "low",
+      "text": "이마트몰",
+      "purpose": "detail_link"
+    },
+    {
+      "nodeId": "node-47",
+      "category": "link",
+      "importance": "low",
+      "text": "스타배송",
+      "purpose": "detail_link"
+    },
+    {
+      "nodeId": "node-49",
+      "category": "link",
+      "importance": "low",
+      "text": "꼭 멤버십",
+      "purpose": "external_link"
+    },
+    {
+      "nodeId": "node-69",
+      "category": "heading",
+      "importance": "low",
+      "text": "꽝 없는 100% 당첨"
+    },
+    {
+      "nodeId": "node-110",
+      "category": "heading",
+      "importance": "low",
+      "text": "오늘 당첨 받은 사라지기 전에"
+    },
+    {
+      "nodeId": "node-355",
+      "category": "heading",
+      "importance": "low",
+      "text": "매일매일! 소원을 말해봐 응모하면 이루어질 지니"
+    },
+    {
+      "nodeId": "node-373",
+      "category": "heading",
+      "importance": "low",
+      "text": "을 함께 들어주세요!"
+    },
+    {
+      "nodeId": "node-793",
+      "category": "modal",
+      "importance": "high",
+      "text": "내 친구에게 공유하기",
+      "purpose": "modal_open"
+    }
+  ],
+  "nextCandidates": [
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/expressshop/home",
+      "reason": "path /n/expressshop/home is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/n/list?category=200001921&s=8",
+      "reason": "path /n/list is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/e/mth/smilelottery/detail/435007",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/e/accessibility/screenreader",
+      "reason": "path /e/accessibility/screenreader is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "http://www.gmarket.co.kr/include/About01.asp",
+      "reason": "path /include/About01.asp is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "http://www.gmarket.co.kr/include/About02.asp",
+      "reason": "path /include/About02.asp is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "http://www.gmarket.co.kr/gmap/gmap_cp.asp",
+      "reason": "path /gmap/gmap_cp.asp is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    },
+    {
+      "targetUrl": "https://www.gmarket.co.kr/gmap/vero_main.asp",
+      "reason": "path /gmap/vero_main.asp is already known in the graph (not yet analyzed)",
+      "candidateType": "static_navigation",
+      "priority": 0
+    }
+  ],
+  "handoffPolicy": {
+    "summaryFirstRequired": true,
+    "directScenarioFromBriefAlone": false,
+    "autoEligibleCandidateCount": 15,
+    "recheckRequiredCandidateCount": 25,
+    "note": "Apply site-summary.json directGenerationAllowed / requiresPageBriefRecheck before consuming this brief. Filter actionCandidates to autoScenarioEligible=true for direct use. Candidates with autoScenarioEligible=false require manual review or summary-level recheck first."
+  },
+  "explorationPolicy": {
+    "dynamicExpansionDuringCrawl": false,
+    "deferredDynamicCheckCount": 5,
+    "note": "Exploration is candidate-discovery only. Dynamic verification (accordions, tabs, modals, dropdowns, carousels) is deferred to the QA execution phase."
+  },
+  "counts": {
+    "totalElements": 86,
+    "briefElements": 21,
+    "actionCandidates": 40,
+    "assertionTargets": 4,
+    "nextCandidates": 9,
+    "interactionBreakdown": {
+      "auth_required_action": 3,
+      "form_interaction": 3,
+      "deferred_dynamic_check": 5,
+      "static_action": 29
+    }
+  }
+}

@@ -1,0 +1,1234 @@
+{
+  "_comment": "두나무(www.dunamu.com) 코퍼레이트 사이트 QA 스위트. analysisJobId 2026-04-22T06-39-11-e5532ac5. 핀테크/블록체인 코퍼레이트. 풍부한 GNB(두나무소개/서비스/IR/뉴스룸/채용/ESG) + 외부 서브도메인 (upbitcare.com/udc.upbit.com/blog.naver.com) + 한/영 토글 + 뉴스 카드 + 푸터 dropdown 패턴.",
+  "suiteId": "DUNAMU-COMPREHENSIVE-QA-SUITE-001",
+  "title": "두나무 홈 종합 QA 스위트 (10 시나리오, 코퍼레이트 핀테크)",
+  "description": "GNB 7종 navigation (S1-S2) + 한/영 토글 (S3) + 외부 서브도메인 nav (S4) + 뉴스 카드 리스트 (S5) + CTA '서비스 보기' (S6) + 푸터 dropdown (S7) + 가상 폼 / 스크롤 / 네거티브 (S8-S10)",
+  "analysisContext": {
+    "analysisJobId": "2026-04-22T06-39-11-e5532ac5",
+    "finalUrl": "https://www.dunamu.com/",
+    "pageTitle": "두나무"
+  },
+  "environment": {
+    "baseURL": "https://www.dunamu.com",
+    "locale": "ko-KR",
+    "timezoneId": "Asia/Seoul",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false,
+      "maxStepRetries": 1,
+      "timeoutMs": 15000,
+      "expectTimeoutMs": 5000,
+      "captureOnFailure": true,
+      "captureOnSuccess": false
+    },
+    "reporting": {
+      "attachStepInputs": true,
+      "attachResolvedTargets": true,
+      "saveTrace": true,
+      "saveVideoOnFailure": true,
+      "saveScreenshotOnFailure": true
+    },
+    "safety": {
+      "_note": "두나무 홈은 외부 도메인(upbitcare.com/udc.upbit.com/blog.naver.com) 링크 보유. allowExternalNavigation=true. 인증/결제 차단 유지.",
+      "allowExternalNavigation": true,
+      "allowFileUpload": false,
+      "allowDestructiveAction": false,
+      "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "_comment": "━━ SCENARIO 1 ━━",
+      "_covers": "스텝: goto·waitFor·expect·capture(text·visible·screenshot) | 매처: toBeVisible·toHaveText·toContainText | 시그널: elementVisible",
+      "scenarioId": "DUNAMU-LOGO-001",
+      "title": "헤더 로고 + GNB 가시성 — node-4 '두나무' 로고",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@header"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 15000
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1-waitfor",
+          "type": "waitFor",
+          "name": "로고 렌더링 대기",
+          "targetRef": {
+            "nodeId": "node-4"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "두나무"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "expectedSignals": [
+            {
+              "type": "elementVisible",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s1-expect-visible",
+          "type": "expect",
+          "name": "로고 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-4"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "두나무"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-text",
+          "type": "expect",
+          "name": "로고 텍스트 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "두나무",
+            "targetRef": {
+              "nodeId": "node-4"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "두나무"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-gnb-contain",
+          "type": "expect",
+          "name": "GNB nav에 '서비스' 포함 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "서비스",
+            "targetRef": {
+              "nodeId": "node-5"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "div.gnb.pc"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-cap-text",
+          "type": "capture",
+          "name": "로고 text 캡처",
+          "targetRef": {
+            "nodeId": "node-4"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "두나무"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "logoText"
+          }
+        },
+        {
+          "stepId": "s1-cap-visible",
+          "type": "capture",
+          "name": "로고 visible 캡처",
+          "targetRef": {
+            "nodeId": "node-4"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "두나무"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "logoVisible"
+          }
+        },
+        {
+          "stepId": "s1-cap-shot",
+          "type": "capture",
+          "name": "헤더 영역 스크린샷",
+          "targetRef": {
+            "nodeId": "node-5"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "div.gnb.pc"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "headerShot"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 2 ━━",
+      "_covers": "스텝: expect·capture(attribute·innerText·textContent·html) | 매처: toHaveCountGreaterThan·toHaveAttribute | GNB 7종 메뉴 검증",
+      "scenarioId": "DUNAMU-GNB-002",
+      "title": "GNB 7종 메뉴 카운트 + 각 href 검증 — node-6/7/8/9/10/13",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@nav"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s2-expect-count",
+          "type": "expect",
+          "name": "GNB a 링크 6개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 5,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "div.gnb.pc a"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-expect-about",
+          "type": "expect",
+          "name": "두나무 소개 href — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "/about/vision",
+            "targetRef": {
+              "nodeId": "node-6"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "두나무 소개"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-expect-ir",
+          "type": "expect",
+          "name": "IR href — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "/ir/announcement",
+            "targetRef": {
+              "nodeId": "node-8"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "IR"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-cap-news-href",
+          "type": "capture",
+          "name": "뉴스룸 href 캡처",
+          "targetRef": {
+            "nodeId": "node-9"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "뉴스룸"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "newsHref",
+            "attributeName": "href"
+          }
+        },
+        {
+          "stepId": "s2-cap-careers-inner",
+          "type": "capture",
+          "name": "채용 innerText",
+          "targetRef": {
+            "nodeId": "node-10"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "채용"
+            }
+          },
+          "capture": {
+            "kind": "innerText",
+            "saveAs": "careersInner"
+          }
+        },
+        {
+          "stepId": "s2-cap-esg-tc",
+          "type": "capture",
+          "name": "ESG textContent",
+          "targetRef": {
+            "nodeId": "node-13"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "ESG 경영"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "esgTc"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 3 ━━",
+      "_covers": "스텝: click·expect·capture(url) | 매처: toHaveURL·toContainURL·toSatisfyAny | 시그널: urlChanged·navigationComplete | 한/영 토글",
+      "scenarioId": "DUNAMU-LANG-003",
+      "title": "ENG 토글 → /en navigation",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@i18n"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s3-click-eng",
+          "type": "click",
+          "name": "ENG 클릭 — urlChanged 필수",
+          "targetRef": {
+            "nodeId": "node-20"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "ENG"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s3-expect-url",
+          "type": "expect",
+          "name": "URL 정확 — toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://www.dunamu.com/en"
+          }
+        },
+        {
+          "stepId": "s3-expect-contain",
+          "type": "expect",
+          "name": "URL /en 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "/en"
+          }
+        },
+        {
+          "stepId": "s3-expect-any",
+          "type": "expect",
+          "name": "/en 또는 dunamu.com 중 하나 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "urlContains",
+                "value": "/en"
+              },
+              {
+                "type": "urlContains",
+                "value": "dunamu.com"
+              }
+            ]
+          }
+        },
+        {
+          "stepId": "s3-cap-url",
+          "type": "capture",
+          "name": "최종 URL 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "engUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 4 ━━",
+      "_covers": "스텝: scrollToElement·expect·capture(attribute·screenshot) | 매처: toHaveAttribute·toContainText | 외부 서브도메인 (upbitcare.com / udc.upbit.com / blog.naver.com)",
+      "scenarioId": "DUNAMU-EXTERNAL-004",
+      "title": "외부 도메인 링크 검증 — node-14 (upbitcare) / node-16 (udc.upbit) / node-92 (blog.naver)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@external_link"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s4-scrollTo-upbitcare",
+          "type": "scrollToElement",
+          "name": "투자자보호센터로 스크롤",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "투자자보호센터"
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-upbitcare",
+          "type": "expect",
+          "name": "upbitcare href — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "upbitcare.com",
+            "targetRef": {
+              "nodeId": "node-14"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "투자자보호센터"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-udc",
+          "type": "expect",
+          "name": "UDC href — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "udc.upbit.com",
+            "targetRef": {
+              "nodeId": "node-16"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "UDC"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-cap-udc-href",
+          "type": "capture",
+          "name": "UDC href 캡처",
+          "targetRef": {
+            "nodeId": "node-16"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "UDC"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "udcHref",
+            "attributeName": "href"
+          }
+        },
+        {
+          "stepId": "s4-scrollTo-naver",
+          "type": "scrollToElement",
+          "name": "네이버 블로그 링크로 스크롤",
+          "targetRef": {
+            "nodeId": "node-92"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a.naver"
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-naver",
+          "type": "expect",
+          "name": "네이버 블로그 href — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "blog.naver.com",
+            "targetRef": {
+              "nodeId": "node-92"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "a.naver"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-cap-naver-shot",
+          "type": "capture",
+          "name": "네이버 블로그 아이콘 screenshot",
+          "targetRef": {
+            "nodeId": "node-92"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a.naver"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "naverIconShot"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 5 ━━",
+      "_covers": "스텝: scroll·scrollToElement·waitFor·expect·capture(text) | 매처: toBeVisible·toHaveCountGreaterThan·toContainText·toHaveScrollYLessThanOrEqual | 뉴스 카드 리스트",
+      "scenarioId": "DUNAMU-NEWS-005",
+      "title": "뉴스 카드 리스트 — node-71/73/75 (3개)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@news"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s5-scroll",
+          "type": "scroll",
+          "name": "1500px 아래",
+          "scroll": {
+            "direction": "down",
+            "by": 1500
+          }
+        },
+        {
+          "stepId": "s5-expect-scrollY",
+          "type": "expect",
+          "name": "scrollY 5000 이하 — toHaveScrollYLessThanOrEqual",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 5000
+          }
+        },
+        {
+          "stepId": "s5-scrollTo-news",
+          "type": "scrollToElement",
+          "name": "뉴스 첫 카드로 스크롤",
+          "targetRef": {
+            "nodeId": "node-71"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "[뉴스] 업비트-써클"
+            }
+          }
+        },
+        {
+          "stepId": "s5-waitfor-news",
+          "type": "waitFor",
+          "name": "뉴스 카드 가시 대기",
+          "targetRef": {
+            "nodeId": "node-71"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "[뉴스]"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s5-expect-news-visible",
+          "type": "expect",
+          "name": "첫 뉴스 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-71"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "업비트-써클"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-news-keyword",
+          "type": "expect",
+          "name": "뉴스에 '두나무' 포함 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "두나무",
+            "targetRef": {
+              "nodeId": "node-73"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "에너지 사용 절감"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-news-count",
+          "type": "expect",
+          "name": "뉴스 링크 3개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 2,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "a[href^='/news/']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-cap-news-text",
+          "type": "capture",
+          "name": "첫 뉴스 텍스트 캡처",
+          "targetRef": {
+            "nodeId": "node-71"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "업비트-써클"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "firstNewsText"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 6 ━━",
+      "_covers": "스텝: click·waitFor·expect | 매처: toHaveURL·toContainURL | 시그널: urlChanged·networkRequest | CTA 서비스 보기",
+      "scenarioId": "DUNAMU-CTA-006",
+      "title": "'서비스 보기' CTA → /services/blockchain navigation (node-34)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@cta"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s6-scrollTo",
+          "type": "scrollToElement",
+          "name": "CTA 영역으로 스크롤",
+          "targetRef": {
+            "nodeId": "node-34"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "서비스 보기"
+            }
+          }
+        },
+        {
+          "stepId": "s6-click",
+          "type": "click",
+          "name": "CTA 클릭 — urlChanged 필수",
+          "targetRef": {
+            "nodeId": "node-34"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "서비스 보기"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            },
+            {
+              "type": "networkRequest",
+              "required": false,
+              "urlContains": "blockchain"
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s6-waitfor",
+          "type": "waitFor",
+          "name": "이동 후 페이지 로드",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s6-expect-url",
+          "type": "expect",
+          "name": "URL 정확 — toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://www.dunamu.com/services/blockchain"
+          }
+        },
+        {
+          "stepId": "s6-expect-contain",
+          "type": "expect",
+          "name": "URL /services 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "/services/blockchain"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 7 ━━",
+      "_covers": "스텝: capture(aria·text)·click·expect | 매처: textOrAriaStateChanged·toChangeFromStored·toBeVisible | 시그널: domChanged·domChangedOptional | 푸터 dropdown",
+      "scenarioId": "DUNAMU-FOOTER-007",
+      "title": "푸터 dropdown — node-85 '이용약관' aria/text 변화",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@footer",
+        "@dropdown"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s7-scrollTo",
+          "type": "scrollToElement",
+          "name": "푸터로 스크롤",
+          "targetRef": {
+            "nodeId": "node-85"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "이용약관"
+            }
+          }
+        },
+        {
+          "stepId": "s7-expect-visible",
+          "type": "expect",
+          "name": "이용약관 dropdown 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-85"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "이용약관"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-cap-aria",
+          "type": "capture",
+          "name": "dropdown aria 사전",
+          "targetRef": {
+            "nodeId": "node-85"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a.select"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "ddAriaBefore"
+          }
+        },
+        {
+          "stepId": "s7-cap-text",
+          "type": "capture",
+          "name": "dropdown text 사전",
+          "targetRef": {
+            "nodeId": "node-85"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a.select"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "ddTextBefore"
+          }
+        },
+        {
+          "stepId": "s7-click",
+          "type": "click",
+          "name": "dropdown 클릭 — domChanged 필수",
+          "targetRef": {
+            "nodeId": "node-85"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a.select"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s7-expect-changed",
+          "type": "expect",
+          "name": "dropdown text/aria 변화 — textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "storedTextKey": "ddTextBefore",
+            "storedAriaKey": "ddAriaBefore",
+            "targetRef": {
+              "nodeId": "node-85"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "a.select"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-expect-aria-diff",
+          "type": "expect",
+          "name": "aria 변경 — toChangeFromStored",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "ddAriaBefore",
+            "targetRef": {
+              "nodeId": "node-85"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "a.select"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 8 ━━",
+      "_covers": "스텝: fill·press·select·check·uncheck·expect | 매처: toHaveValue | 가상 IR 문의 폼",
+      "_virtual": "두나무 IR 문의 폼은 분석에 잡히지 않음. fill/select/check/uncheck/press 학습 신호 가상화.",
+      "scenarioId": "DUNAMU-FORM-008",
+      "title": "가상 IR 문의 폼 — fill·select·check·uncheck·press (@virtual)",
+      "priority": "P3",
+      "tags": [
+        "@virtual",
+        "@form_coverage"
+      ],
+      "data": {
+        "name": "QA Tester",
+        "category": "ir"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ir/announcement"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s8-fill-name",
+          "type": "fill",
+          "name": "이름 입력",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='name']"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.name}"
+          }
+        },
+        {
+          "stepId": "s8-expect-value",
+          "type": "expect",
+          "name": "값 일치 — toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "QA Tester",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[name='name']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-cap-value",
+          "type": "capture",
+          "name": "value 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='name']"
+            }
+          },
+          "capture": {
+            "kind": "value",
+            "saveAs": "nameValue"
+          }
+        },
+        {
+          "stepId": "s8-select-cat",
+          "type": "select",
+          "name": "문의 분류 select",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "select[name='category']"
+            }
+          },
+          "input": {
+            "value": "${data.category}"
+          }
+        },
+        {
+          "stepId": "s8-check-tos",
+          "type": "check",
+          "name": "동의 체크",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='agree']"
+            }
+          }
+        },
+        {
+          "stepId": "s8-uncheck-tos",
+          "type": "uncheck",
+          "name": "동의 해제",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='agree']"
+            }
+          }
+        },
+        {
+          "stepId": "s8-press-tab",
+          "type": "press",
+          "name": "Tab 키",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='name']"
+            }
+          },
+          "key": "Tab"
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 9 ━━",
+      "_covers": "스텝: expect | 매처: toBeHidden·toSatisfyAny | 네거티브",
+      "scenarioId": "DUNAMU-NEGATIVE-009",
+      "title": "네거티브 — 결제/거래 폼 부재 + 핵심 GNB 노출 보장",
+      "priority": "P2",
+      "tags": [
+        "@negative",
+        "@safety"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s9-expect-no-pay",
+          "type": "expect",
+          "name": "결제 폼 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "form[action*='payment']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-no-trade",
+          "type": "expect",
+          "name": "거래소 위젯 부재 (코퍼레이트 사이트라 거래 UI 없음) — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "[data-testid='trading-widget']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-key",
+          "type": "expect",
+          "name": "두나무 또는 IR 노출 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "textVisible",
+                "value": "두나무 소개"
+              },
+              {
+                "type": "textVisible",
+                "value": "IR"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 10 ━━",
+      "_covers": "스텝: click·expect | 매처: toContainURL | KOR 토글 + 푸터 추가 dropdown (@virtual partial)",
+      "scenarioId": "DUNAMU-LANGBACK-010",
+      "title": "KOR 다시 클릭 → 한국어 홈 복귀 (node-19)",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@i18n"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/en"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s10-click-kor",
+          "type": "click",
+          "name": "KOR 클릭 — urlChanged 필수",
+          "targetRef": {
+            "nodeId": "node-19"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "KOR"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s10-expect-contain",
+          "type": "expect",
+          "name": "URL에 dunamu.com/ 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "dunamu.com/"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+torch>=2.4.0
+transformers>=4.46.0
+accelerate>=0.34.0
+datasets>=2.21.0
+peft>=0.13.0
+bitsandbytes>=0.44.0
+sentencepiece>=0.2.0
+safetensors>=0.4.5
+google-cloud-aiplatform>=1.69.0
+google-cloud-storage>=2.18.0
+huggingface-hub>=1.0.0
+python-dotenv>=1.0.1
+# Memory optimizations for 32K context training on A100 40GB
+# (Flash Attention 2 not officially supported by Gemma 4; SDPA used instead)
+liger-kernel>=0.5.10

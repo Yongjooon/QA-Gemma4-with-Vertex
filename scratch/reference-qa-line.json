@@ -1,0 +1,1318 @@
+{
+  "_comment": "LINE(www.line.me/ko) 한국어 랜딩 QA 스위트. analysisJobId 2026-04-22T06-27-04-50573f01. 글로벌 메신저 + 30+ 서비스 (LINE NEWS/MUSIC/MANGA/PAY/Pocket Money/FX/광고/공식계정/스티커/미니앱/Games...). 풍부한 카테고리 button (9종) + 다국어(en/ja/tw/th/id) + 매우 긴 페이지(y=8000+).",
+  "suiteId": "LINE-COMPREHENSIVE-QA-SUITE-001",
+  "title": "LINE 한국어 랜딩 종합 QA 스위트 (10 시나리오, 글로벌 메신저)",
+  "description": "헤더 nav 3종 (S1) + 히어로 헤딩 (S2) + 커뮤니케이션 6 카테고리 헤딩 (S3) + 9개 서비스 카테고리 button + 상태 변화 (S4-S5) + 30+ 서비스 카드 카운트 + 스크롤 (S6-S7) + 다국어 navigation + 가상 / 네거티브 (S8-S10)",
+  "analysisContext": {
+    "analysisJobId": "2026-04-22T06-27-04-50573f01",
+    "finalUrl": "https://www.line.me/ko/",
+    "pageTitle": "LINE｜라인은 언제나 사용자와 함께 합니다."
+  },
+  "environment": {
+    "baseURL": "https://www.line.me",
+    "locale": "ko-KR",
+    "timezoneId": "Asia/Seoul",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false,
+      "maxStepRetries": 1,
+      "timeoutMs": 15000,
+      "expectTimeoutMs": 5000,
+      "captureOnFailure": true,
+      "captureOnSuccess": false
+    },
+    "reporting": {
+      "attachStepInputs": true,
+      "attachResolvedTargets": true,
+      "saveTrace": true,
+      "saveVideoOnFailure": true,
+      "saveScreenshotOnFailure": true
+    },
+    "safety": {
+      "_note": "LINE 코퍼레이트 사이트는 in-page anchor (#mainService 등) 위주. 다국어 navigation도 in-scope www.line.me. 외부 도메인 미발견.",
+      "allowExternalNavigation": false,
+      "allowFileUpload": false,
+      "allowDestructiveAction": false,
+      "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "_comment": "━━ SCENARIO 1 ━━",
+      "_covers": "스텝: goto·waitFor·expect·capture(text·attribute·screenshot) | 매처: toBeVisible·toHaveText·toHaveAttribute·toContainText | 시그널: elementVisible | 헤더 nav 3종",
+      "scenarioId": "LINE-NAV-001",
+      "title": "헤더 nav 3종 — node-9 'Life on LINE' / node-11 '커뮤니케이션 앱' / node-13 '서비스'",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@nav"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko/",
+          "timeoutMs": 15000
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1-waitfor",
+          "type": "waitFor",
+          "name": "헤더 nav 가시 대기 (스크롤 후 노출됨)",
+          "targetRef": {
+            "nodeId": "node-9"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "Life on LINE"
+            }
+          },
+          "waitFor": {
+            "kind": "attached"
+          },
+          "expectedSignals": [
+            {
+              "type": "elementVisible",
+              "required": false
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s1-expect-text",
+          "type": "expect",
+          "name": "node-9 텍스트 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "Life on LINE",
+            "targetRef": {
+              "nodeId": "node-9"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "Life on LINE"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-href",
+          "type": "expect",
+          "name": "node-9 anchor href — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "#mainService",
+            "targetRef": {
+              "nodeId": "node-9"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "Life on LINE"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-comm",
+          "type": "expect",
+          "name": "커뮤니케이션 앱 텍스트 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "커뮤니케이션",
+            "targetRef": {
+              "nodeId": "node-11"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "커뮤니케이션 앱"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-svc-href",
+          "type": "expect",
+          "name": "서비스 anchor #allProduct — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "#allProduct",
+            "targetRef": {
+              "nodeId": "node-13"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "서비스"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-cap-text",
+          "type": "capture",
+          "name": "node-9 text 캡처",
+          "targetRef": {
+            "nodeId": "node-9"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "Life on LINE"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "navText"
+          }
+        },
+        {
+          "stepId": "s1-cap-href",
+          "type": "capture",
+          "name": "node-13 href 캡처",
+          "targetRef": {
+            "nodeId": "node-13"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "서비스"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "svcHref",
+            "attributeName": "href"
+          }
+        },
+        {
+          "stepId": "s1-cap-shot",
+          "type": "capture",
+          "name": "헤더 영역 스크린샷",
+          "targetRef": {
+            "nodeId": "node-13"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "header"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "navShot"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 2 ━━",
+      "_covers": "스텝: scrollToElement·waitFor·expect·capture(visible·innerText·textContent·html) | 매처: toBeVisible·toHaveText | 히어로 main h2",
+      "scenarioId": "LINE-HERO-002",
+      "title": "메인 히어로 h2 — node-52 'Life on LINE' (전폭 1920px)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@hero"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s2-scrollTo",
+          "type": "scrollToElement",
+          "name": "히어로 h2 스크롤",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h2.fontL"
+            }
+          }
+        },
+        {
+          "stepId": "s2-waitfor",
+          "type": "waitFor",
+          "name": "h2 가시 대기",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h2.fontL"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s2-expect-visible",
+          "type": "expect",
+          "name": "히어로 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-52"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2.fontL"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-expect-text",
+          "type": "expect",
+          "name": "텍스트 'Life on LINE' — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "Life on LINE",
+            "targetRef": {
+              "nodeId": "node-52"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2.fontL"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-cap-visible",
+          "type": "capture",
+          "name": "visible 캡처",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h2.fontL"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "heroVisible"
+          }
+        },
+        {
+          "stepId": "s2-cap-inner",
+          "type": "capture",
+          "name": "innerText 캡처",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h2.fontL"
+            }
+          },
+          "capture": {
+            "kind": "innerText",
+            "saveAs": "heroInner"
+          }
+        },
+        {
+          "stepId": "s2-cap-tc",
+          "type": "capture",
+          "name": "textContent 캡처",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h2.fontL"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "heroTc"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 3 ━━",
+      "_covers": "스텝: scrollToElement·expect·capture(text) | 매처: toContainText·toHaveText·toHaveCountGreaterThan | 커뮤니케이션 6 카테고리 헤딩",
+      "scenarioId": "LINE-COMM-003",
+      "title": "커뮤니케이션 앱 6 카테고리 헤딩 — node-110~140 (대화/스티커/오픈챗/홈탭/VOOM/미니앱탭)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@section"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s3-scrollTo",
+          "type": "scrollToElement",
+          "name": "커뮤니케이션 헤딩 스크롤",
+          "targetRef": {
+            "nodeId": "node-103"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "커뮤니케이션 앱"
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-section",
+          "type": "expect",
+          "name": "섹션 h2 텍스트 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "커뮤니케이션 앱",
+            "targetRef": {
+              "nodeId": "node-103"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2.fontB"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-talk",
+          "type": "expect",
+          "name": "node-110 '대화, 음성통화, 영상통화' — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "대화",
+            "targetRef": {
+              "nodeId": "node-110"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "대화"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-sticker",
+          "type": "expect",
+          "name": "node-116 '스티커, 이모티콘, 테마' — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "스티커",
+            "targetRef": {
+              "nodeId": "node-116"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "스티커"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-openchat",
+          "type": "expect",
+          "name": "node-122 오픈챗 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "오픈챗",
+            "targetRef": {
+              "nodeId": "node-122"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "오픈챗"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-voom",
+          "type": "expect",
+          "name": "node-134 LINE VOOM — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "LINE VOOM",
+            "targetRef": {
+              "nodeId": "node-134"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "LINE VOOM"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-h3-count",
+          "type": "expect",
+          "name": "h3.onlyPc 5개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 4,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h3.onlyPc"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-cap-comm-text",
+          "type": "capture",
+          "name": "커뮤니케이션 섹션 text",
+          "targetRef": {
+            "nodeId": "node-103"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h2.fontB"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "commHeading"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 4 ━━",
+      "_covers": "스텝: capture(aria·text)·click·expect | 매처: textOrAriaStateChanged·toChangeFromStored·toBeVisible | 시그널: domChanged·domChangedOptional | 카테고리 button 토글",
+      "scenarioId": "LINE-CATTOG-004",
+      "title": "9개 서비스 카테고리 button — All Product / 핀테크 클릭 상태 변화 (node-155, node-165)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@category"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s4-scrollTo",
+          "type": "scrollToElement",
+          "name": "카테고리 button 영역 스크롤",
+          "targetRef": {
+            "nodeId": "node-155"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "All Product"
+            }
+          }
+        },
+        {
+          "stepId": "s4-cap-aria",
+          "type": "capture",
+          "name": "All Product aria 사전",
+          "targetRef": {
+            "nodeId": "node-155"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "All Product"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "allAriaBefore"
+          }
+        },
+        {
+          "stepId": "s4-cap-text",
+          "type": "capture",
+          "name": "All Product text 사전",
+          "targetRef": {
+            "nodeId": "node-155"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "All Product"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "allTextBefore"
+          }
+        },
+        {
+          "stepId": "s4-click-fintech",
+          "type": "click",
+          "name": "핀테크 카테고리 클릭 — domChanged",
+          "targetRef": {
+            "nodeId": "node-165"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "핀테크"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s4-expect-state",
+          "type": "expect",
+          "name": "All Product 상태 변화 — textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "storedTextKey": "allTextBefore",
+            "storedAriaKey": "allAriaBefore",
+            "targetRef": {
+              "nodeId": "node-155"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "All Product"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-aria-diff",
+          "type": "expect",
+          "name": "aria 변화 — toChangeFromStored",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "allAriaBefore",
+            "targetRef": {
+              "nodeId": "node-155"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "All Product"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-fintech-visible",
+          "type": "expect",
+          "name": "핀테크 button 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-165"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "핀테크"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 5 ━━",
+      "_covers": "스텝: expect·capture(textContent) | 매처: toHaveCountGreaterThan·toContainText·toHaveText | 9 카테고리 button + 30+ 서비스",
+      "scenarioId": "LINE-CATCOUNT-005",
+      "title": "9 카테고리 button + 30+ 서비스 헤딩 카운트",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@count"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s5-expect-cat-count",
+          "type": "expect",
+          "name": "productCategory button 8개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 7,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.productCategory.fontB"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-shopping",
+          "type": "expect",
+          "name": "쇼핑 카테고리 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "쇼핑",
+            "targetRef": {
+              "nodeId": "node-163"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "쇼핑"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-game",
+          "type": "expect",
+          "name": "게임 카테고리 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "게임",
+            "targetRef": {
+              "nodeId": "node-171"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "게임"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-svc-count",
+          "type": "expect",
+          "name": "전체 서비스 h3 20개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 19,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h3"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-music",
+          "type": "expect",
+          "name": "라인 뮤직 — toContainText (node-244)",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "라인 뮤직",
+            "targetRef": {
+              "nodeId": "node-244"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "라인 뮤직"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-cap-tc",
+          "type": "capture",
+          "name": "카테고리 영역 textContent",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.productCategory.fontB"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "catTc"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 6 ━━",
+      "_covers": "스텝: scroll·scrollToElement·waitFor·expect | 매처: toBeVisible·toHaveScrollYLessThanOrEqual | 매우 긴 페이지",
+      "scenarioId": "LINE-SCROLL-006",
+      "title": "매우 긴 페이지 스크롤 — 라인 브라운팜까지 (y=8975, node-742)",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@scroll"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s6-scroll",
+          "type": "scroll",
+          "name": "1500px 스크롤",
+          "scroll": {
+            "direction": "down",
+            "by": 1500
+          }
+        },
+        {
+          "stepId": "s6-expect-scrollY",
+          "type": "expect",
+          "name": "scrollY 5000 이하 — toHaveScrollYLessThanOrEqual",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 5000
+          }
+        },
+        {
+          "stepId": "s6-scrollTo-bottom",
+          "type": "scrollToElement",
+          "name": "라인 브라운팜으로 점프 (y=8975)",
+          "targetRef": {
+            "nodeId": "node-742"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "라인 브라운팜"
+            }
+          }
+        },
+        {
+          "stepId": "s6-waitfor",
+          "type": "waitFor",
+          "name": "마지막 헤딩 가시 대기",
+          "targetRef": {
+            "nodeId": "node-742"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "라인 브라운팜"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s6-expect-visible",
+          "type": "expect",
+          "name": "라인 브라운팜 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-742"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "라인 브라운팜"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 7 ━━",
+      "_covers": "스텝: click·waitFor·expect·capture(url) | 매처: toHaveURL·toContainURL·toSatisfyAny | 시그널: urlChanged·navigationComplete | 다국어 navigation",
+      "_virtual": "다국어 link selector는 분석에 잡히지 않음 (footer language switcher 가능). nextCandidates 활용한 navigation 가상화.",
+      "scenarioId": "LINE-LANG-007",
+      "title": "영문 페이지 navigation — /en (@virtual)",
+      "priority": "P2",
+      "tags": [
+        "@virtual",
+        "@i18n"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s7-click-en",
+          "type": "click",
+          "name": "EN language 클릭",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "a[href$='/en/']"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s7-waitfor",
+          "type": "waitFor",
+          "name": "영문 페이지 로드",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s7-expect-url",
+          "type": "expect",
+          "name": "URL /en/ — toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://www.line.me/en/"
+          }
+        },
+        {
+          "stepId": "s7-expect-contain",
+          "type": "expect",
+          "name": "URL /en 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "/en"
+          }
+        },
+        {
+          "stepId": "s7-expect-any",
+          "type": "expect",
+          "name": "/en 또는 line.me — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "urlContains",
+                "value": "/en"
+              },
+              {
+                "type": "urlContains",
+                "value": "line.me"
+              }
+            ]
+          }
+        },
+        {
+          "stepId": "s7-cap-url",
+          "type": "capture",
+          "name": "URL 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "enUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 8 ━━",
+      "_covers": "스텝: fill·press·select·check·uncheck·expect | 매처: toHaveValue·toHaveAttribute | 가상 다운로드 폼",
+      "_virtual": "LINE 코퍼레이트 사이트는 사용자 폼이 없음. 다운로드 페이지에서 폼이 가능하다고 가정한 가상 시나리오.",
+      "scenarioId": "LINE-DOWNLOAD-008",
+      "title": "가상 다운로드 알림 폼 — fill·select·check·uncheck·press (@virtual)",
+      "priority": "P3",
+      "tags": [
+        "@virtual",
+        "@form_coverage"
+      ],
+      "data": {
+        "email": "user@example.com",
+        "country": "KR"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s8-fill-email",
+          "type": "fill",
+          "name": "이메일 입력",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[type='email']"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.email}"
+          }
+        },
+        {
+          "stepId": "s8-expect-value",
+          "type": "expect",
+          "name": "값 일치 — toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "user@example.com",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[type='email']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-cap-value",
+          "type": "capture",
+          "name": "value 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[type='email']"
+            }
+          },
+          "capture": {
+            "kind": "value",
+            "saveAs": "emailValue"
+          }
+        },
+        {
+          "stepId": "s8-select-country",
+          "type": "select",
+          "name": "국가 select",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "select[name='country']"
+            }
+          },
+          "input": {
+            "value": "${data.country}"
+          }
+        },
+        {
+          "stepId": "s8-check-news",
+          "type": "check",
+          "name": "뉴스 동의 체크",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='news']"
+            }
+          }
+        },
+        {
+          "stepId": "s8-expect-checked",
+          "type": "expect",
+          "name": "checked — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "checked",
+            "value": "true",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[name='news']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-uncheck-news",
+          "type": "uncheck",
+          "name": "뉴스 해제",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='news']"
+            }
+          }
+        },
+        {
+          "stepId": "s8-press-tab",
+          "type": "press",
+          "name": "Tab 키",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[type='email']"
+            }
+          },
+          "key": "Tab"
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 9 ━━",
+      "_covers": "스텝: expect | 매처: toBeHidden·toSatisfyAny | 네거티브 (코퍼레이트 사이트)",
+      "scenarioId": "LINE-NEGATIVE-009",
+      "title": "네거티브 — 결제/거래 폼 부재 + LINE 핵심 키워드 노출",
+      "priority": "P2",
+      "tags": [
+        "@negative",
+        "@safety"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s9-expect-no-pay",
+          "type": "expect",
+          "name": "결제 폼 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "form[action*='payment']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-no-search-input",
+          "type": "expect",
+          "name": "검색 input 부재 (코퍼레이트 페이지) — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[type='search']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-key",
+          "type": "expect",
+          "name": "Life on LINE 또는 LINE NEWS — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "textVisible",
+                "value": "Life on LINE"
+              },
+              {
+                "type": "textVisible",
+                "value": "LINE NEWS"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 10 ━━",
+      "_covers": "스텝: scrollToElement·expect | 매처: toContainText | 다양 LINE 게임/엔터테인먼트 (라인 디즈니 썸썸 등)",
+      "scenarioId": "LINE-GAMES-010",
+      "title": "LINE 게임 헤딩 — node-630 '라인 디즈니 썸썸' / node-650 'LINE 포코팡 타운'",
+      "priority": "P3",
+      "tags": [
+        "@regression",
+        "@games"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/ko/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s10-scrollTo",
+          "type": "scrollToElement",
+          "name": "게임 섹션 스크롤",
+          "targetRef": {
+            "nodeId": "node-630"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "라인 디즈니 썸썸"
+            }
+          }
+        },
+        {
+          "stepId": "s10-expect-disney",
+          "type": "expect",
+          "name": "라인 디즈니 썸썸 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "디즈니",
+            "targetRef": {
+              "nodeId": "node-630"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "디즈니"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s10-expect-pocopang",
+          "type": "expect",
+          "name": "LINE 포코팡 타운 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "포코팡",
+            "targetRef": {
+              "nodeId": "node-650"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "포코팡"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

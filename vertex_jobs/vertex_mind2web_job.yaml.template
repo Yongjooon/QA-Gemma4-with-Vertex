@@ -1,0 +1,52 @@
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 200
+    replicaCount: 1
+    containerSpec:
+      imageUri: ${ARTIFACT_REGISTRY_PREFIX}/gemma4-mind2web:latest
+      env:
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: "expandable_segments:True"
+        # Restrict LoRA to language_model linears only (skip vision/audio towers
+        # of Gemma 3n/4 multimodal — those modules must stay on CPU at inference).
+        - name: LORA_TARGET_MODULES
+          value: "^model\\.language_model\\.layers\\.\\d+\\.(self_attn\\.(q|k|v|o)_proj|mlp\\.(gate|up|down)_proj)$"
+      args:
+        - --model_name_or_path
+        - google/gemma-4-E4B-it
+        - --train_file
+        - gs://${GCS_BUCKET}/mind2web-v2/train.jsonl
+        - --validation_file
+        - gs://${GCS_BUCKET}/mind2web-v2/valid.jsonl
+        - --output_dir
+        - gs://${GCS_BUCKET}/outputs/gemma4-mind2web-stage1-v2
+        - --learning_rate
+        - "0.0002"
+        - --per_device_train_batch_size
+        - "1"
+        - --gradient_accumulation_steps
+        - "8"
+        - --num_train_epochs
+        - "1"
+        - --logging_steps
+        - "5"
+        - --save_steps
+        - "50"
+        - --eval_steps
+        - "50"
+        - --max_seq_length
+        - "4096"
+        - --use_qlora
+        - "true"
+        - --resume_from_checkpoint
+        - "auto"
+        - --merge_adapter
+        - "false"
+scheduling:
+  strategy: FLEX_START
+  maxWaitDuration: 86400s

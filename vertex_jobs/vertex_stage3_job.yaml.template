@@ -1,0 +1,60 @@
+# Stage 3: General catalog scenario generation
+# Data: 1800 train / 200 val, max ~660 tokens — trivially fits A100 40GB.
+# Uses larger batch since seqs are tiny.
+# initial_adapter_path chains from Stage 2 final adapter.
+# NOTE: upload data/qa_stage3/ to gs:// before launch; update Stage 2 adapter URI.
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 200
+    replicaCount: 1
+    containerSpec:
+      imageUri: ${ARTIFACT_REGISTRY_PREFIX}/gemma4-mind2web:v15-resume-gate
+      env:
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: "expandable_segments:True"
+        - name: LORA_TARGET_MODULES
+          value: "^model\\.language_model\\.layers\\.\\d+\\.(self_attn\\.(q|k|v|o)_proj|mlp\\.(gate|up|down)_proj)$"
+        # Stage 3는 max_seq=1024로 작아 CPU offload 불필요 → 전체 GPU 활용 (속도 우선)
+        - name: CPU_OFFLOAD_GPU_MEM_GIB
+          value: "36"
+      args:
+        - --model_name_or_path
+        - google/gemma-4-E4B-it
+        - --train_file
+        - gs://${GCS_BUCKET}/qa-stage3-v1/general-sft-train.jsonl
+        - --validation_file
+        - gs://${GCS_BUCKET}/qa-stage3-v1/general-sft-val.jsonl
+        - --output_dir
+        - gs://${GCS_BUCKET}/outputs/gemma4-stage3-v1
+        - --learning_rate
+        - "0.00005"
+        - --per_device_train_batch_size
+        - "8"
+        - --gradient_accumulation_steps
+        - "2"
+        - --num_train_epochs
+        - "2"
+        - --logging_steps
+        - "10"
+        - --save_steps
+        - "100"
+        - --eval_steps
+        - "100"
+        - --max_seq_length
+        - "1024"
+        - --use_qlora
+        - "true"
+        - --resume_from_checkpoint
+        - "auto"
+        - --initial_adapter_path
+        - gs://${GCS_BUCKET}/outputs/gemma4-stage2-v3/
+        - --merge_adapter
+        - "true"
+scheduling:
+  strategy: FLEX_START
+  maxWaitDuration: 86400s

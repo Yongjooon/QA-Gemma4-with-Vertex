@@ -1,0 +1,1287 @@
+{
+  "_comment": "당근(www.daangn.com/kr) 홈 기반 QA 스위트. analysisJobId 2026-04-22T06-30-41-3600f775. C2C 중고거래 + 지역 커뮤니티. 풍부한 카테고리 (중고/부동산/자동차/알바/맛집/커뮤니티/모임) + 실제 검색 폼 + QR 다운로드 모달 (trigger-2) + 채팅 외부 서브도메인 + 인기 검색어 토큰 다수.",
+  "suiteId": "DAANGN-COMPREHENSIVE-QA-SUITE-001",
+  "title": "당근 홈 종합 QA 스위트 (10 시나리오, C2C 마켓+커뮤니티)",
+  "description": "헤더 앱다운로드 (S1) + 메인 검색 폼 fill/submit (S2-S3) + 인기 검색어 카테고리 링크 (S4-S5) + QR 다운로드 모달 trigger-2 (S6) + 채팅 외부 도메인 (S7) + 가상 위치선택/네거티브/스크롤 (S8-S10)",
+  "analysisContext": {
+    "analysisJobId": "2026-04-22T06-30-41-3600f775",
+    "finalUrl": "https://www.daangn.com/kr/",
+    "pageTitle": "당신 근처의 당근"
+  },
+  "environment": {
+    "baseURL": "https://www.daangn.com",
+    "locale": "ko-KR",
+    "timezoneId": "Asia/Seoul",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false,
+      "maxStepRetries": 1,
+      "timeoutMs": 15000,
+      "expectTimeoutMs": 5000,
+      "captureOnFailure": true,
+      "captureOnSuccess": false
+    },
+    "reporting": {
+      "attachStepInputs": true,
+      "attachResolvedTargets": true,
+      "saveTrace": true,
+      "saveVideoOnFailure": true,
+      "saveScreenshotOnFailure": true
+    },
+    "safety": {
+      "_note": "당근 채팅 링크는 외부 chat.daangn.com 서브도메인. 인기 검색어 클릭 시 trigger-3 처럼 in-scope buy-sell 페이지로 이동. allowExternalNavigation=true.",
+      "allowExternalNavigation": true,
+      "allowFileUpload": false,
+      "allowDestructiveAction": false,
+      "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "_comment": "━━ SCENARIO 1 ━━",
+      "_covers": "스텝: goto·waitFor·expect·capture(text·visible·screenshot) | 매처: toBeVisible·toHaveText·toContainText | 시그널: elementVisible",
+      "scenarioId": "DAANGN-DOWNLOAD-001",
+      "title": "헤더 앱 다운로드 버튼 — node-12",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@cta"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/kr/",
+          "timeoutMs": 15000
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1-waitfor",
+          "type": "waitFor",
+          "name": "버튼 렌더링 대기",
+          "targetRef": {
+            "nodeId": "node-12"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "앱 다운로드"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "expectedSignals": [
+            {
+              "type": "elementVisible",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s1-expect-visible",
+          "type": "expect",
+          "name": "가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-12"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "앱 다운로드"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-text",
+          "type": "expect",
+          "name": "텍스트 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "앱 다운로드",
+            "targetRef": {
+              "nodeId": "node-12"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "앱 다운로드"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-expect-contain",
+          "type": "expect",
+          "name": "키워드 '다운로드' — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "다운로드",
+            "targetRef": {
+              "nodeId": "node-12"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "앱 다운로드"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-cap-text",
+          "type": "capture",
+          "name": "버튼 text 캡처",
+          "targetRef": {
+            "nodeId": "node-12"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "앱 다운로드"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "downloadBtnText"
+          }
+        },
+        {
+          "stepId": "s1-cap-visible",
+          "type": "capture",
+          "name": "visible 캡처",
+          "targetRef": {
+            "nodeId": "node-12"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "앱 다운로드"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "downloadVisible"
+          }
+        },
+        {
+          "stepId": "s1-cap-shot",
+          "type": "capture",
+          "name": "버튼 screenshot",
+          "targetRef": {
+            "nodeId": "node-12"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "앱 다운로드"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "downloadShot"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 2 ━━",
+      "_covers": "스텝: fill·press·waitFor·capture(value·attribute) | 매처: toHaveValue·toHaveAttribute | 검색 input fill (node-36)",
+      "scenarioId": "DAANGN-SEARCH-002",
+      "title": "메인 검색 input 입력 — node-36 (실측 input)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@search"
+      ],
+      "data": {
+        "keyword": "노트북"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/kr/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s2-waitfor-input",
+          "type": "waitFor",
+          "name": "검색 input 가시 대기",
+          "targetRef": {
+            "nodeId": "node-36"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.iy6z320.iy6z322"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s2-fill",
+          "type": "fill",
+          "name": "키워드 입력",
+          "targetRef": {
+            "nodeId": "node-36"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.iy6z320.iy6z322"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.keyword}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s2-expect-value",
+          "type": "expect",
+          "name": "값 일치 — toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "노트북",
+            "targetRef": {
+              "nodeId": "node-36"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input.iy6z320.iy6z322"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-cap-value",
+          "type": "capture",
+          "name": "value 캡처",
+          "targetRef": {
+            "nodeId": "node-36"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.iy6z320.iy6z322"
+            }
+          },
+          "capture": {
+            "kind": "value",
+            "saveAs": "searchValue"
+          }
+        },
+        {
+          "stepId": "s2-cap-type",
+          "type": "capture",
+          "name": "input type 속성",
+          "targetRef": {
+            "nodeId": "node-36"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.iy6z320.iy6z322"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "inputType",
+            "attributeName": "type"
+          }
+        },
+        {
+          "stepId": "s2-expect-type",
+          "type": "expect",
+          "name": "type=search — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "type",
+            "value": "search",
+            "targetRef": {
+              "nodeId": "node-36"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input.iy6z320.iy6z322"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-press-enter",
+          "type": "press",
+          "name": "Enter 키 검색",
+          "targetRef": {
+            "nodeId": "node-36"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.iy6z320.iy6z322"
+            }
+          },
+          "key": "Enter",
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 3 ━━",
+      "_covers": "스텝: click·waitFor·expect·capture(url·innerText·textContent·html) | 매처: toHaveURL·toContainURL·toBeVisible | 시그널: urlChanged·navigationComplete | 검색 submit",
+      "scenarioId": "DAANGN-SUBMIT-003",
+      "title": "검색 submit 버튼 클릭 → 결과 페이지 (node-37)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@search"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/kr/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s3-fill",
+          "type": "fill",
+          "name": "사전 검색어 입력",
+          "targetRef": {
+            "nodeId": "node-36"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.iy6z320.iy6z322"
+            }
+          },
+          "input": {
+            "valueTemplate": "자전거"
+          }
+        },
+        {
+          "stepId": "s3-click-submit",
+          "type": "click",
+          "name": "submit 클릭 — urlChanged 필수",
+          "targetRef": {
+            "nodeId": "node-37"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.iy6z328.sprinkles_paddingBottom_0_base__1byufe8bi"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 10000
+        },
+        {
+          "stepId": "s3-waitfor",
+          "type": "waitFor",
+          "name": "결과 페이지 로드",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s3-expect-contain",
+          "type": "expect",
+          "name": "URL에 search 또는 buy-sell 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "search"
+          }
+        },
+        {
+          "stepId": "s3-expect-body-visible",
+          "type": "expect",
+          "name": "결과 body 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "body"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-cap-url",
+          "type": "capture",
+          "name": "결과 URL 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "resultUrl"
+          }
+        },
+        {
+          "stepId": "s3-cap-inner",
+          "type": "capture",
+          "name": "검색어 영역 innerText",
+          "targetRef": {
+            "nodeId": "node-36"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.iy6z320.iy6z322"
+            }
+          },
+          "capture": {
+            "kind": "innerText",
+            "saveAs": "searchInner"
+          }
+        },
+        {
+          "stepId": "s3-cap-tc",
+          "type": "capture",
+          "name": "h2 textContent",
+          "targetRef": {
+            "nodeId": "node-16"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h2"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "h2Tc"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 4 ━━",
+      "_covers": "스텝: scrollToElement·click·expect | 매처: toHaveAttribute·toContainURL·toHaveCountGreaterThan | 인기 검색어 카테고리 (node-48~80)",
+      "scenarioId": "DAANGN-CATEGORY-004",
+      "title": "인기 검색어 카테고리 링크 — node-48 '에어컨' / node-52 '노트북'",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@category"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/kr/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s4-scrollTo",
+          "type": "scrollToElement",
+          "name": "카테고리 영역 스크롤",
+          "targetRef": {
+            "nodeId": "node-48"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "에어컨"
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-count",
+          "type": "expect",
+          "name": "카테고리 링크 5개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 4,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-airco-href",
+          "type": "expect",
+          "name": "에어컨 href 검증 — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "buy-sell",
+            "targetRef": {
+              "nodeId": "node-48"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "에어컨"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-click-laptop",
+          "type": "click",
+          "name": "노트북 카테고리 클릭 — urlChanged 필수",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "노트북"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            },
+            {
+              "type": "networkRequest",
+              "required": false,
+              "urlContains": "search"
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s4-expect-url",
+          "type": "expect",
+          "name": "URL에 buy-sell + search 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "buy-sell"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 5 ━━",
+      "_covers": "스텝: scrollToElement·capture(text·attribute)·expect | 매처: toBeVisible·toContainText·toHaveText | 카테고리 다양성 (realty/cars/jobs)",
+      "scenarioId": "DAANGN-DIVERSITY-005",
+      "title": "카테고리 다양성 — realty(원룸) / cars(현대 중고차) / jobs(이사짐 알바)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@category"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/kr/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s5-expect-onerooom-text",
+          "type": "expect",
+          "name": "원룸 텍스트 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "원룸",
+            "targetRef": {
+              "nodeId": "node-54"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "원룸"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-realty-href",
+          "type": "expect",
+          "name": "원룸 href 'realty' 포함 — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "realty",
+            "targetRef": {
+              "nodeId": "node-54"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "원룸"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-cap-cars",
+          "type": "capture",
+          "name": "현대 중고차 href",
+          "targetRef": {
+            "nodeId": "node-56"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "현대 중고차"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "carsHref",
+            "attributeName": "href"
+          }
+        },
+        {
+          "stepId": "s5-expect-jobs-contain",
+          "type": "expect",
+          "name": "이사짐 알바 키워드 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "알바",
+            "targetRef": {
+              "nodeId": "node-58"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "이사짐 알바"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-cap-jobs-text",
+          "type": "capture",
+          "name": "이사짐 text",
+          "targetRef": {
+            "nodeId": "node-58"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "이사짐 알바"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "jobsText"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 6 ━━",
+      "_covers": "스텝: capture(aria·text)·click·waitFor·expect | 매처: toBeVisible·toHaveText·toChangeFromStored·textOrAriaStateChanged·toSatisfyAny | 시그널: domChanged | trigger-2 재현 (QR 모달)",
+      "scenarioId": "DAANGN-MODAL-006",
+      "title": "QR 다운로드 모달 — 트리거 클릭 후 노출 (trigger-2 재현)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@modal"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/kr/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s6-cap-aria-before",
+          "type": "capture",
+          "name": "다운로드 버튼 aria 사전",
+          "targetRef": {
+            "nodeId": "node-12"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "앱 다운로드"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "btnAriaBefore"
+          }
+        },
+        {
+          "stepId": "s6-cap-text-before",
+          "type": "capture",
+          "name": "다운로드 버튼 text 사전",
+          "targetRef": {
+            "nodeId": "node-12"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "앱 다운로드"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "btnTextBefore"
+          }
+        },
+        {
+          "stepId": "s6-click-download",
+          "type": "click",
+          "name": "앱 다운로드 클릭 — domChanged 필수",
+          "targetRef": {
+            "nodeId": "node-12"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "앱 다운로드"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s6-waitfor-modal",
+          "type": "waitFor",
+          "name": "모달 h2 'QR 코드 스캔' 가시 대기",
+          "targetRef": {
+            "nodeId": "node-351"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "QR 코드 스캔"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s6-expect-modal-title",
+          "type": "expect",
+          "name": "모달 타이틀 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "QR 코드 스캔",
+            "targetRef": {
+              "nodeId": "node-351"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "QR 코드 스캔"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-expect-app-open",
+          "type": "expect",
+          "name": "'당근 앱으로 열기' 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-354"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "당근 앱으로 열기"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-expect-state-changed",
+          "type": "expect",
+          "name": "버튼 상태 변화 — textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "storedTextKey": "btnTextBefore",
+            "storedAriaKey": "btnAriaBefore",
+            "targetRef": {
+              "nodeId": "node-12"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "앱 다운로드"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-expect-aria-changed",
+          "type": "expect",
+          "name": "aria 변화 — toChangeFromStored",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "btnAriaBefore",
+            "targetRef": {
+              "nodeId": "node-12"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "앱 다운로드"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-expect-modal-or-overlay",
+          "type": "expect",
+          "name": "모달 또는 QR text — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "textVisible",
+                "value": "QR 코드 스캔"
+              },
+              {
+                "type": "textVisible",
+                "value": "모바일에서만"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 7 ━━",
+      "_covers": "스텝: scrollToElement·click·waitFor·expect·capture(url) | 매처: toHaveURL·toContainURL | 시그널: urlChanged·networkRequest | 외부 chat 도메인",
+      "scenarioId": "DAANGN-CHAT-007",
+      "title": "푸터 채팅하기 → chat.daangn.com (node-277)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@external_link"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/kr/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s7-scrollTo",
+          "type": "scrollToElement",
+          "name": "푸터 채팅 링크로 스크롤",
+          "targetRef": {
+            "nodeId": "node-277"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "채팅하기"
+            }
+          }
+        },
+        {
+          "stepId": "s7-click",
+          "type": "click",
+          "name": "채팅하기 클릭",
+          "targetRef": {
+            "nodeId": "node-277"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "채팅하기"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            },
+            {
+              "type": "networkRequest",
+              "required": false,
+              "urlContains": "chat.daangn.com"
+            }
+          ],
+          "timeoutMs": 10000
+        },
+        {
+          "stepId": "s7-waitfor",
+          "type": "waitFor",
+          "name": "외부 호스트 로드",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s7-expect-url",
+          "type": "expect",
+          "name": "URL 정확 — toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://chat.daangn.com/login"
+          }
+        },
+        {
+          "stepId": "s7-expect-contain",
+          "type": "expect",
+          "name": "URL chat.daangn.com 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "chat.daangn.com"
+          }
+        },
+        {
+          "stepId": "s7-cap-url",
+          "type": "capture",
+          "name": "최종 URL 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "chatUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 8 ━━",
+      "_covers": "스텝: scroll·expect | 매처: toHaveScrollYLessThanOrEqual·toBeVisible | 인기 검색어 다양성 + 스크롤",
+      "scenarioId": "DAANGN-SCROLL-008",
+      "title": "메인 영역 스크롤 + 다양한 카테고리 노출 (node-60 '근처 맛집' / node-66 '배드민턴 모임')",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@scroll"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/kr/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s8-scroll",
+          "type": "scroll",
+          "name": "200px 스크롤",
+          "scroll": {
+            "direction": "down",
+            "by": 200
+          }
+        },
+        {
+          "stepId": "s8-expect-scrollY",
+          "type": "expect",
+          "name": "scrollY 1000 이하 — toHaveScrollYLessThanOrEqual",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 1000
+          }
+        },
+        {
+          "stepId": "s8-expect-restaurant",
+          "type": "expect",
+          "name": "근처 맛집 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-60"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "근처 맛집"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-expect-badminton",
+          "type": "expect",
+          "name": "배드민턴 모임 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-66"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "배드민턴 모임"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 9 ━━",
+      "_covers": "스텝: select·check·uncheck·expect | 매처: toHaveAttribute | 가상 동네 인증 / 필터 폼",
+      "_virtual": "당근 동네 선택/인증 modal은 분석에 잡히지 않음. select/check/uncheck 학습 신호 가상화.",
+      "scenarioId": "DAANGN-LOCATION-009",
+      "title": "가상 동네 인증 — select·check·uncheck (@virtual)",
+      "priority": "P2",
+      "tags": [
+        "@virtual",
+        "@form_coverage"
+      ],
+      "data": {
+        "region": "gangnam-1"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/kr/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s9-select-region",
+          "type": "select",
+          "name": "지역 select",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "select[name='region']"
+            }
+          },
+          "input": {
+            "value": "${data.region}"
+          }
+        },
+        {
+          "stepId": "s9-check-only-myregion",
+          "type": "check",
+          "name": "내 동네만 체크",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='only-my-region']"
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-checked",
+          "type": "expect",
+          "name": "checked — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "checked",
+            "value": "true",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[name='only-my-region']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-uncheck-only",
+          "type": "uncheck",
+          "name": "체크 해제",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='only-my-region']"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 10 ━━",
+      "_covers": "스텝: expect | 매처: toBeHidden·toSatisfyAny | 네거티브",
+      "scenarioId": "DAANGN-NEGATIVE-010",
+      "title": "네거티브 — 결제 폼 부재 + 핵심 카피 노출 보장",
+      "priority": "P2",
+      "tags": [
+        "@negative",
+        "@safety"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/kr/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s10-expect-no-payment",
+          "type": "expect",
+          "name": "결제 폼 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "form[action*='payment']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s10-expect-no-trade",
+          "type": "expect",
+          "name": "거래 위젯 부재 — toBeHidden (당근은 채팅으로 거래)",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "[data-testid='trade-widget']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s10-expect-key",
+          "type": "expect",
+          "name": "당근 또는 검색 카피 노출 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "textVisible",
+                "value": "당근에서 찾고 계신가요"
+              },
+              {
+                "type": "textVisible",
+                "value": "앱 다운로드"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

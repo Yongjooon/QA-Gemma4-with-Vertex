@@ -1,0 +1,1001 @@
+{
+  "jobId": "2026-04-22T06-30-41-3600f775",
+  "startedAt": "2026-04-22T06:30:41.517Z",
+  "finishedAt": "2026-04-22T06:31:26.061Z",
+  "outputMode": "compact",
+  "page": {
+    "finalUrl": "https://www.daangn.com/kr/",
+    "title": "당신 근처의 당근",
+    "hostname": "www.daangn.com",
+    "normalizedPath": "/kr",
+    "status": "analyzed_successfully",
+    "authContextUsed": false,
+    "screenshots": {
+      "baseline": "outputs/p001_www_daangn_com_kr/baseline.png",
+      "baselineAnnotated": "outputs/p001_www_daangn_com_kr/baseline-annotated.png"
+    }
+  },
+  "regions": [
+    {
+      "regionType": "header",
+      "totalNodeCount": 9,
+      "keptElementCount": 1,
+      "elementIds": [
+        "node-12"
+      ]
+    },
+    {
+      "regionType": "main",
+      "totalNodeCount": 200,
+      "keptElementCount": 22,
+      "note": "Showing 8 of 22 kept elements",
+      "elementIds": [
+        "node-16",
+        "node-27",
+        "node-28",
+        "node-36",
+        "node-37",
+        "node-48",
+        "node-50",
+        "node-52"
+      ]
+    },
+    {
+      "regionType": "footer",
+      "totalNodeCount": 70,
+      "keptElementCount": 1,
+      "elementIds": [
+        "node-277"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "id": "node-12",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "앱 다운로드"
+        },
+        {
+          "strategy": "css",
+          "value": "button.hz29bu0.hz29bu4"
+        }
+      ],
+      "bbox": {
+        "x": 1492,
+        "y": 18,
+        "width": 88,
+        "height": 32
+      },
+      "text": "앱 다운로드",
+      "group": "header"
+    },
+    {
+      "id": "node-16",
+      "category": "heading",
+      "tag": "h2",
+      "actionType": "assert",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "h2.sprinkles_fontSize_400_base__1byufe8v2.sprinkles_fontWeight_bold__1byufe81z"
+        }
+      ],
+      "bbox": {
+        "x": 718,
+        "y": 197,
+        "width": 483,
+        "height": 38
+      },
+      "text": "당근에서 찾고 계신가요?",
+      "group": "main"
+    },
+    {
+      "id": "node-27",
+      "category": "form",
+      "tag": "form",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "form._18ftbi10.sprinkles_display_flex_base__1byufe82i"
+        }
+      ],
+      "bbox": {
+        "x": 583,
+        "y": 305,
+        "width": 754,
+        "height": 48
+      },
+      "group": "main"
+    },
+    {
+      "id": "node-28",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "#radix-:rb:"
+        }
+      ],
+      "bbox": {
+        "x": 604,
+        "y": 317,
+        "width": 82,
+        "height": 24
+      },
+      "type": "button",
+      "group": "main"
+    },
+    {
+      "id": "node-36",
+      "category": "search",
+      "tag": "input",
+      "actionType": "fill",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "input.iy6z320.iy6z322"
+        }
+      ],
+      "bbox": {
+        "x": 698,
+        "y": 305,
+        "width": 638,
+        "height": 48
+      },
+      "type": "search",
+      "group": "main"
+    },
+    {
+      "id": "node-37",
+      "category": "button",
+      "tag": "button",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "button.iy6z328.sprinkles_paddingBottom_0_base__1byufe8bi"
+        }
+      ],
+      "bbox": {
+        "x": 1296,
+        "y": 315,
+        "width": 28,
+        "height": 28
+      },
+      "type": "submit",
+      "group": "main"
+    },
+    {
+      "id": "node-48",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "에어컨"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 669,
+        "y": 369,
+        "width": 36,
+        "height": 16
+      },
+      "text": "에어컨",
+      "href": "/kr/buy-sell/s/?search=%EC%97%90%EC%96%B4%EC%BB%A8",
+      "group": "main"
+    },
+    {
+      "id": "node-50",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "에어컨청소"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 717,
+        "y": 369,
+        "width": 61,
+        "height": 16
+      },
+      "text": "에어컨청소",
+      "href": "/kr/local-profile/s/?search=%EC%97%90%EC%96%B4%EC%BB%A8%EC%B2%AD%EC%86%8C",
+      "group": "main"
+    },
+    {
+      "id": "node-52",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "노트북"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 790,
+        "y": 369,
+        "width": 36,
+        "height": 16
+      },
+      "text": "노트북",
+      "href": "/kr/buy-sell/s/?search=%EB%85%B8%ED%8A%B8%EB%B6%81",
+      "group": "main"
+    },
+    {
+      "id": "node-54",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "원룸"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 838,
+        "y": 369,
+        "width": 24,
+        "height": 16
+      },
+      "text": "원룸",
+      "href": "/kr/realty/s/?salesType=one_room",
+      "group": "main"
+    },
+    {
+      "id": "node-56",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "현대 중고차"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 874,
+        "y": 369,
+        "width": 64,
+        "height": 16
+      },
+      "text": "현대 중고차",
+      "href": "/kr/cars/s/?company=1",
+      "group": "main"
+    },
+    {
+      "id": "node-58",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "이사짐 알바"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 950,
+        "y": 369,
+        "width": 64,
+        "height": 16
+      },
+      "text": "이사짐 알바",
+      "href": "/kr/jobs/s/?search=%EC%9D%B4%EC%82%AC%EC%A7%90",
+      "group": "main"
+    },
+    {
+      "id": "node-60",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "근처 맛집"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 1026,
+        "y": 369,
+        "width": 52,
+        "height": 16
+      },
+      "text": "근처 맛집",
+      "href": "/kr/local-profile/s/?search=%EB%A7%9B%EC%A7%91",
+      "group": "main"
+    },
+    {
+      "id": "node-62",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "투표"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 1090,
+        "y": 369,
+        "width": 24,
+        "height": 16
+      },
+      "text": "투표",
+      "href": "/kr/community/s/?search=%ED%88%AC%ED%91%9C",
+      "group": "main"
+    },
+    {
+      "id": "node-64",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "동네친구"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 1127,
+        "y": 369,
+        "width": 48,
+        "height": 16
+      },
+      "text": "동네친구",
+      "href": "/kr/community/s/?search=%EB%8F%99%EB%84%A4%EC%B9%9C%EA%B5%AC",
+      "group": "main"
+    },
+    {
+      "id": "node-66",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "배드민턴 모임"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 1187,
+        "y": 369,
+        "width": 76,
+        "height": 16
+      },
+      "text": "배드민턴 모임",
+      "href": "/kr/group/s/?search=%EB%B0%B0%EB%93%9C%EB%AF%BC%ED%84%B4",
+      "group": "main"
+    },
+    {
+      "id": "node-68",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "자전거"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 1275,
+        "y": 369,
+        "width": 36,
+        "height": 16
+      },
+      "text": "자전거",
+      "href": "/kr/buy-sell/s/?search=%EC%9E%90%EC%A0%84%EA%B1%B0",
+      "group": "main"
+    },
+    {
+      "id": "node-70",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "플스"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 1323,
+        "y": 369,
+        "width": 24,
+        "height": 16
+      },
+      "text": "플스",
+      "href": "/kr/buy-sell/s/?search=%ED%94%8C%EC%8A%A4",
+      "group": "main"
+    },
+    {
+      "id": "node-72",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "투룸 빌라"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 1360,
+        "y": 369,
+        "width": 52,
+        "height": 16
+      },
+      "text": "투룸 빌라",
+      "href": "/kr/realty/s/?salesType=two_room",
+      "group": "main"
+    },
+    {
+      "id": "node-74",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "닌텐도"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 1423,
+        "y": 369,
+        "width": 36,
+        "height": 16
+      },
+      "text": "닌텐도",
+      "href": "/kr/buy-sell/s/?search=%EB%8B%8C%ED%85%90%EB%8F%84",
+      "group": "main"
+    },
+    {
+      "id": "node-76",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "서빙 알바"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 1472,
+        "y": 369,
+        "width": 52,
+        "height": 16
+      },
+      "text": "서빙 알바",
+      "href": "/kr/jobs/s/?tasks=SERVING",
+      "group": "main"
+    },
+    {
+      "id": "node-78",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "기아 중고차"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 1536,
+        "y": 369,
+        "width": 64,
+        "height": 16
+      },
+      "text": "기아 중고차",
+      "href": "/kr/cars/s/?company=2",
+      "group": "main"
+    },
+    {
+      "id": "node-80",
+      "category": "link",
+      "tag": "a",
+      "actionType": "navigate",
+      "importance": "low",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "전세 매물"
+        },
+        {
+          "strategy": "css",
+          "value": "a._1n4smkk8.sprinkles_paddingLeft_3_base__1byufe8g2"
+        }
+      ],
+      "bbox": {
+        "x": 1612,
+        "y": 369,
+        "width": 52,
+        "height": 16
+      },
+      "text": "전세 매물",
+      "href": "/kr/realty/s/?tradeType=borrow",
+      "group": "main"
+    },
+    {
+      "id": "node-277",
+      "category": "login",
+      "tag": "a",
+      "actionType": "click",
+      "importance": "high",
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "채팅하기"
+        },
+        {
+          "strategy": "css",
+          "value": "a.sprinkles_fontSize_100_base__1byufe8uq.sprinkles_fontWeight_regular__1byufe81x"
+        }
+      ],
+      "bbox": {
+        "x": 1068,
+        "y": 1487,
+        "width": 160,
+        "height": 20
+      },
+      "text": "채팅하기",
+      "href": "https://chat.daangn.com/login",
+      "group": "footer"
+    }
+  ],
+  "triggerResults": [
+    {
+      "triggerId": "trigger-1",
+      "status": "success",
+      "action": "click",
+      "summary": "Detected 13 new node(s) and 489 mutation(s).",
+      "newElementCount": 1,
+      "screenshot": "outputs/p001_www_daangn_com_kr/trigger-results/trigger-1-annotated.png",
+      "newElements": [
+        {
+          "id": "node-27",
+          "category": "button",
+          "tag": "button",
+          "bbox": {
+            "x": 604,
+            "y": 317,
+            "width": 82,
+            "height": 24
+          }
+        }
+      ]
+    },
+    {
+      "triggerId": "trigger-2",
+      "status": "success",
+      "action": "click",
+      "summary": "Detected 16 new node(s) and 489 mutation(s).",
+      "newElementCount": 12,
+      "screenshot": "outputs/p001_www_daangn_com_kr/trigger-results/trigger-2-annotated.png",
+      "newElements": [
+        {
+          "id": "node-349",
+          "category": "modal",
+          "tag": "div",
+          "bbox": {
+            "x": 680,
+            "y": 250,
+            "width": 560,
+            "height": 579
+          }
+        },
+        {
+          "id": "node-351",
+          "category": "modal",
+          "tag": "h2",
+          "bbox": {
+            "x": 696,
+            "y": 266,
+            "width": 138,
+            "height": 28
+          },
+          "text": "QR 코드 스캔"
+        },
+        {
+          "id": "node-353",
+          "category": "modal",
+          "tag": "div",
+          "bbox": {
+            "x": 700,
+            "y": 331,
+            "width": 520,
+            "height": 478
+          }
+        },
+        {
+          "id": "node-354",
+          "category": "modal",
+          "tag": "h2",
+          "bbox": {
+            "x": 869,
+            "y": 379,
+            "width": 182,
+            "height": 36
+          },
+          "text": "당근 앱으로 열기"
+        },
+        {
+          "id": "node-356",
+          "category": "modal",
+          "tag": "svg",
+          "bbox": {
+            "x": 855,
+            "y": 452,
+            "width": 210,
+            "height": 210
+          }
+        },
+        {
+          "id": "node-357",
+          "category": "modal",
+          "tag": "path",
+          "bbox": {
+            "x": 855,
+            "y": 452,
+            "width": 210,
+            "height": 210
+          }
+        },
+        {
+          "id": "node-358",
+          "category": "modal",
+          "tag": "path",
+          "bbox": {
+            "x": 855,
+            "y": 452,
+            "width": 210,
+            "height": 210
+          }
+        },
+        {
+          "id": "node-359",
+          "category": "modal",
+          "tag": "span",
+          "bbox": {
+            "x": 769,
+            "y": 698,
+            "width": 381,
+            "height": 48
+          },
+          "text": "모바일에서만 이용할 수 있어요.\n휴대전화의 카메라 또는 당근 앱으로 QR코드를 촬영해주세요."
+        },
+        {
+          "id": "node-360",
+          "category": "modal",
+          "tag": "button",
+          "bbox": {
+            "x": 1200,
+            "y": 268,
+            "width": 24,
+            "height": 24
+          }
+        },
+        {
+          "id": "node-361",
+          "category": "modal",
+          "tag": "svg",
+          "bbox": {
+            "x": 1200,
+            "y": 268,
+            "width": 24,
+            "height": 24
+          }
+        },
+        {
+          "id": "node-362",
+          "category": "modal",
+          "tag": "g",
+          "bbox": {
+            "x": 1203,
+            "y": 271,
+            "width": 18,
+            "height": 18
+          }
+        },
+        {
+          "id": "node-363",
+          "category": "modal",
+          "tag": "path",
+          "bbox": {
+            "x": 1203,
+            "y": 271,
+            "width": 18,
+            "height": 18
+          }
+        }
+      ]
+    },
+    {
+      "triggerId": "trigger-3",
+      "status": "navigated_to_in_scope_page",
+      "action": "click",
+      "summary": "trigger led to another in-scope page",
+      "newElementCount": 0,
+      "navigationDetected": true,
+      "navigatedToUrl": "https://www.daangn.com/kr/buy-sell/s/?in=%EC%97%AD%EC%82%BC%EB%8F%99-6035&search="
+    }
+  ],
+  "nextCandidates": [
+    {
+      "url": "https://www.daangn.com/kr/buy-sell/s/?search=%EC%97%90%EC%96%B4%EC%BB%A8",
+      "normalizedPath": "/kr/buy-sell/s",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/kr/local-profile/s/?search=%EC%97%90%EC%96%B4%EC%BB%A8%EC%B2%AD%EC%86%8C",
+      "normalizedPath": "/kr/local-profile/s",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/kr/realty/s/?salesType=one_room",
+      "normalizedPath": "/kr/realty/s",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/kr/cars/s/?company=1",
+      "normalizedPath": "/kr/cars/s",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/kr/jobs/s/?search=%EC%9D%B4%EC%82%AC%EC%A7%90",
+      "normalizedPath": "/kr/jobs/s",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/kr/community/s/?search=%ED%88%AC%ED%91%9C",
+      "normalizedPath": "/kr/community/s",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/kr/group/s/?search=%EB%B0%B0%EB%93%9C%EB%AF%BC%ED%84%B4",
+      "normalizedPath": "/kr/group/s",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/kr/buy-sell/",
+      "normalizedPath": "/kr/buy-sell",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/kr/realty/",
+      "normalizedPath": "/kr/realty",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/kr/cars/",
+      "normalizedPath": "/kr/cars",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/kr/jobs/",
+      "normalizedPath": "/kr/jobs",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/kr/local-profile/",
+      "normalizedPath": "/kr/local-profile",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/kr/community/",
+      "normalizedPath": "/kr/community",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/kr/group/",
+      "normalizedPath": "/kr/group",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/policy/terms/",
+      "normalizedPath": "/policy/terms",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/policy/location/",
+      "normalizedPath": "/policy/location",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/wv/faqs/3994",
+      "normalizedPath": "/wv/faqs/3994",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    },
+    {
+      "url": "https://www.daangn.com/wv/faqs/9010",
+      "normalizedPath": "/wv/faqs/9010",
+      "decision": "enqueue_now",
+      "reason": "same host and new unique path, eligible for future exploration",
+      "authRequired": false
+    }
+  ],
+  "warnings": [],
+  "metrics": {
+    "outputMode": "compact",
+    "rawNodeCount": 280,
+    "compactElementCount": 24,
+    "droppedNodeCount": 256,
+    "compactRegionCount": 3,
+    "rawTriggerCount": 4,
+    "compactTriggerResultCount": 3,
+    "candidateCount": 18,
+    "estimatedReductionRatio": "91%"
+  },
+  "_crawl": {
+    "originalUrl": "https://www.daangn.com/kr/",
+    "requestUrl": "https://www.daangn.com/kr/",
+    "rootHost": "www.daangn.com",
+    "inputPage": {
+      "requestUrl": "https://www.daangn.com/kr/",
+      "finalUrl": "https://www.daangn.com/kr/",
+      "nodeId": "bdec2c3b-9c04-4c8a-87bd-56e567eeae28",
+      "dedupKey": "www.daangn.com/kr",
+      "normalizedPath": "/kr",
+      "displayPath": "/kr",
+      "graphNodeCreated": true
+    },
+    "queueReadyCount": 18,
+    "holdCount": 0,
+    "skippedCount": 1,
+    "graphUpdate": {
+      "inputNodeCreated": true,
+      "candidateNodeCreated": 18,
+      "graphEdgeCreatedCount": 18
+    },
+    "phase1Summary": {
+      "rawNodeCount": 280,
+      "triggerCandidateCount": 4,
+      "triggerExecutedCount": 3,
+      "changedTriggerCount": 3,
+      "navigatedAwayCount": 1,
+      "authDetectedTriggerCount": 0,
+      "analysisRetryAttempted": false,
+      "analysisRetrySucceeded": false,
+      "liteExtractionUsed": false
+    }
+  }
+}

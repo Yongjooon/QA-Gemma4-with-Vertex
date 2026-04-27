@@ -1,0 +1,1284 @@
+{
+  "_comment": "야놀자(nol.yanolja.com) 홈 기반 QA 스위트. analysisJobId 2026-04-22T06-35-42-36f4d557. 숙박/여행/레저 예약 플랫폼. 매우 긴 페이지(y=9000+)/다중 dropdown nav/실측 검색 input(node-16)/추천 호텔·동남아 캐러셀(686/735)/푸터.",
+  "suiteId": "YANOLJA-COMPREHENSIVE-QA-SUITE-001",
+  "title": "야놀자 NOL 종합 QA 스위트 (10 시나리오, 숙박여행)",
+  "description": "헤더 검색 input + 검색 카테고리 (S1-S2) + 헤더 버튼 4종 (S3) + 카테고리 dropdown (S4) + 추천 섹션 헤딩 (S5) + 긴 페이지 스크롤 (S6) + 가상 날짜/인원 picker / 푸터 / 네거티브 / login (S7-S10)",
+  "analysisContext": {
+    "analysisJobId": "2026-04-22T06-35-42-36f4d557",
+    "finalUrl": "https://nol.yanolja.com/?headerState=FOLD",
+    "pageTitle": "NOL | 전세계 숙소, 항공, 레저, 공연 특가"
+  },
+  "environment": {
+    "baseURL": "https://nol.yanolja.com",
+    "locale": "ko-KR",
+    "timezoneId": "Asia/Seoul",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false,
+      "maxStepRetries": 1,
+      "timeoutMs": 15000,
+      "expectTimeoutMs": 5000,
+      "captureOnFailure": true,
+      "captureOnSuccess": false
+    },
+    "reporting": {
+      "attachStepInputs": true,
+      "attachResolvedTargets": true,
+      "saveTrace": true,
+      "saveVideoOnFailure": true,
+      "saveScreenshotOnFailure": true
+    },
+    "safety": {
+      "_note": "야놀자 nol 서브도메인 내부 navigation 위주. 결제/예약 액션 차단(allowDestructiveAction=false). 외부 도메인 거의 없음.",
+      "allowExternalNavigation": false,
+      "allowFileUpload": false,
+      "allowDestructiveAction": false,
+      "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "_comment": "━━ SCENARIO 1 ━━",
+      "_covers": "스텝: goto·waitFor·fill·press·expect·capture(value·attribute·visible) | 매처: toBeVisible·toHaveValue·toHaveAttribute | 시그널: elementVisible·urlChangedOptional",
+      "scenarioId": "YANOLJA-SEARCH-001",
+      "title": "헤더 검색 input — node-16 (실측 input type=search)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@search"
+      ],
+      "data": {
+        "keyword": "제주도"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 15000
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1-waitfor",
+          "type": "waitFor",
+          "name": "input 가시 대기",
+          "targetRef": {
+            "nodeId": "node-16"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.w-full.bg-transparent"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "expectedSignals": [
+            {
+              "type": "elementVisible",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s1-expect-visible",
+          "type": "expect",
+          "name": "input 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-16"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input.w-full.bg-transparent"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-fill",
+          "type": "fill",
+          "name": "키워드 입력",
+          "targetRef": {
+            "nodeId": "node-16"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.w-full.bg-transparent"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.keyword}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s1-expect-value",
+          "type": "expect",
+          "name": "값 일치 — toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "제주도",
+            "targetRef": {
+              "nodeId": "node-16"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input.w-full.bg-transparent"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-cap-value",
+          "type": "capture",
+          "name": "value 캡처",
+          "targetRef": {
+            "nodeId": "node-16"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.w-full.bg-transparent"
+            }
+          },
+          "capture": {
+            "kind": "value",
+            "saveAs": "searchValue"
+          }
+        },
+        {
+          "stepId": "s1-expect-type",
+          "type": "expect",
+          "name": "type=search — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "type",
+            "value": "search",
+            "targetRef": {
+              "nodeId": "node-16"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input.w-full.bg-transparent"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s1-cap-type",
+          "type": "capture",
+          "name": "type 속성 캡처",
+          "targetRef": {
+            "nodeId": "node-16"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.w-full.bg-transparent"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "saveAs": "inputType",
+            "attributeName": "type"
+          }
+        },
+        {
+          "stepId": "s1-cap-visible",
+          "type": "capture",
+          "name": "visible 캡처",
+          "targetRef": {
+            "nodeId": "node-16"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.w-full.bg-transparent"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "inputVisible"
+          }
+        },
+        {
+          "stepId": "s1-press-enter",
+          "type": "press",
+          "name": "Enter 키 검색",
+          "targetRef": {
+            "nodeId": "node-16"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.w-full.bg-transparent"
+            }
+          },
+          "key": "Enter",
+          "expectedSignals": [
+            {
+              "type": "urlChangedOptional",
+              "required": false
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 2 ━━",
+      "_covers": "스텝: capture(aria·text)·click·expect | 매처: textOrAriaStateChanged·toChangeFromStored·toBeVisible | 시그널: domChanged | 검색 카테고리 button (node-8)",
+      "scenarioId": "YANOLJA-CATEGORY-002",
+      "title": "검색 카테고리 button — node-8 상태 변화",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@category"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s2-cap-aria",
+          "type": "capture",
+          "name": "카테고리 button aria 사전",
+          "targetRef": {
+            "nodeId": "node-8"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.h-\\[100px\\].w-\\[98px\\]"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "catAriaBefore"
+          }
+        },
+        {
+          "stepId": "s2-cap-text",
+          "type": "capture",
+          "name": "카테고리 button text 사전",
+          "targetRef": {
+            "nodeId": "node-8"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.h-\\[100px\\].w-\\[98px\\]"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "catTextBefore"
+          }
+        },
+        {
+          "stepId": "s2-click",
+          "type": "click",
+          "name": "카테고리 클릭 — domChanged 필수",
+          "targetRef": {
+            "nodeId": "node-8"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.h-\\[100px\\].w-\\[98px\\]"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s2-expect-state",
+          "type": "expect",
+          "name": "상태 변화 — textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "storedTextKey": "catTextBefore",
+            "storedAriaKey": "catAriaBefore",
+            "targetRef": {
+              "nodeId": "node-8"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.h-\\[100px\\].w-\\[98px\\]"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-expect-aria-diff",
+          "type": "expect",
+          "name": "aria 변화 — toChangeFromStored",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "catAriaBefore",
+            "targetRef": {
+              "nodeId": "node-8"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.h-\\[100px\\].w-\\[98px\\]"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-expect-search-row",
+          "type": "expect",
+          "name": "검색 row 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-13"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "div.flex.w-full"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 3 ━━",
+      "_covers": "스텝: expect·capture(visible·screenshot) | 매처: toBeVisible·toHaveCountGreaterThan | 헤더 버튼 4종 (node-18/23/28/33)",
+      "scenarioId": "YANOLJA-HDRBTN-003",
+      "title": "헤더 우측 버튼 4종 가시 — node-18/23/28/33",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@header"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s3-expect-btn-count",
+          "type": "expect",
+          "name": "button.relative.no-underline 3개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 2,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.relative.no-underline"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-btn1",
+          "type": "expect",
+          "name": "node-18 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-18"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.relative.no-underline:nth-of-type(1)"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-expect-btn-last",
+          "type": "expect",
+          "name": "node-33 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-33"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.relative.no-underline:nth-of-type(4)"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s3-cap-shot",
+          "type": "capture",
+          "name": "헤더 버튼 영역 screenshot",
+          "targetRef": {
+            "nodeId": "node-23"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.relative.no-underline:nth-of-type(2)"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "hdrBtnShot"
+          }
+        },
+        {
+          "stepId": "s3-cap-visible",
+          "type": "capture",
+          "name": "node-28 visible 캡처",
+          "targetRef": {
+            "nodeId": "node-28"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.relative.no-underline:nth-of-type(3)"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "btn28Visible"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 4 ━━",
+      "_covers": "스텝: scrollToElement·click·expect·capture(text·innerText·textContent) | 매처: toBeVisible·toHaveText·toContainText | 추천 섹션 헤딩",
+      "scenarioId": "YANOLJA-RECOMMEND-004",
+      "title": "추천 호텔 섹션 헤딩 — node-686 / node-735",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@section"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s4-scrollTo-686",
+          "type": "scrollToElement",
+          "name": "5월 황금연휴 섹션 스크롤 (y=3234)",
+          "targetRef": {
+            "nodeId": "node-686"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "5월 황금연휴 가족여행 추천 호텔"
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-686",
+          "type": "expect",
+          "name": "황금연휴 헤딩 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-686"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "5월 황금연휴"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-686-text",
+          "type": "expect",
+          "name": "황금연휴 텍스트 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "5월 황금연휴 가족여행 추천 호텔",
+            "targetRef": {
+              "nodeId": "node-686"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "5월 황금연휴"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-expect-686-contain",
+          "type": "expect",
+          "name": "키워드 '가족여행' — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "가족여행",
+            "targetRef": {
+              "nodeId": "node-686"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "5월 황금연휴"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-cap-686-text",
+          "type": "capture",
+          "name": "황금연휴 text 캡처",
+          "targetRef": {
+            "nodeId": "node-686"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "5월 황금연휴"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "rec1Text"
+          }
+        },
+        {
+          "stepId": "s4-cap-686-inner",
+          "type": "capture",
+          "name": "innerText 캡처",
+          "targetRef": {
+            "nodeId": "node-686"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "5월 황금연휴"
+            }
+          },
+          "capture": {
+            "kind": "innerText",
+            "saveAs": "rec1Inner"
+          }
+        },
+        {
+          "stepId": "s4-cap-686-tc",
+          "type": "capture",
+          "name": "textContent 캡처",
+          "targetRef": {
+            "nodeId": "node-686"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "5월 황금연휴"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "rec1Tc"
+          }
+        },
+        {
+          "stepId": "s4-expect-735",
+          "type": "expect",
+          "name": "동남아 인기숙소 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "동남아",
+            "targetRef": {
+              "nodeId": "node-735"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "추천! 동남아 인기숙소"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s4-click-more",
+          "type": "click",
+          "name": "더보기 dropdown 클릭 (node-687) — domChangedOptional",
+          "targetRef": {
+            "nodeId": "node-687"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.inline-flex.items-center"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 5 ━━",
+      "_covers": "스텝: scroll·scrollToElement·waitFor·expect·capture(html) | 매처: toBeVisible·toHaveScrollYLessThanOrEqual·toHaveCountGreaterThan | 매우 긴 페이지 (y=8000+)",
+      "scenarioId": "YANOLJA-SCROLL-005",
+      "title": "긴 페이지 스크롤 — 푸터까지 (node-1392)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@scroll"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s5-scroll",
+          "type": "scroll",
+          "name": "2000px 스크롤",
+          "scroll": {
+            "direction": "down",
+            "by": 2000
+          }
+        },
+        {
+          "stepId": "s5-expect-scrollY",
+          "type": "expect",
+          "name": "scrollY 5000 이하 — toHaveScrollYLessThanOrEqual",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 5000
+          }
+        },
+        {
+          "stepId": "s5-scrollTo-footer",
+          "type": "scrollToElement",
+          "name": "푸터로 점프 (y=9127)",
+          "targetRef": {
+            "nodeId": "node-1392"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "콘텐츠산업 진흥법에 따른 표시"
+            }
+          }
+        },
+        {
+          "stepId": "s5-waitfor-footer",
+          "type": "waitFor",
+          "name": "푸터 button 가시 대기",
+          "targetRef": {
+            "nodeId": "node-1392"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "콘텐츠산업 진흥법"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s5-expect-footer-visible",
+          "type": "expect",
+          "name": "푸터 button 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-1392"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "콘텐츠산업 진흥법"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-expect-h2-count",
+          "type": "expect",
+          "name": "추천 섹션 h2 2개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 1,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2.text-colors-white.typography-headline-32-bold-line-clamp-2"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 6 ━━",
+      "_covers": "스텝: click·expect | 매처: toContainText·toBeVisible | 푸터 진흥법 표시 button",
+      "scenarioId": "YANOLJA-FOOTER-006",
+      "title": "푸터 '콘텐츠산업 진흥법에 따른 표시' button — node-1392",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@footer"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s6-scrollTo",
+          "type": "scrollToElement",
+          "name": "푸터 진흥법 button으로 스크롤",
+          "targetRef": {
+            "nodeId": "node-1392"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "콘텐츠산업 진흥법"
+            }
+          }
+        },
+        {
+          "stepId": "s6-expect-text",
+          "type": "expect",
+          "name": "텍스트 정확 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "콘텐츠산업 진흥법에 따른 표시",
+            "targetRef": {
+              "nodeId": "node-1392"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "콘텐츠산업 진흥법"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-expect-contain",
+          "type": "expect",
+          "name": "키워드 '진흥법' — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "진흥법",
+            "targetRef": {
+              "nodeId": "node-1392"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "콘텐츠산업 진흥법"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-expect-visible",
+          "type": "expect",
+          "name": "button 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-1392"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "콘텐츠산업 진흥법"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-click",
+          "type": "click",
+          "name": "button 클릭 — domChangedOptional",
+          "targetRef": {
+            "nodeId": "node-1392"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "콘텐츠산업 진흥법"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 7 ━━",
+      "_covers": "스텝: select·check·uncheck·expect | 매처: toHaveAttribute | 가상 날짜/인원 picker",
+      "_virtual": "야놀자 체크인/체크아웃 캘린더 / 인원수 picker가 분석에서 dropdown button으로만 잡힘 (텍스트 없음). select/check/uncheck 학습 신호 가상화.",
+      "scenarioId": "YANOLJA-PICKER-007",
+      "title": "가상 날짜/인원 picker — select·check·uncheck (@virtual)",
+      "priority": "P2",
+      "tags": [
+        "@virtual",
+        "@form_coverage"
+      ],
+      "data": {
+        "checkin": "2026-05-01",
+        "guests": "2-adults"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s7-select-date",
+          "type": "select",
+          "name": "체크인 날짜 select",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "select[name='checkin']"
+            }
+          },
+          "input": {
+            "value": "${data.checkin}"
+          }
+        },
+        {
+          "stepId": "s7-select-guests",
+          "type": "select",
+          "name": "인원수 select",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "select[name='guests']"
+            }
+          },
+          "input": {
+            "value": "${data.guests}"
+          }
+        },
+        {
+          "stepId": "s7-check-pet",
+          "type": "check",
+          "name": "반려동물 동반 체크",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='pet']"
+            }
+          }
+        },
+        {
+          "stepId": "s7-expect-checked",
+          "type": "expect",
+          "name": "checked — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "checked",
+            "value": "true",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input[name='pet']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-uncheck-pet",
+          "type": "uncheck",
+          "name": "체크 해제",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='pet']"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 8 ━━",
+      "_covers": "스텝: click·waitFor·expect·capture(url) | 매처: toHaveURL·toContainURL·toSatisfyAny | 시그널: urlChanged·navigationComplete | nextCandidates 활용 (호텔 sub-home)",
+      "_virtual": "/sub-home/hotel?verticalCategory=LOCAL_ACCOMMODATION&verticalSubCategory=HOTEL navigation 가상화.",
+      "scenarioId": "YANOLJA-HOTELHOME-008",
+      "title": "호텔 sub-home 진입 — /sub-home/hotel (@virtual)",
+      "priority": "P2",
+      "tags": [
+        "@virtual",
+        "@navigation"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s8-click-hotel",
+          "type": "click",
+          "name": "호텔 카테고리 클릭",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "호텔"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s8-waitfor",
+          "type": "waitFor",
+          "name": "페이지 로드",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 6000
+        },
+        {
+          "stepId": "s8-expect-url",
+          "type": "expect",
+          "name": "URL hotel sub-home — toHaveURL (정규식 허용)",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "https://nol.yanolja.com/sub-home/hotel"
+          }
+        },
+        {
+          "stepId": "s8-expect-contain",
+          "type": "expect",
+          "name": "URL에 hotel 포함 — toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "/sub-home/hotel"
+          }
+        },
+        {
+          "stepId": "s8-expect-any",
+          "type": "expect",
+          "name": "hotel 또는 sub-home 중 하나 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "urlContains",
+                "value": "hotel"
+              },
+              {
+                "type": "urlContains",
+                "value": "sub-home"
+              }
+            ]
+          }
+        },
+        {
+          "stepId": "s8-cap-url",
+          "type": "capture",
+          "name": "URL 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "hotelUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 9 ━━",
+      "_covers": "스텝: expect | 매처: toBeHidden·toSatisfyAny | 네거티브",
+      "scenarioId": "YANOLJA-NEGATIVE-009",
+      "title": "네거티브 — 결제 폼 부재 + 핵심 카피 노출 보장",
+      "priority": "P2",
+      "tags": [
+        "@negative",
+        "@safety"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s9-expect-no-pay",
+          "type": "expect",
+          "name": "결제 폼 부재 (메인 페이지) — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "form[action*='payment']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-no-iframe",
+          "type": "expect",
+          "name": "외부 광고 iframe 부재 — toBeHidden",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "iframe[src*='ads.']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-expect-key",
+          "type": "expect",
+          "name": "추천 호텔 키워드 노출 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "textVisible",
+                "value": "추천"
+              },
+              {
+                "type": "textVisible",
+                "value": "황금연휴"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━ SCENARIO 10 ━━",
+      "_covers": "스텝: scrollToElement·click·capture(textContent) | 매처: toBeVisible·toContainText | 푸터 영역 button (node-1340) — 추가 인터랙션",
+      "scenarioId": "YANOLJA-FBTN-010",
+      "title": "푸터 button — node-1340",
+      "priority": "P3",
+      "tags": [
+        "@regression",
+        "@footer"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s10-scrollTo",
+          "type": "scrollToElement",
+          "name": "푸터 button 스크롤",
+          "targetRef": {
+            "nodeId": "node-1340"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.flex.h-full"
+            }
+          }
+        },
+        {
+          "stepId": "s10-expect-visible",
+          "type": "expect",
+          "name": "푸터 button 가시 — toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-1340"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.flex.h-full"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s10-cap-tc",
+          "type": "capture",
+          "name": "푸터 textContent",
+          "targetRef": {
+            "nodeId": "node-1340"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.flex.h-full"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "footerBtnTc"
+          }
+        },
+        {
+          "stepId": "s10-expect-tc",
+          "type": "expect",
+          "name": "푸터에 NOL 또는 야놀자 키워드 — toContainText (locatorFallback)",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "NOL",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "footer"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2964 @@
+{
+  "_comment": "DemoMart 홈(https://www.example-mart-b.com/) 기반 QA 종합 스위트 — 계약 전체 커버(S1~S6) + 기능/네거티브/섹션/SEO/접근성/성능까지 확장(S7~S19). 분석 결과 jobId JOB-ANON-ECOM-B 의 nodeId 매핑을 그대로 사용합니다.",
+  "suiteId": "MART-COMPREHENSIVE-QA-SUITE-001",
+  "title": "DemoMart 홈 종합 QA 스위트 (계약 전체 커버 + 기능 확장 19 시나리오)",
+  "description": "계약 v2.0 (S1~S6) + 헤더 전수 검증 · 4개 상품 섹션 캐러셀 · 네거티브 · 최상단 버튼 · SEO · 접근성 · 성능 SLA · 기타 인터랙션 (S7~S19) 총 19개 시나리오, 약 150+ 스텝으로 구성된 종합 회귀 스위트",
+  "analysisContext": {
+    "analysisJobId": "JOB-ANON-ECOM-B",
+    "finalUrl": "https://www.example-mart-b.com/",
+    "pageTitle": "DemoMart"
+  },
+  "environment": {
+    "baseURL": "https://www.example-mart-b.com",
+    "locale": "ko-KR",
+    "timezoneId": "Asia/Seoul",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false,
+      "maxStepRetries": 1,
+      "timeoutMs": 15000,
+      "expectTimeoutMs": 5000,
+      "captureOnFailure": true,
+      "captureOnSuccess": false
+    },
+    "reporting": {
+      "attachStepInputs": true,
+      "attachResolvedTargets": true,
+      "saveTrace": true,
+      "saveVideoOnFailure": true,
+      "saveScreenshotOnFailure": true
+    },
+    "safety": {
+      "_note": "DemoMart 검색 결과 페이지는 search.example-mart-b.com 서브도메인으로 이동하므로 allowExternalNavigation=true 필수. 그 외 파괴적 액션/파일 업로드/민감 인증은 차단 유지.",
+      "allowExternalNavigation": true,
+      "allowFileUpload": false,
+      "allowDestructiveAction": false,
+      "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 1 ━━",
+      "_covers": "스텝: goto·fill·press·capture(value·url)·expect | 매처: toHaveURL·toSatisfyAny | 시그널: elementVisible·urlChanged·networkRequest | 변수: data.*·captured.*",
+      "scenarioId": "MART-SEARCH-001",
+      "title": "검색 기능 종합 — fill · press · toHaveURL · toSatisfyAny (node-14 검색창)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@search"
+      ],
+      "data": {
+        "keyword": "노트북"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/",
+          "timeoutMs": 15000
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1-fill-search",
+          "type": "fill",
+          "name": "검색창에 키워드 입력 (data.keyword, analysisRef 해석, elementVisible 시그널)",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "strict": false,
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.search_text.search_text_ad"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.keyword}"
+          },
+          "expectedSignals": [
+            {
+              "type": "elementVisible",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s1-capture-value",
+          "type": "capture",
+          "name": "입력된 값 캡처 — capture kind: value (captured.inputValue 에 저장)",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.search_text.search_text_ad"
+            }
+          },
+          "capture": {
+            "kind": "value",
+            "saveAs": "inputValue"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s1-fill-from-captured",
+          "type": "fill",
+          "name": "캡처된 값으로 재입력 — captured.* 네임스페이스 사용",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.search_text.search_text_ad"
+            }
+          },
+          "input": {
+            "valueTemplate": "${captured.inputValue}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s1-press-enter",
+          "type": "press",
+          "name": "Enter 키로 검색 실행 — targetRef로 포커스 (urlChanged 필수 · networkRequest 옵션)",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.search_text.search_text_ad"
+            }
+          },
+          "key": "Enter",
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            },
+            {
+              "type": "networkRequest",
+              "required": false,
+              "urlContains": "search"
+            }
+          ],
+          "timeoutMs": 10000
+        },
+        {
+          "stepId": "s1-expect-url",
+          "type": "expect",
+          "name": "검색 결과 URL에 search 포함 — matcher: toHaveURL",
+          "assertion": {
+            "matcher": "toHaveURL",
+            "value": "search"
+          },
+          "timeoutMs": 7000
+        },
+        {
+          "stepId": "s1-expect-any",
+          "type": "expect",
+          "name": "URL 포함 또는 키워드 노출 중 하나 충족 — matcher: toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "urlContains",
+                "value": "search"
+              },
+              {
+                "type": "textVisible",
+                "value": "노트북"
+              }
+            ]
+          }
+        },
+        {
+          "stepId": "s1-capture-url",
+          "type": "capture",
+          "name": "검색 결과 URL 캡처 — capture kind: url (페이지 수준, html fallback)",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "searchResultUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 2 ━━",
+      "_covers": "스텝: waitFor·click·capture(text·innerText·textContent·visible)·expect | 매처: toBeVisible·toHaveText·toContainText·toHaveCountGreaterThan·toContainURL | 시그널: domChanged·urlChanged·urlChangedOptional",
+      "scenarioId": "MART-NAV-002",
+      "title": "헤더 네비게이션 및 h2 heading 검증 — waitFor · click · 다중 매처 (node-172, node-43)",
+      "priority": "P0",
+      "tags": [
+        "@smoke",
+        "@navigation"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s2-waitfor-heading",
+          "type": "waitFor",
+          "name": "'오늘의 브랜드' h2 렌더링 대기 — waitFor kind: visible, domChanged 옵션 시그널",
+          "targetRef": {
+            "nodeId": "node-172"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "오늘의 브랜드"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": false
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s2-expect-visible",
+          "type": "expect",
+          "name": "heading 가시성 확인 — matcher: toBeVisible",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-172"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "오늘의 브랜드"
+              }
+            }
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s2-expect-have-text",
+          "type": "expect",
+          "name": "heading 텍스트 정확히 일치 — matcher: toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "오늘의 브랜드",
+            "targetRef": {
+              "nodeId": "node-172"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "오늘의 브랜드"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-expect-contain-text",
+          "type": "expect",
+          "name": "heading 텍스트 부분 포함 — matcher: toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "오늘의",
+            "targetRef": {
+              "nodeId": "node-172"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "오늘의 브랜드"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-expect-count",
+          "type": "expect",
+          "name": "페이지 내 h2 요소가 2개 이상 — matcher: toHaveCountGreaterThan (locatorFallback-only)",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 1,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2.c-headline__title"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s2-capture-text",
+          "type": "capture",
+          "name": "heading 텍스트 캡처 — capture kind: text",
+          "targetRef": {
+            "nodeId": "node-172"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "오늘의 브랜드"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "h2Text"
+          }
+        },
+        {
+          "stepId": "s2-capture-innertext",
+          "type": "capture",
+          "name": "heading innerText 캡처 — capture kind: innerText",
+          "targetRef": {
+            "nodeId": "node-172"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "오늘의 브랜드"
+            }
+          },
+          "capture": {
+            "kind": "innerText",
+            "saveAs": "h2InnerText"
+          }
+        },
+        {
+          "stepId": "s2-capture-textcontent",
+          "type": "capture",
+          "name": "heading textContent 캡처 — capture kind: textContent",
+          "targetRef": {
+            "nodeId": "node-172"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "오늘의 브랜드"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "h2TextContent"
+          }
+        },
+        {
+          "stepId": "s2-capture-visible",
+          "type": "capture",
+          "name": "heading 가시성 boolean 캡처 — capture kind: visible",
+          "targetRef": {
+            "nodeId": "node-172"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "오늘의 브랜드"
+            }
+          },
+          "capture": {
+            "kind": "visible",
+            "saveAs": "h2Visible"
+          }
+        },
+        {
+          "stepId": "s2-click-best",
+          "type": "click",
+          "name": "'베스트' 메뉴 클릭 — analysisRef, urlChanged 필수 · urlChangedOptional 옵션",
+          "targetRef": {
+            "nodeId": "node-43"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "베스트"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "urlChanged",
+              "required": true
+            },
+            {
+              "type": "urlChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s2-expect-best-url",
+          "type": "expect",
+          "name": "베스트 페이지 URL 포함 확인 — matcher: toContainURL",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "best"
+          },
+          "timeoutMs": 7000
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 3 ━━",
+      "_covers": "스텝: capture(aria·screenshot)·click·expect | 매처: textOrAriaStateChanged·toChangeFromStored | 시그널: domChanged·domChangedOptional",
+      "scenarioId": "MART-PROMO-003",
+      "title": "프로모션 슬라이더 상태 변화 — aria 캡처 · textOrAriaStateChanged · toChangeFromStored (node-156, node-159)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@slider"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s3-capture-aria-before",
+          "type": "capture",
+          "name": "'다음 프로모션' 버튼 aria 상태 사전 캡처 — capture kind: aria",
+          "targetRef": {
+            "nodeId": "node-156"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.c-pagination-billboard__next"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "promoAriaState"
+          }
+        },
+        {
+          "stepId": "s3-capture-text-before",
+          "type": "capture",
+          "name": "'자동슬라이드 멈춤' 버튼 텍스트 사전 캡처 — toChangeFromStored에서 storedKey로 사용",
+          "targetRef": {
+            "nodeId": "node-159"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.c-pagination-controll__stop"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "stopBtnText"
+          }
+        },
+        {
+          "stepId": "s3-click-next-promo",
+          "type": "click",
+          "name": "'다음 프로모션' 클릭 — 엔진의 pre-click aria/text 자동 스냅샷 + domChanged 필수",
+          "targetRef": {
+            "nodeId": "node-156"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.c-pagination-billboard__next"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            },
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s3-expect-aria-changed",
+          "type": "expect",
+          "name": "클릭 후 버튼 text/aria 상태가 pre-click 스냅샷과 달라짐 — matcher: textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "targetRef": {
+              "nodeId": "node-156"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.c-pagination-billboard__next"
+              }
+            }
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s3-click-stop-slide",
+          "type": "click",
+          "name": "'자동슬라이드 멈춤' 버튼 클릭",
+          "targetRef": {
+            "nodeId": "node-159"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.c-pagination-controll__stop"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s3-expect-text-changed",
+          "type": "expect",
+          "name": "멈춤 버튼 텍스트가 사전 캡처 stopBtnText 와 다른지 확인 — matcher: toChangeFromStored",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "stopBtnText",
+            "targetRef": {
+              "nodeId": "node-159"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.c-pagination-controll__stop"
+              }
+            }
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s3-capture-screenshot",
+          "type": "capture",
+          "name": "프로모션 버튼 영역 스크린샷 — capture kind: screenshot",
+          "targetRef": {
+            "nodeId": "node-156"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.c-pagination-billboard__next"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "promoScreenshot"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 4 ━━",
+      "_covers": "스텝: scroll·scrollToElement·capture(scrollY·screenshot) | 매처: toHaveScrollYLessThanOrEqual | 시그널: scrollChanged",
+      "scenarioId": "MART-SCROLL-004",
+      "title": "스크롤 종합 — scroll · scrollToElement · scrollY 캡처 · toHaveScrollYLessThanOrEqual (node-424 타임딜)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@scroll"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s4-scroll-down",
+          "type": "scroll",
+          "name": "페이지 아래로 2000px 스크롤 — scrollChanged 옵션 시그널",
+          "scroll": {
+            "direction": "down",
+            "pixels": 2000
+          },
+          "expectedSignals": [
+            {
+              "type": "scrollChanged",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s4-expect-scrolly",
+          "type": "expect",
+          "name": "스크롤 위치가 상한 이하 — matcher: toHaveScrollYLessThanOrEqual",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 10000
+          }
+        },
+        {
+          "stepId": "s4-capture-scrolly",
+          "type": "capture",
+          "name": "현재 scrollY 위치 캡처 — capture kind: scrollY (페이지 수준)",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "scrollY",
+            "saveAs": "scrollPosition"
+          }
+        },
+        {
+          "stepId": "s4-scroll-to-timedeal",
+          "type": "scrollToElement",
+          "name": "'타임딜' 섹션 heading으로 스크롤 이동 — scrollChanged 옵션",
+          "targetRef": {
+            "nodeId": "node-424"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "타임딜"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "scrollChanged",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s4-capture-screenshot-element",
+          "type": "capture",
+          "name": "스크롤 후 '타임딜' heading 스크린샷 — capture kind: screenshot (요소 기준)",
+          "targetRef": {
+            "nodeId": "node-424"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "타임딜"
+            }
+          },
+          "capture": {
+            "kind": "screenshot",
+            "saveAs": "timedealScreenshot"
+          }
+        },
+        {
+          "stepId": "s4-scroll-up",
+          "type": "scroll",
+          "name": "페이지 위로 5000px 스크롤",
+          "scroll": {
+            "direction": "up",
+            "pixels": 5000
+          },
+          "expectedSignals": [
+            {
+              "type": "scrollChanged",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s4-expect-scrolly-top",
+          "type": "expect",
+          "name": "최상단 근처 위치 확인 — toHaveScrollYLessThanOrEqual 300",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 300
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 5 ━━",
+      "_covers": "스텝: capture(attribute·value)·fill·press(keyboard-only)·expect | 매처: toHaveAttribute·toHaveValue·toBeHidden | locatorFallback-only 해석",
+      "scenarioId": "MART-ELEM-005",
+      "title": "검색 input 속성/값 검증 — toHaveAttribute · toHaveValue · toBeHidden · press(keyboard-only)",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@element"
+      ],
+      "data": {
+        "keyword": "운동화"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s5-capture-attribute",
+          "type": "capture",
+          "name": "검색 input의 class 속성 캡처 — capture kind: attribute (attributeName 필수)",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.search_text.search_text_ad"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "class",
+            "saveAs": "inputClassAttr"
+          }
+        },
+        {
+          "stepId": "s5-expect-attribute",
+          "type": "expect",
+          "name": "검색 input의 class 속성에 search_text 포함 — matcher: toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "class",
+            "value": "search_text",
+            "targetRef": {
+              "nodeId": "node-14"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input.search_text.search_text_ad"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-fill-keyword",
+          "type": "fill",
+          "name": "검색창에 data.keyword 입력",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.search_text.search_text_ad"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.keyword}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s5-expect-value",
+          "type": "expect",
+          "name": "입력된 input value가 '운동화'인지 확인 — matcher: toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "운동화",
+            "targetRef": {
+              "nodeId": "node-14"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input.search_text.search_text_ad"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s5-press-escape",
+          "type": "press",
+          "name": "Escape 키 전역 입력 — targetRef 없이 page.keyboard.press",
+          "key": "Escape"
+        },
+        {
+          "stepId": "s5-expect-hidden",
+          "type": "expect",
+          "name": "검색 자동완성 레이어가 닫혔는지 확인 — matcher: toBeHidden (locatorFallback-only 해석)",
+          "assertion": {
+            "matcher": "toBeHidden",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": ".c_autocomplete, .suggest_layer, .search_history"
+              }
+            }
+          },
+          "timeoutMs": 3000
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 6 ━━",
+      "_covers": "스텝: select·check·uncheck·fill(credential.*) | 매처: toHaveValue | 시그널: domChanged | 변수: credential.*·data.*  (가상 폼 — DemoMart 홈에는 select/checkbox 요소가 없으므로 계약 커버 목적의 형식상 시나리오)",
+      "_warning": "이 시나리오는 DemoMart 공개 홈에는 존재하지 않는 폼 요소를 대상으로 합니다. 별도 실행 시에만 포함시키기 위해 @virtual 태그로 구분하며, allowSensitiveAuthAction=false 이므로 실제 로그인 submit은 수행하지 않습니다. POST /qa/run 호출 시 scenarioIds 에 이 ID가 포함되지 않으면 자동 실행되지 않도록 필터링할 것을 권장합니다.",
+      "scenarioId": "MART-FORM-006",
+      "title": "폼 인터랙션 (가상) — select · check · uncheck · credential.* 네임스페이스",
+      "priority": "P3",
+      "tags": [
+        "@virtual",
+        "@form",
+        "@skip-by-default"
+      ],
+      "data": {
+        "sortOption": "price_asc",
+        "rememberMe": "on"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "가상 로그인 페이지 진입",
+          "url": "/login"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s6-fill-id",
+          "type": "fill",
+          "name": "아이디 입력 — credential.username 네임스페이스 (리포트에 기록되지 않음)",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='mem_id']"
+            }
+          },
+          "input": {
+            "valueTemplate": "${credential.username}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s6-fill-pw",
+          "type": "fill",
+          "name": "비밀번호 입력 — credential.password 네임스페이스 (리포트에 기록되지 않음)",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[name='mem_pwd']"
+            }
+          },
+          "input": {
+            "valueTemplate": "${credential.password}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s6-select-sort",
+          "type": "select",
+          "name": "정렬 옵션 선택 — data.sortOption, domChanged 옵션 시그널",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "select.sort-option"
+            }
+          },
+          "input": {
+            "value": "${data.sortOption}"
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s6-expect-select-value",
+          "type": "expect",
+          "name": "선택된 옵션 값 확인 — matcher: toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "price_asc",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "select.sort-option"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s6-check-remember",
+          "type": "check",
+          "name": "로그인 유지 체크박스 체크 — domChanged 옵션 시그널",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[type='checkbox'][name='rememberMe']"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": false
+            }
+          ],
+          "timeoutMs": 3000
+        },
+        {
+          "stepId": "s6-uncheck-remember",
+          "type": "uncheck",
+          "name": "로그인 유지 체크박스 해제",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input[type='checkbox'][name='rememberMe']"
+            }
+          },
+          "timeoutMs": 3000
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 7 ━━",
+      "_covers": "헤더 네비게이션 링크 10개의 href 캡처 + 가시성 전수 검증 — toBeVisible · capture(attribute) 반복 패턴",
+      "scenarioId": "MART-HEADER-HREF-007",
+      "title": "헤더 네비게이션 링크 href 전수 검증 (10개 링크)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@header",
+        "@coverage"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s7-capture-href-my11st",
+          "type": "capture",
+          "name": "'나의 DemoMart' href 캡처 (node-27 → buy.example-mart-b.com/my11st)",
+          "targetRef": {
+            "nodeId": "node-27"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "나의 DemoMart"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "href",
+            "saveAs": "href_my11st"
+          }
+        },
+        {
+          "stepId": "s7-visible-my11st",
+          "type": "expect",
+          "name": "'나의 DemoMart' 가시성 확인",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-27"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "나의 DemoMart"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-capture-href-order",
+          "type": "capture",
+          "name": "'주문' href 캡처 (node-29)",
+          "targetRef": {
+            "nodeId": "node-29"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "주문"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "href",
+            "saveAs": "href_order"
+          }
+        },
+        {
+          "stepId": "s7-visible-order",
+          "type": "expect",
+          "name": "'주문' 가시성 확인",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-29"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "주문"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-capture-href-cart",
+          "type": "capture",
+          "name": "'장바구니' href 캡처 (node-31)",
+          "targetRef": {
+            "nodeId": "node-31"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "장바구니"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "href",
+            "saveAs": "href_cart"
+          }
+        },
+        {
+          "stepId": "s7-visible-cart",
+          "type": "expect",
+          "name": "'장바구니' 가시성 확인",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-31"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "장바구니"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-capture-href-shockdeal",
+          "type": "capture",
+          "name": "'쇼킹딜' href 캡처 (node-45 → deal.example-mart-b.com)",
+          "targetRef": {
+            "nodeId": "node-45"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "쇼킹딜"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "href",
+            "saveAs": "href_shockdeal"
+          }
+        },
+        {
+          "stepId": "s7-capture-href-martplus",
+          "type": "capture",
+          "name": "'마트플러스(헤더)' href 캡처 (node-47)",
+          "targetRef": {
+            "nodeId": "node-47"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "마트플러스"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "href",
+            "saveAs": "href_martplus"
+          }
+        },
+        {
+          "stepId": "s7-capture-href-coupon",
+          "type": "capture",
+          "name": "'쿠폰/기획전' href 캡처 (node-52)",
+          "targetRef": {
+            "nodeId": "node-52"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "쿠폰/기획전"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "href",
+            "saveAs": "href_coupon"
+          }
+        },
+        {
+          "stepId": "s7-capture-href-9900",
+          "type": "capture",
+          "name": "'9900원샵' href 캡처 (node-54)",
+          "targetRef": {
+            "nodeId": "node-54"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "9900원샵"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "href",
+            "saveAs": "href_9900"
+          }
+        },
+        {
+          "stepId": "s7-capture-href-republic",
+          "type": "capture",
+          "name": "'리퍼블리' href 캡처 (node-56)",
+          "targetRef": {
+            "nodeId": "node-56"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "리퍼블리"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "href",
+            "saveAs": "href_republic"
+          }
+        },
+        {
+          "stepId": "s7-capture-href-tshop",
+          "type": "capture",
+          "name": "'T공식대리점' href 캡처 (node-58)",
+          "targetRef": {
+            "nodeId": "node-58"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "T공식대리점"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "href",
+            "saveAs": "href_tshop"
+          }
+        },
+        {
+          "stepId": "s7-capture-href-amazon",
+          "type": "capture",
+          "name": "'아마존' href 캡처 (node-61)",
+          "targetRef": {
+            "nodeId": "node-61"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "아마존"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "href",
+            "saveAs": "href_amazon"
+          }
+        },
+        {
+          "stepId": "s7-visible-amazon",
+          "type": "expect",
+          "name": "'아마존' 링크 가시성",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-61"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "아마존"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s7-capture-href-register",
+          "type": "capture",
+          "name": "'회원가입' href 캡처 (node-65)",
+          "targetRef": {
+            "nodeId": "node-65"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "회원가입"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "href",
+            "saveAs": "href_register"
+          }
+        },
+        {
+          "stepId": "s7-expect-login-href-javascript",
+          "type": "expect",
+          "name": "'로그인' href가 'javascript:void(0)' 인지 (SPA 방식) — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "href",
+            "value": "javascript:void(0)",
+            "targetRef": {
+              "nodeId": "node-64"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "로그인"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 8 ━━",
+      "_covers": "'시선집중' 섹션 캐러셀 — scrollToElement + heading 검증 + 이전/다음 버튼 상태 변화",
+      "scenarioId": "MART-SEC-SIEON-008",
+      "title": "'시선집중' 섹션 heading + 캐러셀 검증 (node-249, node-417/418)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@carousel",
+        "@section"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s8-scroll-to-sieon",
+          "type": "scrollToElement",
+          "name": "'시선집중' heading으로 스크롤",
+          "targetRef": {
+            "nodeId": "node-249"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "시선집중"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "scrollChanged",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s8-waitfor-heading",
+          "type": "waitFor",
+          "name": "heading 렌더링 대기",
+          "targetRef": {
+            "nodeId": "node-249"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "시선집중"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s8-expect-text",
+          "type": "expect",
+          "name": "heading 텍스트 확인 — toHaveText",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "시선집중",
+            "targetRef": {
+              "nodeId": "node-249"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "시선집중"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-capture-aria-next",
+          "type": "capture",
+          "name": "'다음' 버튼 aria 사전 캡처",
+          "targetRef": {
+            "nodeId": "node-418"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "다음"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "sieonNextAria"
+          }
+        },
+        {
+          "stepId": "s8-click-next",
+          "type": "click",
+          "name": "'다음' 버튼 클릭 → 캐러셀 전환 (domChanged 필수)",
+          "targetRef": {
+            "nodeId": "node-418"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "다음"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s8-expect-state-changed",
+          "type": "expect",
+          "name": "클릭 후 버튼 상태 변화 — textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "targetRef": {
+              "nodeId": "node-418"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "다음"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s8-click-prev",
+          "type": "click",
+          "name": "'이전' 버튼 클릭 (원래 상태 복귀)",
+          "targetRef": {
+            "nodeId": "node-417"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "이전"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 9 ━━",
+      "_covers": "'타임딜' 섹션 캐러셀 — node-424, node-489/490",
+      "scenarioId": "MART-SEC-TIMEDEAL-009",
+      "title": "'타임딜' 섹션 heading + 캐러셀 검증",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@carousel",
+        "@section"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s9-scroll-to-timedeal",
+          "type": "scrollToElement",
+          "name": "'타임딜' heading으로 스크롤",
+          "targetRef": {
+            "nodeId": "node-424"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "타임딜"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "scrollChanged",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s9-expect-visible",
+          "type": "expect",
+          "name": "heading 가시성",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-424"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "타임딜"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-capture-text",
+          "type": "capture",
+          "name": "heading 텍스트 캡처",
+          "targetRef": {
+            "nodeId": "node-424"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "타임딜"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "timedealHeading"
+          }
+        },
+        {
+          "stepId": "s9-click-next",
+          "type": "click",
+          "name": "'다음' 버튼 클릭 → 타임딜 상품 캐러셀 전환",
+          "targetRef": {
+            "nodeId": "node-490"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "다음"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s9-expect-state-changed",
+          "type": "expect",
+          "name": "다음 버튼 상태 변화 확인",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "targetRef": {
+              "nodeId": "node-490"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "다음"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s9-click-prev",
+          "type": "click",
+          "name": "'이전' 버튼 클릭",
+          "targetRef": {
+            "nodeId": "node-489"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "이전"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 10 ━━",
+      "_covers": "'긴급공수' 섹션 캐러셀 — node-505, node-675/676",
+      "scenarioId": "MART-SEC-URGENT-010",
+      "title": "'긴급공수' 섹션 heading + 캐러셀 검증",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@carousel",
+        "@section"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s10-scroll-to-urgent",
+          "type": "scrollToElement",
+          "name": "'긴급공수' heading으로 스크롤",
+          "targetRef": {
+            "nodeId": "node-505"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "긴급공수"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "scrollChanged",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s10-expect-contain-text",
+          "type": "expect",
+          "name": "heading 텍스트 부분 포함 — toContainText",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "긴급",
+            "targetRef": {
+              "nodeId": "node-505"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "긴급공수"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s10-click-next",
+          "type": "click",
+          "name": "'다음' 버튼 클릭",
+          "targetRef": {
+            "nodeId": "node-676"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "다음"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s10-click-prev",
+          "type": "click",
+          "name": "'이전' 버튼 클릭",
+          "targetRef": {
+            "nodeId": "node-675"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "이전"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 11 ━━",
+      "_covers": "'마트플러스' 섹션 캐러셀 — node-682, node-854/855",
+      "scenarioId": "MART-SEC-MART-011",
+      "title": "'마트플러스' 섹션 heading + 캐러셀 검증",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@carousel",
+        "@section"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s11-scroll-to-mart",
+          "type": "scrollToElement",
+          "name": "'마트플러스' heading으로 스크롤",
+          "targetRef": {
+            "nodeId": "node-682"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "마트플러스"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "scrollChanged",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s11-expect-text",
+          "type": "expect",
+          "name": "heading 텍스트 확인",
+          "assertion": {
+            "matcher": "toHaveText",
+            "value": "마트플러스",
+            "targetRef": {
+              "nodeId": "node-682"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "마트플러스"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s11-click-next",
+          "type": "click",
+          "name": "'다음' 버튼 클릭",
+          "targetRef": {
+            "nodeId": "node-855"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "다음"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s11-expect-state-changed",
+          "type": "expect",
+          "name": "클릭 후 상태 변화",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "targetRef": {
+              "nodeId": "node-855"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "다음"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s11-click-prev",
+          "type": "click",
+          "name": "'이전' 버튼 클릭",
+          "targetRef": {
+            "nodeId": "node-854"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "이전"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 12 ━━",
+      "_covers": "네거티브 — 빈 검색어 Enter 시 URL이 바뀌지 않는지 (또는 홈에 머무는지) 확인",
+      "scenarioId": "MART-NEG-EMPTY-012",
+      "title": "네거티브: 빈 검색어 Enter — 검색 실행 차단/무반응 확인",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@negative",
+        "@search"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s12-capture-url-before",
+          "type": "capture",
+          "name": "사전 URL 캡처 — url kind (페이지 수준)",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "urlBeforeEmpty"
+          }
+        },
+        {
+          "stepId": "s12-click-search",
+          "type": "click",
+          "name": "검색창 포커스",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.search_text.search_text_ad"
+            }
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s12-fill-empty",
+          "type": "fill",
+          "name": "빈 문자열 입력",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.search_text.search_text_ad"
+            }
+          },
+          "input": {
+            "valueTemplate": ""
+          },
+          "timeoutMs": 3000
+        },
+        {
+          "stepId": "s12-expect-value-empty",
+          "type": "expect",
+          "name": "input value가 비어있음 확인",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "",
+            "targetRef": {
+              "nodeId": "node-14"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input.search_text.search_text_ad"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s12-press-enter",
+          "type": "press",
+          "name": "Enter 입력 — urlChangedOptional (변경되지 않을 수도 있음)",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.search_text.search_text_ad"
+            }
+          },
+          "key": "Enter",
+          "expectedSignals": [
+            {
+              "type": "urlChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s12-expect-stay-or-search",
+          "type": "expect",
+          "name": "홈에 머물거나(정상 차단) search로 이동(서버 측 처리) 중 하나 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "urlContains",
+                "value": "example-mart-b.com/"
+              },
+              {
+                "type": "urlContains",
+                "value": "search"
+              }
+            ]
+          }
+        },
+        {
+          "stepId": "s12-expect-heading-still-visible",
+          "type": "expect",
+          "name": "빈 검색 실패 후에도 h2 heading 최소 1개 존재 — 페이지 살아있음 확인",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 0,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 13 ━━",
+      "_covers": "네거티브 — 특수문자 검색어로 페이지 crash 없이 정상 처리되는지 확인",
+      "scenarioId": "MART-NEG-SPECIAL-013",
+      "title": "네거티브: 특수문자 검색어로 검색 실행 — 페이지 안정성 확인",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@negative",
+        "@search"
+      ],
+      "data": {
+        "specialKeyword": "!@#$%^&*()"
+      },
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s13-fill-special",
+          "type": "fill",
+          "name": "특수문자 검색어 입력 — ${data.specialKeyword}",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.search_text.search_text_ad"
+            }
+          },
+          "input": {
+            "valueTemplate": "${data.specialKeyword}"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s13-expect-value",
+          "type": "expect",
+          "name": "입력값 보존 확인 — toHaveValue",
+          "assertion": {
+            "matcher": "toHaveValue",
+            "value": "!@#$%^&*()",
+            "targetRef": {
+              "nodeId": "node-14"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "input.search_text.search_text_ad"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s13-press-enter",
+          "type": "press",
+          "name": "Enter 입력",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.search_text.search_text_ad"
+            }
+          },
+          "key": "Enter",
+          "expectedSignals": [
+            {
+              "type": "urlChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 10000
+        },
+        {
+          "stepId": "s13-expect-no-crash",
+          "type": "expect",
+          "name": "페이지가 정상 렌더링됨 — body 존재 확인",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "body"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s13-expect-url-safe",
+          "type": "expect",
+          "name": "URL이 DemoMart 도메인 내에 있음 — toSatisfyAny",
+          "assertion": {
+            "matcher": "toSatisfyAny",
+            "value": [
+              {
+                "type": "urlContains",
+                "value": "example-mart-b.com"
+              }
+            ]
+          }
+        },
+        {
+          "stepId": "s13-capture-url-after",
+          "type": "capture",
+          "name": "검색 결과 URL 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "url",
+            "saveAs": "specialSearchUrl"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 14 ━━",
+      "_covers": "'최상단으로 이동' 버튼(node-891) 동작 — scrollY 변화 검증",
+      "scenarioId": "MART-TOPBTN-014",
+      "title": "'최상단으로 이동' 버튼 동작 확인 — 스크롤 상태 전환",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@scroll"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s14-scroll-down-far",
+          "type": "scroll",
+          "name": "페이지 3000px 아래로 스크롤 (버튼 표시 트리거)",
+          "scroll": {
+            "direction": "down",
+            "pixels": 3000
+          },
+          "expectedSignals": [
+            {
+              "type": "scrollChanged",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s14-capture-scrolly-before",
+          "type": "capture",
+          "name": "클릭 전 scrollY 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "scrollY",
+            "saveAs": "scrollYBefore"
+          }
+        },
+        {
+          "stepId": "s14-waitfor-topbtn",
+          "type": "waitFor",
+          "name": "'최상단으로 이동' 버튼 가시화 대기",
+          "targetRef": {
+            "nodeId": "node-891"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.c_wing_top"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s14-expect-topbtn-visible",
+          "type": "expect",
+          "name": "버튼 가시성 확인",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-891"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.c_wing_top"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s14-click-topbtn",
+          "type": "click",
+          "name": "'최상단으로 이동' 클릭 — scrollChanged 시그널",
+          "targetRef": {
+            "nodeId": "node-891"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.c_wing_top"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "scrollChanged",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s14-expect-scrolly-near-top",
+          "type": "expect",
+          "name": "scrollY가 100 이하로 감소 — toHaveScrollYLessThanOrEqual",
+          "assertion": {
+            "matcher": "toHaveScrollYLessThanOrEqual",
+            "value": 100
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s14-capture-scrolly-after",
+          "type": "capture",
+          "name": "클릭 후 scrollY 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "scrollY",
+            "saveAs": "scrollYAfter"
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 15 ━━",
+      "_covers": "SEO 메타 태그 검증 — title · meta[name=description] · og:* · canonical 존재 및 content 캡처",
+      "scenarioId": "MART-SEO-015",
+      "title": "SEO 메타 태그 검증 — title · description · Open Graph · canonical",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@seo"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s15-capture-title",
+          "type": "capture",
+          "name": "<title> 텍스트 캡처 — textContent (hidden element, visible 체크 없음)",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "title"
+            }
+          },
+          "capture": {
+            "kind": "textContent",
+            "saveAs": "pageTitle"
+          }
+        },
+        {
+          "stepId": "s15-expect-title-has-11st",
+          "type": "expect",
+          "name": "<title>에 'DemoMart' 포함 — toContainText (visibility 무관)",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "DemoMart",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "title"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s15-expect-meta-description-exists",
+          "type": "expect",
+          "name": "<meta name='description'> 존재 — toHaveCountGreaterThan 0",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 0,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "meta[name='description']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s15-capture-meta-description",
+          "type": "capture",
+          "name": "description content 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "meta[name='description']"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "content",
+            "saveAs": "metaDescription"
+          }
+        },
+        {
+          "stepId": "s15-expect-og-title-exists",
+          "type": "expect",
+          "name": "<meta property='og:title'> 존재",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 0,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "meta[property='og:title']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s15-capture-og-title",
+          "type": "capture",
+          "name": "og:title content 캡처",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "meta[property='og:title']"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "content",
+            "saveAs": "ogTitle"
+          }
+        },
+        {
+          "stepId": "s15-expect-og-image-exists",
+          "type": "expect",
+          "name": "<meta property='og:image'> 존재",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 0,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "meta[property='og:image']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s15-expect-viewport-meta",
+          "type": "expect",
+          "name": "<meta name='viewport'> 존재 (반응형 필수)",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 0,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "meta[name='viewport']"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s15-expect-canonical-exists",
+          "type": "expect",
+          "name": "<link rel='canonical'> 존재 (SEO 중복 방지)",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 0,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "link[rel='canonical']"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 16 ━━",
+      "_covers": "접근성 기본 검증 — html lang · input placeholder · img alt · heading 구조",
+      "scenarioId": "MART-A11Y-016",
+      "title": "접근성 기본 — lang · aria · alt · heading 구조 검증",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@a11y",
+        "@accessibility"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s16-expect-html-lang",
+          "type": "expect",
+          "name": "<html lang='ko'> 속성 — toHaveAttribute",
+          "assertion": {
+            "matcher": "toHaveAttribute",
+            "attribute": "lang",
+            "value": "ko",
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "html"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s16-capture-search-placeholder",
+          "type": "capture",
+          "name": "검색 input placeholder 캡처 (스크린리더 안내 텍스트 확인)",
+          "targetRef": {
+            "nodeId": "node-14"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "input.search_text.search_text_ad"
+            }
+          },
+          "capture": {
+            "kind": "attribute",
+            "attributeName": "placeholder",
+            "saveAs": "searchPlaceholder"
+          }
+        },
+        {
+          "stepId": "s16-expect-alt-images",
+          "type": "expect",
+          "name": "alt 속성이 있는 img 태그가 1개 이상 — toHaveCountGreaterThan",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 0,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "img[alt]"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s16-expect-h2-count",
+          "type": "expect",
+          "name": "h2 heading이 여러 개 (섹션 구조) — 3개 초과",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 3,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "h2"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s16-expect-aria-labeled-btns",
+          "type": "expect",
+          "name": "aria-label이 있는 button이 1개 이상 존재",
+          "assertion": {
+            "matcher": "toHaveCountGreaterThan",
+            "value": 0,
+            "targetRef": {},
+            "resolution": {
+              "preferred": "locatorFallback",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button[aria-label]"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s16-capture-search-btn-text",
+          "type": "capture",
+          "name": "검색 버튼의 접근 가능한 이름 (text 기준) 캡처",
+          "targetRef": {
+            "nodeId": "node-15"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "button.search_button"
+            }
+          },
+          "capture": {
+            "kind": "text",
+            "saveAs": "searchButtonAccessibleName"
+          }
+        },
+        {
+          "stepId": "s16-expect-search-btn-has-text",
+          "type": "expect",
+          "name": "검색 버튼에 실제 텍스트 존재 — toContainText '검색'",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "검색",
+            "targetRef": {
+              "nodeId": "node-15"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "css",
+                "value": "button.search_button"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 17 ━━",
+      "_covers": "프로모션 '이전' 버튼 — S3의 '다음' 버튼 대칭 테스트 (node-155)",
+      "scenarioId": "MART-PROMO-PREV-017",
+      "title": "프로모션 슬라이더 '이전' 버튼 상태 변화 (S3 대칭)",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@slider"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s17-capture-aria-before",
+          "type": "capture",
+          "name": "'이전 프로모션' 버튼 aria 사전 캡처",
+          "targetRef": {
+            "nodeId": "node-155"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "이전 프로모션"
+            }
+          },
+          "capture": {
+            "kind": "aria",
+            "saveAs": "promoPrevAria"
+          }
+        },
+        {
+          "stepId": "s17-click-prev",
+          "type": "click",
+          "name": "'이전 프로모션' 클릭 — domChanged 필수",
+          "targetRef": {
+            "nodeId": "node-155"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "이전 프로모션"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChanged",
+              "required": true
+            }
+          ],
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s17-expect-state-changed",
+          "type": "expect",
+          "name": "클릭 후 상태 변화 — textOrAriaStateChanged",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "targetRef": {
+              "nodeId": "node-155"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "이전 프로모션"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 18 ━━",
+      "_covers": "기타 헤더 버튼 인터랙션 — 카테고리 전체보기(node-37) · 최근 본 상품(node-33) · 실시간검색어(node-23)",
+      "scenarioId": "MART-MISC-INTERACT-018",
+      "title": "헤더 보조 버튼 인터랙션 — 카테고리 · 최근 본 상품 · 실시간검색어",
+      "priority": "P2",
+      "tags": [
+        "@regression",
+        "@header",
+        "@panel"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입",
+          "url": "/"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s18-click-category",
+          "type": "click",
+          "name": "'카테고리 전체보기' 클릭 — domChanged (카테고리 패널 표시)",
+          "targetRef": {
+            "nodeId": "node-37"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "카테고리 전체보기"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s18-expect-category-state",
+          "type": "expect",
+          "name": "카테고리 버튼 상태 변화 (aria-expanded 등)",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "targetRef": {
+              "nodeId": "node-37"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "카테고리 전체보기"
+              }
+            }
+          },
+          "timeoutMs": 3000
+        },
+        {
+          "stepId": "s18-press-escape-close-category",
+          "type": "press",
+          "name": "Escape 키로 카테고리 패널 닫기 — 키보드 전역 press",
+          "key": "Escape"
+        },
+        {
+          "stepId": "s18-click-recent",
+          "type": "click",
+          "name": "'최근 본 상품' 클릭 — 패널 토글",
+          "targetRef": {
+            "nodeId": "node-33"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "최근 본 상품"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s18-click-realtime",
+          "type": "click",
+          "name": "'실시간검색어 순위 전체보기' 클릭 — 랭킹 레이어 표시",
+          "targetRef": {
+            "nodeId": "node-23"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "실시간검색어 순위 전체보기"
+            }
+          },
+          "expectedSignals": [
+            {
+              "type": "domChangedOptional",
+              "required": false
+            }
+          ],
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s18-expect-realtime-state",
+          "type": "expect",
+          "name": "실시간검색어 버튼 상태 변화",
+          "assertion": {
+            "matcher": "textOrAriaStateChanged",
+            "targetRef": {
+              "nodeId": "node-23"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "실시간검색어 순위 전체보기"
+              }
+            }
+          },
+          "timeoutMs": 3000
+        }
+      ]
+    },
+    {
+      "_comment": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCENARIO 19 ━━",
+      "_covers": "기본 성능 SLA — 주요 heading이 제한 시간 내 렌더링되는지 waitFor timeoutMs 로 대리 측정",
+      "scenarioId": "MART-PERF-SLA-019",
+      "title": "기본 성능 SLA — 주요 섹션 heading 렌더링 시간 (waitFor timeout 기반)",
+      "priority": "P1",
+      "tags": [
+        "@regression",
+        "@performance",
+        "@sla"
+      ],
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "name": "DemoMart 홈 진입 (cold load)",
+          "url": "/",
+          "timeoutMs": 15000
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s19-waitfor-brand-3s",
+          "type": "waitFor",
+          "name": "'오늘의 브랜드' heading 3초 이내 렌더링 SLA",
+          "targetRef": {
+            "nodeId": "node-172"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "h2.c-headline__title"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 3000
+        },
+        {
+          "stepId": "s19-expect-brand-visible",
+          "type": "expect",
+          "name": "'오늘의 브랜드' 실제 가시성 재확인",
+          "assertion": {
+            "matcher": "toBeVisible",
+            "targetRef": {
+              "nodeId": "node-172"
+            },
+            "resolution": {
+              "preferred": "analysisRef",
+              "locatorFallback": {
+                "strategy": "text",
+                "value": "오늘의 브랜드"
+              }
+            }
+          }
+        },
+        {
+          "stepId": "s19-scroll-trigger-lazy",
+          "type": "scroll",
+          "name": "페이지 중간까지 스크롤 (lazy load 트리거)",
+          "scroll": {
+            "direction": "down",
+            "pixels": 2000
+          },
+          "expectedSignals": [
+            {
+              "type": "scrollChanged",
+              "required": false
+            }
+          ]
+        },
+        {
+          "stepId": "s19-waitfor-timedeal-5s",
+          "type": "waitFor",
+          "name": "'타임딜' heading 5초 이내 렌더링 SLA (lazy load 포함)",
+          "targetRef": {
+            "nodeId": "node-424"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "타임딜"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000
+        },
+        {
+          "stepId": "s19-scroll-further",
+          "type": "scroll",
+          "name": "페이지 추가 스크롤",
+          "scroll": {
+            "direction": "down",
+            "pixels": 2000
+          }
+        },
+        {
+          "stepId": "s19-waitfor-mart-8s",
+          "type": "waitFor",
+          "name": "'마트플러스' heading 8초 이내 렌더링 SLA (페이지 하단)",
+          "targetRef": {
+            "nodeId": "node-682"
+          },
+          "resolution": {
+            "preferred": "analysisRef",
+            "locatorFallback": {
+              "strategy": "text",
+              "value": "마트플러스"
+            }
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 8000
+        },
+        {
+          "stepId": "s19-capture-final-scrolly",
+          "type": "capture",
+          "name": "최종 scrollY 기록",
+          "targetRef": {},
+          "resolution": {
+            "preferred": "locatorFallback",
+            "locatorFallback": {
+              "strategy": "css",
+              "value": "html"
+            }
+          },
+          "capture": {
+            "kind": "scrollY",
+            "saveAs": "perfFinalScrollY"
+          }
+        }
+      ]
+    }
+  ]
+}
