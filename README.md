@@ -221,7 +221,8 @@ python inference/proxy.py
 
 **UI 구성:**
 
-![AutoQA 시나리오 생성기 UI](docs/images/inference-ui.png)
+<img width="1737" height="1368" alt="화면 캡처 2026-04-27 143700" src="https://github.com/user-attachments/assets/6ff81b87-4b02-4dab-95ed-2e05362b6cd7" />
+
 
 1. **서버 URL 칸**: `http://localhost:8001` 입력 → "상태 확인" 버튼 클릭
    - 우측 점이 🟢 green = 워커 idle/running (즉시 추론 가능)
