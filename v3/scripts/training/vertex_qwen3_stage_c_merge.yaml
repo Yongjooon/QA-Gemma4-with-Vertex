@@ -1,0 +1,63 @@
+# v3 Step 9-1: merge Stage C DPO LoRA adapter into the Qwen3-8B base model.
+# Stage C LoRA 는 base 위에 직접 (Stage A 변경 + DPO 변경 흡수된 single LoRA).
+# adapter_config.json 의 base_model_name_or_path = "Qwen/Qwen3-8B" 확인됨.
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 300
+    replicaCount: 1
+    containerSpec:
+      imageUri: us-central1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/gemma-training/qwen3-stage-a-v3:latest
+      command:
+        - /bin/bash
+        - -lc
+      args:
+        - |
+          set -euo pipefail
+
+          export HF_HOME=/tmp/hf_cache
+          export TRANSFORMERS_CACHE=/tmp/hf_cache
+          export HF_HUB_ENABLE_HF_TRANSFER=1
+
+          STAGE_C_GCS="gs://YOUR_GCS_BUCKET/v3/outputs/qwen3-stage-c-dpo"
+          MERGED_GCS="gs://YOUR_GCS_BUCKET/v3/outputs/qwen3-stage-c-merged"
+          ADAPTER_DIR="/tmp/v3/stage_c_adapter"
+          MERGED_DIR="/tmp/v3/qwen3-stage-c-merged"
+
+          mkdir -p "${ADAPTER_DIR}" "${MERGED_DIR}" "${HF_HOME}"
+
+          gsutil cp "${STAGE_C_GCS}/adapter_config.json" "${ADAPTER_DIR}/"
+          gsutil cp "${STAGE_C_GCS}/adapter_model.safetensors" "${ADAPTER_DIR}/"
+          gsutil -m cp "${STAGE_C_GCS}/tokenizer"* "${ADAPTER_DIR}/" || true
+          gsutil cp "${STAGE_C_GCS}/special_tokens_map.json" "${ADAPTER_DIR}/" || true
+          gsutil cp "${STAGE_C_GCS}/added_tokens.json" "${ADAPTER_DIR}/" || true
+          gsutil cp "${STAGE_C_GCS}/merges.txt" "${ADAPTER_DIR}/" || true
+          gsutil cp "${STAGE_C_GCS}/vocab.json" "${ADAPTER_DIR}/" || true
+          gsutil cp "${STAGE_C_GCS}/chat_template.jinja" "${ADAPTER_DIR}/" || true
+
+          python /workspace/merge_qwen3_lora.py \
+            --base_model Qwen/Qwen3-8B \
+            --adapter "${ADAPTER_DIR}" \
+            --output "${MERGED_DIR}" \
+            --dtype bfloat16 \
+            --device auto
+
+          gsutil -m rsync -r "${MERGED_DIR}" "${MERGED_GCS}"
+          gsutil ls "${MERGED_GCS}/"
+      env:
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: "expandable_segments:True"
+        - name: HF_HOME
+          value: "/tmp/hf_cache"
+        - name: TRANSFORMERS_CACHE
+          value: "/tmp/hf_cache"
+        - name: HF_HUB_ENABLE_HF_TRANSFER
+          value: "1"
+scheduling:
+  strategy: FLEX_START
+  maxWaitDuration: 86400s
+  restartJobOnWorkerRestart: false

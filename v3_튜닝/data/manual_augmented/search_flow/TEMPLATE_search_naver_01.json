@@ -1,0 +1,84 @@
+{
+  "suiteId": "NAVER-SEARCH-001",
+  "title": "NAVER 검색 플로우 (search_flow 카테고리 보강)",
+  "description": "검색창 입력 → Enter → 결과 URL 확인",
+  "analysisContext": {
+    "analysisJobId": "MANUAL-AUG",
+    "finalUrl": "https://www.naver.com",
+    "pageTitle": "NAVER"
+  },
+  "environment": {
+    "baseURL": "https://www.naver.com",
+    "locale": "ko-KR",
+    "viewport": {"width": 1920, "height": 1080}
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false, "maxStepRetries": 1, "timeoutMs": 15000,
+      "expectTimeoutMs": 5000, "captureOnFailure": true, "captureOnSuccess": false
+    },
+    "safety": {
+      "allowExternalNavigation": false, "allowFileUpload": false,
+      "allowDestructiveAction": false, "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "scenarioId": "NAVER-SEARCH-001-S1",
+      "title": "NAVER 통합검색 키워드 입력 후 결과 페이지 이동",
+      "description": "검색 입력 → Enter → search.naver.com 으로 라우팅",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": ["@search", "@smoke", "@search_flow"],
+      "data": {"searchQuery": "테스트"},
+      "preconditions": [
+        {
+          "stepId": "pre-1", "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "홈 진입",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1", "type": "waitFor",
+          "targetRef": {"nodeId": "p001_anon_www_naver_com_:node-34"},
+          "waitFor": {"kind": "visible"},
+          "timeoutMs": 5000,
+          "resolution": {"preferred": "analysisRef", "strict": false},
+          "name": "검색창 노출 확인"
+        },
+        {
+          "stepId": "s2", "type": "fill",
+          "targetRef": {"nodeId": "p001_anon_www_naver_com_:node-34"},
+          "input": {"valueTemplate": "${data.searchQuery}"},
+          "timeoutMs": 5000,
+          "resolution": {"preferred": "analysisRef", "strict": false},
+          "name": "검색어 입력"
+        },
+        {
+          "stepId": "s3", "type": "press",
+          "targetRef": {"nodeId": "p001_anon_www_naver_com_:node-34"},
+          "key": "Enter",
+          "timeoutMs": 5000,
+          "expectedSignals": [
+            {"type": "urlChanged", "required": true}
+          ],
+          "resolution": {"preferred": "analysisRef", "strict": false},
+          "name": "Enter 입력 - 검색 제출"
+        },
+        {
+          "stepId": "s4", "type": "expect",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "search.naver.com"
+          },
+          "timeoutMs": 5000,
+          "name": "검색 결과 페이지 URL 검증"
+        }
+      ],
+      "reasoning": "검색 입력 필드와 Enter 키 제출이 검색 결과 페이지로 라우팅되는지 검증. fill → press Enter → toContainURL 의 표준 search flow."
+    }
+  ]
+}

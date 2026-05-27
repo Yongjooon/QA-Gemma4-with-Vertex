@@ -1,342 +1,361 @@
-# QA-Gemma4-with-Vertex
+# VERTEX_GEMMA4
 
-웹페이지 분석 결과(JSON)를 입력으로 받아 **자동화 가능한 QA 시나리오 스위트(JSON)**를 생성하는 모델을 만들기 위한 코드베이스. Google Gemma 4 E4B 를 LoRA/QLoRA 로 3단계 파인튜닝하고, Vertex AI Custom Job (FLEX_START) 위에서 학습 + 추론을 운영한다.
+웹 사이트 분석 결과를 입력으로 받아 Playwright로 실행 가능한 QA 시나리오 suite JSON을 생성하는 모델을 만들기 위한 실험/학습 코드베이스입니다.
 
-> 무료 tier GCP 계정에서도 동작 (FLEX_START / DWS 풀 사용). 추론은 브라우저 ↔ 로컬 프록시 ↔ Vertex 워커의 3단 비동기 큐 구조.
+이 저장소의 핵심 흐름은 다음과 같습니다.
 
----
+1. `site-summary.json`, `scenario-brief.json`, `analysis-summary.json` 같은 웹 분석 산출물을 입력으로 받는다.
+2. 모델이 QA Execution Contract를 따르는 구조화 JSON을 생성한다.
+3. 생성 결과를 validator, nodeId hallucination, step 다양성, contract violation 관점에서 평가한다.
+4. 데이터 정제, SFT, DPO, 추론 제약, 후처리, 재튜닝을 반복하면서 모델을 개선한다.
 
-## 0. 한 눈에
+초기에는 `google/gemma-4-E4B-it` 기반 LoRA/QLoRA 파인튜닝으로 시작했고, 이후 production 후보는 `Qwen3-8B` 단일 트랙으로 전환했습니다. 현재 저장소에는 Gemma4 실험, v2 Qwen3 실험, v3 production 학습 파이프라인, 그리고 v3 이후 mode collapse 보정 계획이 함께 들어 있습니다.
 
-```
-┌─────────────────────────────── 학습 (3단계 LoRA) ────────────────────────────────┐
-│ Stage 1  Mind2Web (917)      → 일반 웹 액션 이해              ~24분, train_loss 0.72 │
-│ Stage 2  gmarket QA suite    → 페이지별 QA 스위트 생성        ~38분, train_loss 0.32 │
-│ Stage 3  generic catalog (1800) → 범용 시나리오 카탈로그       ~19분, train_loss 1e-4 │
-│ → outputs/gemma4-stage3-v1/merged_model/ (15GB merged base + LoRA)               │
-└─────────────────────────────────────────────────────────────────────────────────┘
+## 프로젝트 목표
 
-┌─────────────────────────────── 추론 (브라우저 ↔ Vertex) ────────────────────────────┐
-│ [브라우저 index.html]                                                              │
-│      ↓ POST multipart (site-summary.json + scenario-brief.json N개)               │
-│ [로컬 proxy.py (FastAPI :8001)]   ← GPU 0, gcloud auth 만 필요                    │
-│      ↓ GCS 업로드 (jobs/{id}.json)                                                │
-│ [GCS queue]    ←──── 5초 polling ──── [Vertex Custom Job 워커 (worker.py)]        │
-│                                          A100 FLEX_START · 30분~2시간 idle 자동 종료 │
-│      ↓ 결과 GCS                                                                  │
-│ [브라우저: 자동 폴링 → 작업 카드 상태 갱신 → 결과 다운로드]                          │
-└─────────────────────────────────────────────────────────────────────────────────┘
-```
+일반적인 LLM에게 웹 페이지 분석 결과를 주면 그럴듯한 테스트 설명은 만들 수 있지만, 실제 자동화에 필요한 조건은 훨씬 까다롭습니다.
 
----
+- JSON이 완전히 파싱 가능해야 한다.
+- step type, matcher, capture kind, expected signal이 contract whitelist 안에 있어야 한다.
+- 페이지 분석 결과에 존재하는 `nodeId`만 사용해야 한다.
+- 단순 로딩 확인만 반복하지 않고 click, fill, expect, capture, scroll, multi-page flow를 다양하게 생성해야 한다.
+- 한국어 사이트와 글로벌 사이트 모두에서 안정적으로 동작해야 한다.
+- 긴 사이트 요약과 긴 출력 JSON을 다룰 수 있어야 한다.
 
-## 1. 프로젝트 배경
+이 프로젝트는 위 조건을 만족하는 QA 시나리오 생성 전용 모델을 만들기 위해 데이터, 학습, 평가, 추론 구조를 단계적으로 개선해 온 기록입니다.
 
-**문제:** 사이트마다 사람이 QA 시나리오를 작성하는 비용이 큼. Playwright 같은 자동화 도구는 있지만 시나리오 자체는 사람 손이 필요.
+## 모델 개선 히스토리
 
-**아이디어:** 페이지 분석 결과(DOM 후보, 인터랙션 힌트)를 LLM 에 주면 "이 페이지에서 검증해야 할 시나리오 N개 + 각 시나리오의 step 시퀀스"를 contract 에 맞춘 JSON 으로 자동 생성.
+### 1. Gemma4 기반 1차 파이프라인
 
-**왜 Gemma 4 E4B:**
-- 한국어 + JSON 구조 출력 모두 강함
-- 4B 급 → A100 40GB / L4 24GB 에 4-bit 양자화로 여유롭게 fit
-- 라이선스 자유로움
+초기 목표는 Gemma4 E4B를 Vertex AI에서 LoRA/QLoRA로 파인튜닝해 웹 액션 이해부터 QA suite 생성까지 이어지는 3단계 모델을 만드는 것이었습니다.
 
----
+주요 구성:
 
-## 2. 디렉토리 구조
+- `train.py`, `dataset.py`, `config.py`: Hugging Face Transformers + PEFT 기반 학습 루프
+- `prepare_mind2web_data.py`: Mind2Web 데이터를 학습 가능한 JSONL로 변환
+- `vertex_jobs/*.yaml.template`: Vertex AI Custom Job 템플릿
+- `scripts/render_yamls.py`: `.env` 값을 바탕으로 실제 Vertex YAML 렌더링
+- `inference/`: 브라우저, 로컬 프록시, Vertex 워커를 잇는 비동기 추론 구조
+
+초기 3단계:
+
+| 단계 | 목적 | 데이터 | 핵심 결과 |
+|---|---|---:|---|
+| Stage 1 | 일반 웹 액션 이해 | Mind2Web 약 917 train / 55 val | 웹 액션 sequence를 JSON으로 생성하도록 사전 적응 |
+| Stage 2 | 페이지 분석 결과에서 QA suite 생성 | Gmarket 중심 reference QA | contract 기반 suite 생성 학습 |
+| Stage 3 | 범용 QA 시나리오 카탈로그 학습 | `generalSenario.json` 기반 약 1,800 train / 200 val | 도메인 독립 QA archetype 보강 |
+
+이 단계에서 얻은 가장 큰 교훈은 “모델 학습 코드만 고치면 해결되는 문제가 아니고, 입력 데이터 길이와 출력 스키마 설계가 모델 품질과 GPU 메모리를 같이 결정한다”는 점이었습니다.
+
+### 2. Gemma4 OOM 및 구조 문제 해결
+
+Gemma4 E4B로 32K context 학습을 시도하면서 A100 40GB 환경에서 반복적인 OOM이 발생했습니다. 단순히 `max_seq_length`를 낮추는 것으로는 해결되지 않았고, 실제 batch 안의 자연 토큰 길이와 attention/logits 메모리가 병목이었습니다.
+
+적용한 개선:
+
+- LoRA target을 `all-linear`에서 language model attention/MLP 계층으로 제한
+- vision/audio tower에 LoRA가 붙어 추론 device map을 깨뜨리는 문제 제거
+- SDPA 사용
+- Liger fused linear cross entropy 적용 시도
+- SwiGLU, chunked CE, gradient checkpointing, KV cache 비활성화 등 메모리 절감
+- `site-summary`와 page brief를 compact 형식으로 압축
+- full context를 그대로 넣는 대신 QA contract와 auto-eligible candidate 중심으로 입력 재설계
+
+결론:
+
+- Gemma4 E4B의 head dimension/GQA 구조 때문에 일부 fused attention backend를 사용할 수 없었다.
+- 32K context 전체를 A100 40GB에서 안정적으로 학습하는 것은 데이터 압축 없이는 비현실적이었다.
+- 메모리 최적화보다 데이터 표현 자체를 바꾸는 것이 더 큰 개선이었다.
+
+관련 문서:
+
+- `docs/모델학습을위한10가지시도.md`
+- `TIL/2026-04-23.md`
+- `TIL/2026-04-24.md`
+
+### 3. v2: Qwen3 기반으로 전환
+
+Gemma4 실험에서 얻은 교훈을 바탕으로 v2에서는 Qwen3 계열로 production 후보를 옮겼습니다.
+
+전환 이유:
+
+- 한국어와 구조화 JSON 생성에서 Qwen3-8B가 더 유리하다고 판단
+- Gemma4의 multimodal architecture 관련 LoRA/device map 리스크 제거
+- vLLM 기반 추론 및 긴 출력 평가로 이어가기 쉬움
+
+v2에서 개선한 점:
+
+- 더 넓은 사이트/archetype 데이터 수집
+- QA contract compact prompt 설계
+- Qwen3-8B + QLoRA Stage A SFT
+- thinking-aware/mixed 데이터 구성
+- validator와 raw output 기반 평가 로그 작성
+
+v2 평가에서 중요한 진단:
+
+- 학습 자체는 정상 수렴했고 raw output은 schema를 상당히 잘 따랐다.
+- 하지만 HF Transformers 기반 평가에서는 긴 suite JSON 출력이 `max_new_tokens`와 속도 한계에 걸렸다.
+- validator pass rate 0%처럼 보이는 결과가 실제 모델 실패가 아니라 평가/추론 인프라 한계일 수 있음을 확인했다.
+- v3에서는 vLLM, guided JSON, 긴 출력 평가를 먼저 설계해야 한다는 결론을 얻었다.
+
+관련 문서:
+
+- `v2/docs/평가로그.md`
+- `v2/docs/v3-qwen3-finetuning-plan.md`
+- `v2/docs/qwen3추론이식가이드.md`
+
+### 4. v3: production fine-tune 파이프라인
+
+v3는 현재 저장소에서 가장 중요한 production 지향 파이프라인입니다. Gemma4 트랙을 버리고 Qwen3-8B 단일 트랙으로 정리했습니다.
+
+목표:
+
+- 100개 이상 사이트에서 수집한 분석 결과를 바탕으로 일반화 가능한 QA suite 생성 모델 만들기
+- validator pass rate, nodeId hallucination, contract violation, 출력 길이, 한국어 사이트 적응력을 동시에 개선
+
+v3 파이프라인:
 
 ```text
-QA-Gemma4-with-Vertex/
-├─ .env.example                     # 본인 GCP 식별자/설정 (cp .env.example .env 후 채우기)
-├─ .gitignore / .gcloudignore / .dockerignore
-├─ Dockerfile / requirements.txt
-├─ README.md                        # 이 파일
-│
-├─ train.py                         # 학습 본체. 12+ 메모리 최적화 패치 적용
-├─ dataset.py                       # JsonlCausalLMDataset / MessagesCausalLMDataset
-├─ config.py                        # LoraSettings, RuntimeSettings
-├─ prompt_builder.py
-├─ prepare_mind2web_data.py         # Mind2Web 다운로드+messages 변환
-├─ submit_vertex_job.py / run_local_smoke.py
-│
-├─ generalSenario.json              # Stage 3 원본 500개 시나리오
-├─ generalSenario-sft-{train,val}.jsonl
-│
-├─ docs/                            # 진행 기록 (claude/codex 로그, 학습 시도, 추론 구조)
-│  ├─ 모델학습을위한10가지시도.md   # Stage 2 OOM 17회 디버깅 마라톤
-│  ├─ vertex환경에서의추론.md       # 추론 시스템 구축 기록
-│  └─ images/                       # README 이미지
-│
-├─ vertex_jobs/                     # Vertex Custom Job 명세
-│  ├─ *.yaml.template               # ← 커밋 (placeholders 사용)
-│  └─ *.yaml                        # ← .gitignore (render_yamls.py 출력)
-│
-├─ inference/                       # 추론 시스템 (브라우저 ↔ 프록시 ↔ Vertex 워커)
-│  ├─ proxy.py                      # 로컬 FastAPI 프록시
-│  ├─ worker.py                     # Vertex Custom Job 안에서 실행되는 워커
-│  ├─ index.html                    # 브라우저 UI
-│  ├─ start_worker.sh / stop_worker.sh
-│  ├─ startup-script.sh
-│  ├─ requirements.txt
-│  └─ README.md
-│
-├─ scripts/                         # 유틸 스크립트
-│  ├─ render_yamls.py               # *.yaml.template → *.yaml (.env 값 치환)
-│  ├─ configure-vertex-ssh.ps1
-│  └─ vertex-auth.ps1
-│
-├─ scratch/                         # 데이터 빌더 / reference QA / 와처
-│  ├─ build_stage1_jsonl.py         # Mind2Web → messages
-│  ├─ build_sft_jsonl.py            # Stage 2 입력 압축 + paraphrase 증강
-│  ├─ build_stage3_jsonl.py         # 범용 카탈로그 → SFT
-│  ├─ gen_reference_qa.py           # 페이지 brief → reference QA suite
-│  ├─ contract_compact.md           # QA Execution Contract 압축본
-│  ├─ stage23_watcher.sh            # Stage 2→3 자동 체인 워처
-│  ├─ orchestrator.sh / auto_orchestrator.sh
-│  ├─ runbook.ps1                   # PowerShell 운영 스크립트
-│  └─ reference-qa-*.json           # 11개 사이트 참고용 reference QA
-│
-├─ data/                            # 학습 데이터 (jsonl 만 git 포함)
-│  ├─ qa_stage1/web-action-sft-{train,val}.jsonl
-│  ├─ qa_stage2/qa-sft-{train,val}.jsonl
-│  ├─ qa_stage3/general-sft-{train,val}.jsonl
-│  └─ processed/mind2web/{train,valid}.jsonl
-│
-├─ qa 분석/                         # v1 학습 입력 brief (gmarket 20페이지)
-├─ testInput/                       # 11개 사이트 옛날 final-report (참고)
-├─ files/                           # v1 시절 학습 jsonl (참고)
-├─ outputs/                         # 학습 결과 (gitignore, 대용량)
-└─ TIL/                             # 일자별 작업 노트
+원본 사이트 분석 데이터
+  -> minimal cleansing
+  -> compact input 생성
+  -> Codex/LLM teacher로 고품질 QA suite 보강
+  -> rule-based DPO negative 생성
+  -> Stage A SFT
+  -> Stage C DPO
+  -> Stage D vLLM guided_json 추론
 ```
 
----
+주요 데이터 처리:
 
-## 3. 처음 셋업 (필수)
+- v3 원본 데이터: 약 139개 사이트, 14K+ 시나리오 규모
+- `avoid_auto_generation`, ineligible target, thin data를 별도 분리
+- 입력을 약 16배 압축해 32K context 안에 넣을 수 있게 변환
+- teacher batch로 다양성 높은 QA suite 보강
+- contract-aware negative 약 7,791 pair를 만들어 DPO에 사용
+- SFT split 예시: train 1,968 / val 212 / test 708 rows
+
+학습 개선:
+
+- Qwen3-8B + QLoRA NF4
+- max sequence length 32K
+- max new tokens 20K
+- facet-conditional prompt: `core_flows`, `interactive`, `cross_cutting`
+- sample weight 기반 weighted loss
+- NEFTune alpha 5
+- schema-aware loss mask
+- HP sweep로 learning rate와 LoRA 설정 선택
+- Vertex AI FLEX_START A100 기반 학습
+- preemption 대비 checkpoint/GCS sync 강화
+
+v3 학습 결과 요약:
+
+| 단계 | 상태 | 주요 결과 |
+|---|---|---|
+| HP sweep | 완료 | Trial 2 선택: lr `2e-4`, LoRA r `32`, dropout `0.10` |
+| Stage A SFT | 완료 | train_loss `0.6776`, final adapter 약 348MiB |
+| Stage A merge/eval | 완료 | 긴 JSON 추출 문제와 evaluator mismatch를 분리 진단 |
+| Stage C DPO | 완료 | train_loss `0.1680`, contract-aware negative로 보정 |
+| Stage C eval | 대기 | DPO 이후 실제 개선 폭 측정 필요 |
+| Stage D | 대기 | vLLM + guided_json으로 production 추론 안정화 |
+
+관련 문서:
+
+- `v3/README.md`
+- `v3/HANDOFF.md`
+- `v3/docs/v3학습계획_확정.md`
+- `v3/docs/suite_schema.json`
+
+### 5. v3 이후: mode collapse 보정 계획
+
+Stage C 이후 NAVER 출력에서 mode collapse 문제가 관찰되었습니다.
+
+관찰된 실패:
+
+- 60개 시나리오가 거의 모두 `auth_entry` 계열로 쏠림
+- step type이 `waitFor` 위주로 붕괴
+- click, expect, capture, fill 등이 거의 생성되지 않음
+- 참조 nodeId가 2개 정도로 좁아짐
+- reasoning 문장이 반복됨
+
+진단한 원인:
+
+- greedy decoding(`temperature=0.0`)이 반복 attractor를 강화
+- `_slim_site_summary`에서 `avoid_auto_generation` 패턴을 너무 일찍 제거해 모델이 카테고리 후보를 보지 못함
+- teacher data 자체도 `waitFor` 비중이 높아 약점이 증폭됨
+- DPO가 “안전하고 단순한 출력”을 선호하도록 작용했을 가능성
+
+보정 계획:
+
+| Phase | 목적 | 조치 |
+|---|---|---|
+| Phase 1 | 학습 없이 추론 보정 | temperature/top_p/repetition penalty 조정, guided_json 활성화, summary filter 완화 |
+| Phase 2 | Stage A vs Stage C 비교 | DPO가 collapse를 악화했는지 진단 |
+| Phase 3 | 데이터 보강 + mini SFT | self-generated positive, 수작업 search/capture/multi-page 예제 추가 |
+| Phase 4 | 게이트 평가 | step 다양성, nodeId 다양성, category coverage, validator 유지 여부 평가 |
+| Phase 5 | 추가 재학습 | 부족한 카테고리 중심으로 1회 더 보강 |
+
+관련 파일:
+
+- `v3_튜닝/PLAN.md`
+- `v3_튜닝/PROGRESS.md`
+- `v3_튜닝/RUN_GUIDE.md`
+- `v3_튜닝/scripts/measure_metrics.py`
+- `v3_튜닝/scripts/diagnostic_compare.py`
+- `v3_튜닝/scripts/build_sft_dataset.py`
+
+## 현재 추천 사용 경로
+
+새로 이어서 작업한다면 v3를 기준으로 보는 것이 좋습니다.
+
+1. `v3/HANDOFF.md`에서 현재 진행 상태 확인
+2. `v3/docs/v3학습계획_확정.md`에서 전체 production 설계 확인
+3. `v3/scripts/training/vertex_qwen3_stage_c_dpo.yaml` 및 eval YAML로 Stage C 평가 진행
+4. `v3/scripts/v3_stage_d_deploy.py`로 guided JSON 추론 검증
+5. mode collapse가 재현되면 `v3_튜닝/RUN_GUIDE.md`의 Phase 1부터 적용
+
+Gemma4 실험은 버려진 것이 아니라, 데이터 압축과 Vertex 학습 인프라를 설계하게 만든 기반 실험입니다. 실제 production 후보는 v3 Qwen3 라인입니다.
+
+## 디렉토리 구조
+
+```text
+.
+├── train.py / dataset.py / config.py
+│   └── Gemma4 LoRA/QLoRA 학습 루프와 공통 데이터셋 코드
+├── prepare_mind2web_data.py
+│   └── Mind2Web 데이터를 초기 Stage 1 학습용으로 변환
+├── submit_vertex_job.py / run_local_smoke.py
+│   └── Vertex 제출 및 로컬 smoke test
+├── vertex_jobs/
+│   └── Gemma4 계열 Vertex Custom Job 템플릿
+├── inference/
+│   └── 브라우저 UI, 로컬 FastAPI 프록시, Vertex 워커 기반 추론 구조
+├── docs/ and TIL/
+│   └── Gemma4 실험, OOM 디버깅, Vertex 추론 운영 기록
+├── scratch/
+│   └── v1/v2 데이터 빌더, reference QA 생성, 실험용 스크립트
+├── files/ and data/
+│   └── 소규모 학습/검증 JSONL 및 dataset card
+├── v2/
+│   └── Qwen3 전환 실험, 추가 사이트 분석, v2 평가 로그
+├── v3/
+│   └── Qwen3-8B production SFT/DPO/eval/deploy 파이프라인
+├── v3_튜닝/
+│   └── mode collapse 진단 및 보정용 mini tuning 계획/스크립트
+└── .env.example
+    └── 개인 GCP/Vertex 설정 템플릿
+```
+
+## GitHub에 포함하지 않는 것
+
+이 저장소는 코드, 문서, 템플릿 중심으로 관리합니다. 다음 항목은 크기가 크거나 재생성 가능하거나 민감정보를 포함할 수 있어 Git에서 제외합니다.
+
+- `.env`, 인증 키, service account JSON, token류
+- `outputs/`, `checkpoints/`, 모델 weight(`*.safetensors`, `*.bin`, `*.pt`, `*.ckpt`)
+- `v2/data/`
+- `v3/data*`, `v3/data_teacher*`
+- `qa 분석/`
+- `scratch/qa-sft-*.jsonl`
+- 로그와 임시 파일
+
+대용량 모델 산출물과 학습 데이터는 GCS 또는 별도 artifact 저장소에 두는 전제입니다.
+
+## 기본 세팅
 
 ```bash
-# 1. 클론
-git clone https://github.com/Yongjooon/QA-Gemma4-with-Vertex.git
-cd QA-Gemma4-with-Vertex
-
-# 2. .env 채우기 (본인 GCP 프로젝트 정보)
 cp .env.example .env
-# 편집기로 .env 열어서:
-#   GCP_PROJECT_ID=your-actual-project-id
-#   GCP_PROJECT_NUMBER=000000000000
-#   GCS_BUCKET=your-bucket-name
-#   ARTIFACT_REGISTRY_PREFIX=us-central1-docker.pkg.dev/your-project-id/gemma-training
-
-# 3. yaml 렌더 (template → 실제 yaml)
 python scripts/render_yamls.py
-# → vertex_jobs/*.yaml 10개 생성됨 (.gitignore 처리되어 push 안 됨)
-
-# 4. Python 의존성
 pip install -r requirements.txt
-pip install -r inference/requirements.txt  # 추론 프록시용 (fastapi, uvicorn)
-
-# 5. gcloud 인증
-gcloud auth login
-gcloud config set project your-project-id
 ```
 
----
-
-## 4. 학습 실행 (3단계 파이프라인)
-
-### Stage 1 — Mind2Web 일반 웹 액션 이해
+추론 프록시를 로컬에서 사용할 때:
 
 ```bash
-# 4-1. 데이터 준비 (Mind2Web 다운로드 + messages 변환 + GCS 업로드)
-python prepare_mind2web_data.py \
-  --output_dir data/processed/mind2web \
-  --upload_gcs_uri gs://${GCS_BUCKET}/mind2web
-
-python scratch/build_stage1_jsonl.py
-gcloud storage cp data/qa_stage1/*.jsonl gs://${GCS_BUCKET}/qa-stage1-v1/
-
-# 4-2. Vertex Custom Job 제출 (FLEX_START)
-gcloud ai custom-jobs create --region=us-central1 \
-  --display-name="stage1-$(date +%Y%m%d-%H%M%S)" \
-  --config=vertex_jobs/vertex_stage1_job.yaml
-```
-
-### Stage 2 — 페이지 brief → QA suite
-
-```bash
-# 4-3. Reference QA 생성 (페이지 brief 위에서)
-python scratch/gen_reference_qa.py
-
-# 4-4. SFT JSONL 빌드 (입력 압축 + paraphrase ×4 + compact/full 모드)
-python scratch/build_sft_jsonl.py
-gcloud storage cp data/qa_stage2/*.jsonl gs://${GCS_BUCKET}/qa-stage2-v3/
-
-# 4-5. Stage 1 어댑터 위에서 chain 학습
-gcloud ai custom-jobs create --region=us-central1 \
-  --display-name="stage2-$(date +%Y%m%d-%H%M%S)" \
-  --config=vertex_jobs/vertex_stage2_job.yaml
-```
-
-### Stage 3 — 범용 카탈로그
-
-```bash
-python scratch/build_stage3_jsonl.py
-gcloud storage cp data/qa_stage3/*.jsonl gs://${GCS_BUCKET}/qa-stage3-v1/
-
-gcloud ai custom-jobs create --region=us-central1 \
-  --display-name="stage3-$(date +%Y%m%d-%H%M%S)" \
-  --config=vertex_jobs/vertex_stage3_job.yaml
-# → merge_adapter=true 라 base+LoRA 병합본도 자동 저장
-```
-
-### 학습 결과
-- 어댑터: `gs://${GCS_BUCKET}/outputs/gemma4-stage{1,2,3}-v1/`
-- Stage 3 merged: `gs://.../outputs/gemma4-stage3-v1/merged_model/` (15GB)
-
----
-
-## 5. 추론 실행 (브라우저 ↔ Vertex 워커)
-
-### 단계 1: Vertex 워커 시작
-
-```bash
-bash inference/start_worker.sh
-# → Vertex Custom Job 제출 (A100 FLEX_START)
-# → 큐 대기 5-40분 (FLEX_START 본질)
-# → 모델 다운로드+로드 ~5-10분
-# → idle 상태 진입 (이후 추론 요청당 ~30초)
-# → 2시간 idle 시 자동 종료
-```
-
-### 단계 2: 로컬 프록시 시작
-
-```bash
+pip install -r inference/requirements.txt
 python inference/proxy.py
-# → http://localhost:8001 에서 동작
-# → BUCKET 등 환경변수는 .env 자동 로드
 ```
 
-### 단계 3: 브라우저 사용
-
-`inference/index.html` 을 브라우저에서 열기 (file:// 직접 가능 또는 http://localhost:8001 접속).
-
-**UI 구성:**
-
-<img width="1737" height="1368" alt="화면 캡처 2026-04-27 143700" src="https://github.com/user-attachments/assets/6ff81b87-4b02-4dab-95ed-2e05362b6cd7" />
-
-
-1. **서버 URL 칸**: `http://localhost:8001` 입력 → "상태 확인" 버튼 클릭
-   - 우측 점이 🟢 green = 워커 idle/running (즉시 추론 가능)
-   - 🔴 red = 워커 미동작 (큐 대기 중이거나 종료됨)
-2. **site-summary.json 업로드** (1개)
-3. **scenario-brief.json 업로드** (여러 개 가능, 각 brief 마다 별도 작업)
-4. **"작업 다수 등록"** 버튼 클릭
-5. **작업 목록**에서 진행 상태 자동 갱신 (2초 폴링):
-   - `대기 중` → GCS 큐 대기
-   - `진행 중` → 워커가 추론 중
-   - `완료` → "결과 보기" / "다운로드" 가능
-   - `실패` → 에러 메시지 표시
-
-### 단계 4: 종료
+Vertex/GCS를 사용하려면 별도로 Google Cloud 인증과 프로젝트 설정이 필요합니다.
 
 ```bash
-bash inference/stop_worker.sh   # 워커 즉시 종료
-# 또는 2시간 idle 자동 종료 대기
+gcloud auth login
+gcloud config set project <your-project-id>
 ```
 
----
+## 주요 실행 흐름
 
-## 6. 학습/추론 출력 형식
+### Gemma4 실험 재현
 
-### 입력
-- **`site-summary.json`** (사이트 1개당 1개)
-  - `functionalPatterns`, `scenarioClusters`, `executionNotes`, `assertionVocabulary`
-- **`scenario-brief.json`** (페이지 1개당 1개)
-  - `actionCandidates`, `assertionTargets`, `elements`, `pageReadiness`
-  - 각 후보에 `nodeId`, `assertionHints`, `purpose` 등
+Gemma4 라인은 top-level script와 `vertex_jobs/`를 기준으로 실행합니다.
 
-### 출력 (QA Execution Contract 준수)
-```json
-{
-  "suiteId": "GMARKET-HOMEPAGE-001",
-  "title": "...",
-  "analysisContext": {...},
-  "environment": {...},
-  "defaults": {"executionPolicy": {...}, "safety": {...}},
-  "scenarios": [{
-    "scenarioId": "GMARKET-SMOKE-001",
-    "priority": "P0",
-    "tags": ["@smoke"],
-    "preconditions": [{"type": "goto", "url": "/"}],
-    "steps": [
-      {"type": "waitFor", "targetRef": {"nodeId": "node-59"}, "waitFor": {"kind": "visible"}},
-      {"type": "expect", "assertion": {"matcher": "toBeVisible", "targetRef": {"nodeId": "node-59"}}}
-    ]
-  }]
-}
+```bash
+python prepare_mind2web_data.py
+python scratch/build_stage1_jsonl.py
+python scripts/render_yamls.py
+gcloud ai custom-jobs create --region=us-central1 --config=vertex_jobs/vertex_stage1_job.yaml
 ```
 
-**Whitelist (계약 강제):**
-- step type 12종: `goto|click|fill|press|select|check|uncheck|waitFor|scrollToElement|scroll|expect|capture`
-- matcher 13종: `toBeVisible|toBeHidden|toHaveText|toContainText|toHaveURL|toContainURL|toHaveValue|toHaveAttribute|toHaveCountGreaterThan|toSatisfyAny|textOrAriaStateChanged|toChangeFromStored|toHaveScrollYLessThanOrEqual`
-- capture.kind 10종: `text|innerText|textContent|value|attribute|aria|screenshot|visible|url|scrollY`
-- expectedSignals[].type 7종: `urlChanged|urlChangedOptional|domChanged|domChangedOptional|scrollChanged|networkRequest|elementVisible`
+다만 production 기준으로는 v3 Qwen3 파이프라인을 우선 사용하세요.
 
-워커가 모델 출력에 사후 정규화기(`worker.py::normalize_qa_output`)를 적용해 contract 위반 ~95% 자동 보정.
+### v3 Qwen3 production 파이프라인
 
----
+```powershell
+# 데이터 정제 및 compact input
+python v3/scripts/v3_cleanse_min.py
+python v3/scripts/v3_compact_inputs.py
 
-## 7. 핵심 기술 결정 / 한계
+# DPO negative 생성 및 teacher prompt 준비
+python v3/scripts/v3_synthesize_dpo_negatives.py
+python v3/scripts/v3_call_teacher.py prepare-prompts
 
-### 학습
-- **모델**: `google/gemma-4-E4B-it`. LoRA r=16, alpha=32, dropout=0.05
-- **Target modules**: 정규식으로 `language_model.layers.*` 만 (vision/audio tower 제외 — 안 그러면 추론 시 device_map 분리 불가)
-- **메모리 최적화** (A100 40GB 한계): Liger fused linear CE + SwiGLU + chunked CE + non-reentrant grad checkpointing + KV cache null + SDPA. 자세한 시행착오는 [`docs/모델학습을위한10가지시도.md`](docs/모델학습을위한10가지시도.md)
-- **데이터 입력 압축** (Stage 2 OOM 회피): site-summary 18.5K → 833 chars, brief는 compact mode (autoEligible 후보만), char cap 40K → 자연 토큰 ~10K
+# teacher batch 이후 SFT/DPO 데이터 정리
+.\v3\scripts\run_post_codex.ps1
 
-### 추론
-- **무료 tier 제약**: GCE/Workbench/Cloud Run 모두 GPU 차단. **Vertex Custom Job FLEX_START 만 통과** (DWS 별도 풀)
-- **FLEX_START 큐 대기 0~40분** 가변. 워커가 한 번 살면 30분~2시간 idle 자동 종료, 그 사이엔 요청당 ~30초
-- **컨테이너에 gcloud SDK 미포함** → `google.cloud.storage` Python SDK 사용
-- **Custom Job HTTP 서빙 불가** → GCS 큐를 메시지 버스로 사용한 비동기 패턴
+# HP sweep 및 Stage A 학습
+python v3/scripts/v3_hp_sweep_launch.py
+python v3/scripts/v3_hp_sweep_select.py
+gcloud ai custom-jobs create --region=us-central1 --config=v3/scripts/training/vertex_qwen3_stage_a.yaml
 
-### 알려진 한계
-1. 큐 대기 (FLEX_START 본질). 결제 paid 전환 시 ON_DEMAND L4 가능 → 큐 대기 0
-2. 모델 출력 다양성 — 학습 데이터의 archetype 9개 패턴 반복 경향. v2 데이터 (20개 사이트, LLM API 다양화 reference QA) 필요
-3. 정규화기는 "구조 위반" 만 고침. "의미 위반" (예: 검색 시나리오에 잘못된 nodeId 선택) 은 모델 학습 의존
-4. Windows + gcloud 조합은 `.CMD` 처리 + 임시파일 race 처리 필요 (proxy.py 에 처리됨)
+# Stage C DPO
+gcloud ai custom-jobs create --region=us-central1 --config=v3/scripts/training/vertex_qwen3_stage_c_dpo.yaml
+```
 
----
+Stage D 배포와 guided JSON 추론은 다음 스크립트를 기준으로 합니다.
 
-## 8. 트러블슈팅
+```powershell
+python v3/scripts/v3_stage_d_deploy.py `
+  --stage-a-adapter gs://<bucket>/v3/outputs/qwen3-stage-a-v1 `
+  --stage-c-adapter gs://<bucket>/v3/outputs/qwen3-stage-c-dpo
+```
 
-| 증상 | 원인 / 해결 |
+## 평가 기준
+
+모델 개선 여부는 단순 train loss가 아니라 생성 결과의 실행 가능성으로 판단합니다.
+
+| 지표 | 의미 |
 |---|---|
-| `proxy.py` 시작 시 `BUCKET 미설정` | `.env` 파일 누락. `cp .env.example .env` 후 값 채우기 |
-| 브라우저 점이 🔴 (red) | 워커 미동작. `bash inference/start_worker.sh` 실행 후 5-40분 대기 |
-| 작업이 영원히 "대기 중" | 워커가 idle timeout 으로 종료. start_worker.sh 다시 실행 |
-| Stage 2 학습 OOM | max_seq_length 줄이기 또는 데이터 입력 더 압축 ([scratch/build_sft_jsonl.py](scratch/build_sft_jsonl.py) 의 `MAX_TOTAL_CHARS`) |
-| Vertex Job `quota exceeded` | A100 FLEX_START quota 부족. region 변경(us-central1 ↔ europe-west4) 또는 시간대 변경 |
-| 학습 결과 contract 위반 | 워커가 정규화기로 자동 보정. 그래도 남으면 [worker.py](inference/worker.py) 의 `normalize_qa_output` 보강 |
+| validator pass rate | QA suite가 contract와 schema를 통과하는 비율 |
+| contract violation rate | whitelist 밖 step/matcher/signal 사용률 |
+| nodeId hallucination rate | 입력 분석 결과에 없는 nodeId를 참조한 비율 |
+| parse fail rate | JSON 파싱 실패율 |
+| truncation rate | 긴 출력이 잘려 suite가 완성되지 않은 비율 |
+| step type diversity | waitFor만 반복하지 않고 click/fill/expect/capture 등이 섞이는 정도 |
+| category coverage | auth/search/navigation/content/capture 등 시나리오 범주 다양성 |
+| multi-page coverage | 여러 페이지를 엮는 flow 생성 여부 |
 
----
+v3의 목표는 Stage D에서 validator pass rate 92% 이상, contract violation 1% 이하, nodeId hallucination 3% 이하입니다.
 
-## 9. 진행 기록 / 추가 문서
+## 참고 문서
 
-- [`docs/모델학습을위한10가지시도.md`](docs/모델학습을위한10가지시도.md) — Stage 2 OOM 17회 디버깅 마라톤 + 데이터 재설계 + 3단계 파이프라인 완성 기록
-- [`docs/vertex환경에서의추론.md`](docs/vertex환경에서의추론.md) — 추론 시스템 구축 과정·시행착오·최종 형태
-- [`docs/claude 로그 기록.md`](docs/claude%20로그%20기록.md), [`docs/codex 로그 기록.md`](docs/codex%20로그%20기록.md) — 챗봇 작업 로그
-- [`inference/README.md`](inference/README.md) — 추론 시스템 사용 안내 (워커/프록시/브라우저)
-- `TIL/2026-04-{21,23,24}.md` — 일자별 작업 노트
+- `v3/README.md`: v3 production 파이프라인 상세
+- `v3/HANDOFF.md`: 2026-05-14 기준 학습 진행 상태와 다음 액션
+- `v3/docs/v3학습계획_확정.md`: v3 설계 원문
+- `v2/docs/평가로그.md`: Qwen3 v2 평가와 v3로 넘어간 이유
+- `docs/모델학습을위한10가지시도.md`: Gemma4 OOM과 데이터 재설계 기록
+- `docs/vertex환경에서의추론.md`: Vertex 기반 추론 운영 구조
+- `v3_튜닝/PLAN.md`: mode collapse 보정 계획
 
----
+## 한 줄 요약
 
-## 10. 라이선스 / 크레딧
-
-- **베이스 모델**: [google/gemma-4-E4B-it](https://huggingface.co/google/gemma-4-E4B-it) (Gemma Terms of Use)
-- **Mind2Web 데이터셋**: [OSU-NLP-Group/Mind2Web](https://huggingface.co/datasets/osunlp/Mind2Web)
-- **Liger Kernel**: 메모리 최적화 (Apache 2.0)
-- **bitsandbytes**: 4-bit 양자화 (MIT)
-- **transformers / peft**: HuggingFace (Apache 2.0)
-- **FastAPI / uvicorn**: 프록시 (MIT)
-
-본 코드 자체의 라이선스는 별도 LICENSE 파일 참조 (없으면 default 비공개).
+이 저장소는 “웹 분석 JSON -> 실행 가능한 Playwright QA suite JSON”을 생성하는 모델을 만들기 위해, Gemma4 LoRA 실험에서 시작해 Qwen3-8B SFT/DPO/vLLM guided JSON production 파이프라인으로 발전시킨 전체 기록입니다.

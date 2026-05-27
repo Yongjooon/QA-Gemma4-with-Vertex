@@ -1,0 +1,50 @@
+# Qwen3-8B-FP8 + QLoRA SFT container (Vertex Custom Job)
+# CUDA 12.1 + PyTorch 2.4 + flash-attn 2.6 + bnb 0.43 + peft 0.13
+FROM nvidia/cuda:12.1.1-cudnn8-devel-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+    HF_HUB_ENABLE_HF_TRANSFER=1
+
+# System deps
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.10 python3-pip python3.10-dev python3.10-venv \
+    build-essential ninja-build git curl ca-certificates \
+    && ln -sf /usr/bin/python3.10 /usr/bin/python \
+    && ln -sf /usr/bin/python3.10 /usr/bin/python3 \
+    && rm -rf /var/lib/apt/lists/*
+
+# gcloud / gsutil (GCS 데이터 read 용)
+RUN curl -sSL https://sdk.cloud.google.com | bash -s -- --install-dir=/opt --disable-prompts \
+    && ln -sf /opt/google-cloud-sdk/bin/gsutil /usr/local/bin/gsutil \
+    && ln -sf /opt/google-cloud-sdk/bin/gcloud /usr/local/bin/gcloud
+
+# Python pip 업그레이드
+RUN pip install --upgrade pip setuptools wheel packaging
+
+# torch 먼저 설치 (flash-attn build 가 torch 필요)
+RUN pip install torch==2.4.0 --index-url https://download.pytorch.org/whl/cu121
+
+# 나머지 deps (v3: requirements.txt 는 v2 와 동일하지만 v3 dir 에서 복사)
+COPY v3/scripts/training/requirements.txt /tmp/requirements.txt
+RUN pip install -r /tmp/requirements.txt
+
+# Flash Attention 2 — prebuilt wheel (Dao-AILab releases)
+# torch 2.4 + cu12 + cp310 조합. setup.py 빌드 우회 (build env 에 torch 없음 문제 회피)
+RUN pip install \
+    https://github.com/Dao-AILab/flash-attention/releases/download/v2.6.3/flash_attn-2.6.3+cu123torch2.4cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
+
+# Workdir
+WORKDIR /workspace
+
+# v3 enhanced train script (NEFTune α=5 + schema-mask + eval activated) + v2 utils
+COPY v3/scripts/training/train_qwen3_qlora.py /workspace/train_qwen3_qlora.py
+COPY v3/scripts/training/merge_qwen3_lora.py /workspace/merge_qwen3_lora.py
+COPY v2/scripts/v2_compact_inputs.py          /workspace/v2_compact_inputs.py
+COPY v2/scripts/v2_validate_suite.py          /workspace/v2_validate_suite.py
+
+# 기본 entrypoint
+ENTRYPOINT ["python", "/workspace/train_qwen3_qlora.py"]

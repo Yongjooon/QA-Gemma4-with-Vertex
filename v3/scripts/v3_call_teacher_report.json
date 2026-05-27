@@ -1,0 +1,18 @@
+{
+  "total_calls": 1,
+  "ok": 0,
+  "rejected": 0,
+  "errored": 1,
+  "total_cost_usd": 0,
+  "per_call": [
+    {
+      "site": "baemin",
+      "aug_id": "aug00_smoke_heavy_senior_qa",
+      "provider": "anthropic_sonnet",
+      "status": "error",
+      "cost": 0,
+      "errors": [],
+      "error": ""
+    }
+  ]
+}

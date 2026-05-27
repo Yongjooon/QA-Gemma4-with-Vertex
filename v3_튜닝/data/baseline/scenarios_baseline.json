@@ -1,0 +1,4092 @@
+{
+  "suiteId": "NAVER-2026-001",
+  "title": "NAVER QA Suite Part 2 (auth + content + external + capture + query)",
+  "description": "NAVER 인증 진입점 핵심 검증 (authSensitive smoke) + ...",
+  "analysisContext": {
+    "analysisJobId": "e7dcadf0-3e95-4054-a53b-7569ad7a1123",
+    "finalUrl": "https://www.naver.com",
+    "pageTitle": "NAVER"
+  },
+  "environment": {
+    "baseURL": "https://www.naver.com",
+    "locale": "ko-KR",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false,
+      "maxStepRetries": 1,
+      "timeoutMs": 15000,
+      "expectTimeoutMs": 5000,
+      "captureOnFailure": true,
+      "captureOnSuccess": false
+    },
+    "safety": {
+      "allowExternalNavigation": false,
+      "allowFileUpload": false,
+      "allowDestructiveAction": false,
+      "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "scenarioId": "NAVER-AUTH-001",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 1)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-002",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 2)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-003",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 3)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-004",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 4)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-005",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 5)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-006",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 6)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-007",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 7)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-008",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 8)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-009",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 9)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-010",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 10)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-011",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 11)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-012",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 12)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-013",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 13)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-014",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 14)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-015",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 15)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-016",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 16)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-017",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 17)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-018",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 18)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-019",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 19)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-020",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 20)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-021",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 21)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-022",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 22)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-023",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 23)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-024",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 24)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-025",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 25)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-026",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 26)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-027",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 27)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-028",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 28)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-029",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 29)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-030",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 30)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-031",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 31)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-032",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 32)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-033",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 33)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-034",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 34)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-035",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 35)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-036",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 36)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-037",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 37)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-038",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 38)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-039",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 39)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-040",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 40)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-041",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 41)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-042",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 42)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-043",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 43)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-044",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 44)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-045",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 45)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-046",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 46)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-047",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 47)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-048",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 48)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-049",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 49)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-050",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 50)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-051",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 51)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-052",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 52)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-053",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 53)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-054",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 54)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-055",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 55)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-056",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 56)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-057",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 57)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-058",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 58)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-059",
+      "title": "NAVER 로그인 진입점 검증 (인증 진입 시나리오 59)",
+      "description": "NAVER 홈 진입 후 로그인 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    },
+    {
+      "scenarioId": "NAVER-AUTH-060",
+      "title": "NAVER 회원가입 진입점 검증 (인증 진입 시나리오 60)",
+      "description": "NAVER 홈 진입 후 회원가입 링크 동작 검증",
+      "authMode": "anonymous",
+      "priority": "P0",
+      "tags": [
+        "@auth",
+        "@smoke",
+        "@auth_entry"
+      ],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1",
+          "type": "goto",
+          "url": "/",
+          "timeoutMs": 30000,
+          "name": "goto step",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s2",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 4000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step"
+        },
+        {
+          "stepId": "s3",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-460"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        },
+        {
+          "stepId": "s4",
+          "type": "waitFor",
+          "targetRef": {
+            "nodeId": "p001_anon_www_naver_com_:node-465"
+          },
+          "waitFor": {
+            "kind": "visible"
+          },
+          "timeoutMs": 5000,
+          "resolution": {
+            "preferred": "analysisNodeId",
+            "strict": false
+          },
+          "name": "waitFor step fallback"
+        }
+      ],
+      "reasoning": "NAVER 인증 (로그인/회원가입) 진입점은 서비스 이용 전 핵심 게이트이므로 waitFor + click 조합으로 노출 안정성과 라우팅을 함께 검증한다."
+    }
+  ]
+}

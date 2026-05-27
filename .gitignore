@@ -1,67 +1,105 @@
-# ─── Secrets / 환경변수 (절대 커밋 금지) ─────────────────
+# Secrets and local environment
 .env
-.env.*.local
+.env.*
+!.env.example
+!.env.*.example
 *.pem
 *.key
+*.p12
+*.pfx
+*credentials*.json
 *-credentials.json
-*-service-account*.json
+*service-account*.json
+*service_account*.json
 gcp-key*.json
+application_default_credentials.json
+adc.json
+client_secret*.json
+.config/gcloud/
+.gcloud/
+secrets/
 
-# ─── 학습/추론 산출물 (대용량, 재생성 가능) ───────────────
-# data/
-# outputs/
-# checkpoints/
-# inference/model/
+# Large model, training, and inference artifacts
+outputs/
+checkpoints/
+runs/
+wandb/
+mlruns/
+lightning_logs/
+inference/model/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gguf
 
-# ─── 로그 / 임시파일 ─────────────────────────────────────
+# Generated or crawled training data that is too large for normal GitHub use
+v2/data/
+v2/outputs/
+v2/codex_out.json
+v3/data/
+v3/data_clean/
+v3/data_avoided/
+v3/data_ineligible/
+v3/data_thin/
+v3/data_old_bak/
+v3/data_teacher/
+v3/data_teacher_responses/
+v3/data_teacher_rejected/
+v3/data_teacher_paraphrased/
+v3/tmp/
+qa 분석/
+scratch/qa-sft-*.jsonl
+scratch/*.log
+
+# Logs and temporary files
 *.log
 debug.log
 logs/
-scratch/*.log
+tmp/
+temp/
+*.tmp
+.tmp*
+**/.tmp*
+*.bak
+_scheduler_test_ok.txt
 inference/stage*_watcher*.log
+v3/scripts/_*.log
+v3/scripts/training/_*.log
 
-# ─── Python ─────────────────────────────────────────────
+# Python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 .Python
 *.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# ─── Virtualenv ─────────────────────────────────────────
+# Virtualenv
 .venv/
 venv/
 env/
 .python-version
 
-# ─── IDE / OS ───────────────────────────────────────────
+# IDE and OS files
 .vscode/
 .idea/
 .claude/
 .DS_Store
 Thumbs.db
 
-# ─── HuggingFace cache ──────────────────────────────────
+# Dependency and package caches
 .cache/
-*.bin
+node_modules/
+*.tar
+*.zip
 
-# ─── 모델 가중치 (GitHub 100MB 제한 초과) ────────────────
-*.safetensors
-*.pth
-*.pt
-*.ckpt
-
-# ─── 분석 데이터 (도메인 특정, 커밋 신중) ────────────────
-# qa 분석/
-# qa 분석 v2/
-# files/qa-sft-*.jsonl
-# files/qa-sft-*.with-meta.jsonl
-
-# ─── 임시 / 작업물 ──────────────────────────────────────
-# scratch/qa-sft-*.jsonl
-# scratch/build_submit.log
-# TIL/
-
-# ─── Vertex 렌더된 yaml (개인 식별자 포함, 템플릿만 커밋) ──
+# Vertex rendered YAMLs may contain personal project/bucket settings.
+# Keep templates in Git.
 vertex_jobs/*.yaml
 !vertex_jobs/*.yaml.template

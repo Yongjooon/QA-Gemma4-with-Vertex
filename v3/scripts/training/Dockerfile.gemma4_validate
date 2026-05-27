@@ -1,0 +1,59 @@
+# Gemma 4 E4B-it 사전 검증 컨테이너 (Vertex Custom Job)
+# v2/scripts/training/Dockerfile.qwen3 fork. 다른 점:
+#   - transformers >=4.52 (Gemma 4 정식 지원 라인)
+#   - entrypoint = validate_gemma4.py
+#   - 학습 스크립트 copy 없음 (검증 전용)
+FROM nvidia/cuda:12.1.1-cudnn8-devel-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+    HF_HUB_ENABLE_HF_TRANSFER=1
+
+# System deps (v2 와 동일)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.10 python3-pip python3.10-dev python3.10-venv \
+    build-essential ninja-build git curl ca-certificates \
+    && ln -sf /usr/bin/python3.10 /usr/bin/python \
+    && ln -sf /usr/bin/python3.10 /usr/bin/python3 \
+    && rm -rf /var/lib/apt/lists/*
+
+# gcloud / gsutil (검증 결과 JSON 을 GCS 로 write)
+RUN curl -sSL https://sdk.cloud.google.com | bash -s -- --install-dir=/opt --disable-prompts \
+    && ln -sf /opt/google-cloud-sdk/bin/gsutil /usr/local/bin/gsutil \
+    && ln -sf /opt/google-cloud-sdk/bin/gcloud /usr/local/bin/gcloud
+
+RUN pip install --upgrade pip setuptools wheel packaging
+
+# torch 먼저 (flash-attn build 가 torch 필요)
+RUN pip install torch==2.4.0 --index-url https://download.pytorch.org/whl/cu121
+
+# Gemma 4 검증용 dep — v2 requirements 와 동일 라인 + transformers 4.52+ 강제
+RUN pip install \
+    "transformers>=4.52,<5" \
+    "peft>=0.13,<0.20" \
+    "trl>=0.11,<1.0" \
+    "bitsandbytes>=0.43,<0.50" \
+    "accelerate>=1.0,<2.0" \
+    "datasets>=2.20,<3.0" \
+    "sentencepiece>=0.2.0" \
+    "safetensors>=0.4.5,<0.6" \
+    "huggingface-hub>=0.25,<1.0" \
+    "hf-transfer>=0.1.6,<1.0" \
+    "google-cloud-storage>=2.18,<4.0" \
+    "gcsfs>=2024.6,<2026.0" \
+    "fsspec>=2024.6,<2026.0" \
+    "tiktoken>=0.7,<1.0"
+
+# Flash Attention 2 — v2 검증된 prebuilt wheel
+RUN pip install \
+    https://github.com/Dao-AILab/flash-attention/releases/download/v2.6.3/flash_attn-2.6.3+cu123torch2.4cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
+
+WORKDIR /workspace
+
+# 검증 스크립트만 복사 (학습 스크립트 X)
+COPY v3/scripts/training/validate_gemma4.py /workspace/validate_gemma4.py
+
+ENTRYPOINT ["python", "/workspace/validate_gemma4.py"]

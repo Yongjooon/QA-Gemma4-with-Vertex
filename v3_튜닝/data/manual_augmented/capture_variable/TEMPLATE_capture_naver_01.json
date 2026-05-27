@@ -1,0 +1,80 @@
+{
+  "suiteId": "NAVER-CAPTURE-001",
+  "title": "NAVER 동적 컨텐츠 변경 검증 (capture_variable)",
+  "description": "탭 클릭 전후 컨텐츠 텍스트가 변경되는지 capture + toChangeFromStored 로 검증",
+  "analysisContext": {
+    "analysisJobId": "MANUAL-AUG",
+    "finalUrl": "https://www.naver.com",
+    "pageTitle": "NAVER"
+  },
+  "environment": {
+    "baseURL": "https://www.naver.com", "locale": "ko-KR",
+    "viewport": {"width": 1920, "height": 1080}
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false, "maxStepRetries": 1, "timeoutMs": 15000,
+      "expectTimeoutMs": 5000, "captureOnFailure": true, "captureOnSuccess": false
+    },
+    "safety": {
+      "allowExternalNavigation": false, "allowFileUpload": false,
+      "allowDestructiveAction": false, "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "scenarioId": "NAVER-CAPTURE-001-S1",
+      "title": "뉴스스탠드 → 언론사 새소식 탭 전환 시 컨텐츠 영역 텍스트 변경 검증",
+      "description": "탭 클릭 전 컨텐츠 영역 텍스트 capture → 다른 탭 클릭 → 같은 영역 텍스트가 변경됨을 확인",
+      "authMode": "anonymous",
+      "priority": "P1",
+      "tags": ["@dynamic", "@capture", "@tab"],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1", "type": "goto",
+          "url": "/", "timeoutMs": 30000,
+          "name": "홈 진입", "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1", "type": "waitFor",
+          "targetRef": {"nodeId": "p001_anon_www_naver_com_:node-112"},
+          "waitFor": {"kind": "visible"}, "timeoutMs": 5000,
+          "resolution": {"preferred": "analysisRef", "strict": false},
+          "name": "뉴스스탠드 탭 노출 확인"
+        },
+        {
+          "stepId": "s2", "type": "capture",
+          "targetRef": {"nodeId": "p001_anon_www_naver_com_:node-130"},
+          "capture": {"kind": "text", "saveAs": "baseline_tab_content"},
+          "timeoutMs": 5000,
+          "resolution": {"preferred": "analysisRef", "strict": false},
+          "name": "기본 탭 컨텐츠 텍스트 캡처"
+        },
+        {
+          "stepId": "s3", "type": "click",
+          "targetRef": {"nodeId": "p001_anon_www_naver_com_:node-113"},
+          "timeoutMs": 5000,
+          "expectedSignals": [
+            {"type": "domChanged", "required": true}
+          ],
+          "resolution": {"preferred": "analysisRef", "strict": false},
+          "name": "언론사 새소식 탭 클릭"
+        },
+        {
+          "stepId": "s4", "type": "expect",
+          "assertion": {
+            "matcher": "toChangeFromStored",
+            "storedKey": "baseline_tab_content",
+            "targetRef": {"nodeId": "p001_anon_www_naver_com_:node-130"}
+          },
+          "timeoutMs": 5000,
+          "name": "탭 전환 후 컨텐츠 텍스트가 변경됨을 검증"
+        }
+      ],
+      "reasoning": "탭 클릭 시 동적으로 컨텐츠가 교체되는 동작 검증. capture(text) → 같은 페이지 click → toChangeFromStored 의 표준 동적 변경 검증 패턴 (URL 변경 비교 아님)."
+    }
+  ]
+}

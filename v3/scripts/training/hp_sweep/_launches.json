@@ -1,0 +1,50 @@
+[
+  {
+    "trial": {
+      "id": 1,
+      "name": "baseline",
+      "lr": 0.0001,
+      "lora_r": 32,
+      "lora_dropout": 0.1
+    },
+    "yaml": "C:\\Users\\SSAFY\\Documents\\A101 \ud14c\uc2a4\ud2b8\\vertex_Gemma4\\v3\\scripts\\training\\hp_sweep\\trial-1-baseline.yaml",
+    "display_name": "v3-hp-sweep-trial-1-baseline",
+    "job_id": "CustomJob [projects/YOUR_GCP_PROJECT_NUMBER/locations/us-central1/customJobs/8144206579692994560] is submitted successfully."
+  },
+  {
+    "trial": {
+      "id": 2,
+      "name": "high-lr",
+      "lr": 0.0002,
+      "lora_r": 32,
+      "lora_dropout": 0.1
+    },
+    "yaml": "C:\\Users\\SSAFY\\Documents\\A101 \ud14c\uc2a4\ud2b8\\vertex_Gemma4\\v3\\scripts\\training\\hp_sweep\\trial-2-high-lr.yaml",
+    "display_name": "v3-hp-sweep-trial-2-high-lr",
+    "job_id": "CustomJob [projects/YOUR_GCP_PROJECT_NUMBER/locations/us-central1/customJobs/1386555338823565312] is submitted successfully."
+  },
+  {
+    "trial": {
+      "id": 3,
+      "name": "large-r",
+      "lr": 0.0001,
+      "lora_r": 64,
+      "lora_dropout": 0.1
+    },
+    "yaml": "C:\\Users\\SSAFY\\Documents\\A101 \ud14c\uc2a4\ud2b8\\vertex_Gemma4\\v3\\scripts\\training\\hp_sweep\\trial-3-large-r.yaml",
+    "display_name": "v3-hp-sweep-trial-3-large-r",
+    "job_id": "CustomJob [projects/YOUR_GCP_PROJECT_NUMBER/locations/us-central1/customJobs/7716364615092797440] is submitted successfully."
+  },
+  {
+    "trial": {
+      "id": 4,
+      "name": "low-drop",
+      "lr": 0.0001,
+      "lora_r": 32,
+      "lora_dropout": 0.05
+    },
+    "yaml": "C:\\Users\\SSAFY\\Documents\\A101 \ud14c\uc2a4\ud2b8\\vertex_Gemma4\\v3\\scripts\\training\\hp_sweep\\trial-4-low-drop.yaml",
+    "display_name": "v3-hp-sweep-trial-4-low-drop",
+    "job_id": "CustomJob [projects/YOUR_GCP_PROJECT_NUMBER/locations/us-central1/customJobs/2198047696680386560] is submitted successfully."
+  }
+]

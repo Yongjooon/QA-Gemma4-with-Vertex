@@ -1,0 +1,58 @@
+# v3 Step 7-1: merge Stage A LoRA adapter into the Qwen3-8B base model.
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 300
+    replicaCount: 1
+    containerSpec:
+      imageUri: us-central1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/gemma-training/qwen3-stage-a-v3:latest
+      command:
+        - /bin/bash
+        - -lc
+      args:
+        - |
+          set -euo pipefail
+
+          export HF_HOME=/tmp/hf_cache
+          export TRANSFORMERS_CACHE=/tmp/hf_cache
+          export HF_HUB_ENABLE_HF_TRANSFER=1
+
+          STAGE_A_GCS="gs://YOUR_GCS_BUCKET/v3/outputs/qwen3-stage-a-v1"
+          MERGED_GCS="gs://YOUR_GCS_BUCKET/v3/outputs/qwen3-stage-a-merged"
+          ADAPTER_DIR="/tmp/v3/stage_a_adapter"
+          MERGED_DIR="/tmp/v3/qwen3-stage-a-merged"
+
+          mkdir -p "${ADAPTER_DIR}" "${MERGED_DIR}" "${HF_HOME}"
+
+          gsutil cp "${STAGE_A_GCS}/adapter_config.json" "${ADAPTER_DIR}/"
+          gsutil cp "${STAGE_A_GCS}/adapter_model.safetensors" "${ADAPTER_DIR}/"
+          gsutil -m cp "${STAGE_A_GCS}/tokenizer"* "${ADAPTER_DIR}/" || true
+          gsutil cp "${STAGE_A_GCS}/special_tokens_map.json" "${ADAPTER_DIR}/" || true
+          gsutil cp "${STAGE_A_GCS}/generation_config.json" "${ADAPTER_DIR}/" || true
+
+          python /workspace/merge_qwen3_lora.py \
+            --base_model Qwen/Qwen3-8B \
+            --adapter "${ADAPTER_DIR}" \
+            --output "${MERGED_DIR}" \
+            --dtype bfloat16 \
+            --device auto
+
+          gsutil -m rsync -r "${MERGED_DIR}" "${MERGED_GCS}"
+          gsutil ls "${MERGED_GCS}/"
+      env:
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: "expandable_segments:True"
+        - name: HF_HOME
+          value: "/tmp/hf_cache"
+        - name: TRANSFORMERS_CACHE
+          value: "/tmp/hf_cache"
+        - name: HF_HUB_ENABLE_HF_TRANSFER
+          value: "1"
+scheduling:
+  strategy: FLEX_START
+  maxWaitDuration: 86400s
+  restartJobOnWorkerRestart: false

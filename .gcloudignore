@@ -1,23 +1,12 @@
-.git
-.vscode
-__pycache__
-*.pyc
-*.pyo
-*.pyd
-.Python
-.env
-.venv
-venv
-env
-data
-outputs
-checkpoints
-*.log
-debug.log
-TIL
-files/qa-sft-*.jsonl
-files/qa-sft-*.with-meta.jsonl
-scratch
-*.md
-testInput
-example_data
+# 모든 것 ignore (whitelist 방식)
+*
+# 단 이 파일들만 포함
+!v2/
+v2/*
+!v2/scripts/
+v2/scripts/*
+!v2/scripts/training/
+!v2/scripts/v2_compact_inputs.py
+!v2/scripts/v2_validate_suite.py
+!v2/scripts/v2_eval_runner_qwen3.py
+!.gcloudignore

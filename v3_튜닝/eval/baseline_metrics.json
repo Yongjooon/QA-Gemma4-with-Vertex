@@ -1,0 +1,55 @@
+{
+  "n_scenarios": 60,
+  "all_step_types_distribution": {
+    "waitFor": 156
+  },
+  "unique_step_types": 1,
+  "unique_nodeIds": 2,
+  "unique_titles": 60,
+  "title_uniqueness_ratio": 1.0,
+  "priority_distribution": {
+    "P0": 60
+  },
+  "tag_distribution": {
+    "@auth": 60,
+    "@smoke": 60,
+    "@auth_entry": 60
+  },
+  "gates": {
+    "step_type_diversity_per_scenario": {
+      "value": 1.0,
+      "gate": 2.5,
+      "pass": false
+    },
+    "unique_nodeIds_per_scenario": {
+      "value": 0.033,
+      "gate": 0.3,
+      "pass": false
+    },
+    "category_coverage": {
+      "value": 2,
+      "categories": [
+        "@auth",
+        "@auth_entry"
+      ],
+      "gate": 4,
+      "pass": false
+    },
+    "multi_page_coverage": {
+      "value": 1,
+      "paths": [
+        "/"
+      ],
+      "total_pages_available": null,
+      "pass": null
+    },
+    "reasoning_duplication_rate": {
+      "value": 1.0,
+      "gate_max": 0.3,
+      "pass": false
+    }
+  },
+  "gates_passed": 0,
+  "gates_total_measurable": 4,
+  "gates_pass_rate": 0.0
+}

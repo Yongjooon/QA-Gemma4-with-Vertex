@@ -1,0 +1,115 @@
+{
+  "suiteId": "NAVER-MULTIPAGE-001",
+  "title": "NAVER 다중 페이지 traversal (multi_page 카테고리 보강)",
+  "description": "/ → /NOTICE → /more.html 3페이지를 순차 방문하며 각 페이지의 핵심 요소 검증",
+  "analysisContext": {
+    "analysisJobId": "MANUAL-AUG",
+    "finalUrl": "https://www.naver.com",
+    "pageTitle": "NAVER"
+  },
+  "environment": {
+    "baseURL": "https://www.naver.com", "locale": "ko-KR",
+    "viewport": {"width": 1920, "height": 1080}
+  },
+  "defaults": {
+    "executionPolicy": {
+      "stopOnFailure": false, "maxStepRetries": 1, "timeoutMs": 15000,
+      "expectTimeoutMs": 5000, "captureOnFailure": true, "captureOnSuccess": false
+    },
+    "safety": {
+      "allowExternalNavigation": false, "allowFileUpload": false,
+      "allowDestructiveAction": false, "allowSensitiveAuthAction": false
+    }
+  },
+  "scenarios": [
+    {
+      "scenarioId": "NAVER-MULTIPAGE-001-S1",
+      "title": "홈 → 공지사항 페이지 이동 및 이용약관 링크 확인",
+      "description": "홈에서 공지 페이지(/NOTICE) 진입 → 이용약관 detail link 노출 검증",
+      "authMode": "anonymous",
+      "priority": "P1",
+      "tags": ["@navigation", "@content", "@detail_link"],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1", "type": "goto",
+          "url": "/NOTICE", "timeoutMs": 30000,
+          "name": "공지사항 페이지 진입",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1", "type": "waitFor",
+          "targetRef": {"nodeId": "p002_anon_www_naver_com_NOTICE:node-39"},
+          "waitFor": {"kind": "visible"}, "timeoutMs": 5000,
+          "resolution": {"preferred": "analysisRef", "strict": false},
+          "name": "이용약관 링크 노출 확인"
+        },
+        {
+          "stepId": "s2", "type": "expect",
+          "assertion": {
+            "matcher": "toContainText",
+            "value": "이용약관",
+            "targetRef": {"nodeId": "p002_anon_www_naver_com_NOTICE:node-39"}
+          },
+          "timeoutMs": 5000,
+          "name": "이용약관 텍스트 정확성 검증"
+        },
+        {
+          "stepId": "s3", "type": "expect",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "/NOTICE"
+          },
+          "timeoutMs": 5000,
+          "name": "현재 URL 공지사항 페이지 검증"
+        }
+      ],
+      "reasoning": "단일 시나리오로 /NOTICE 페이지 detail_link 검증. 이용약관/청소년보호정책 등 정책 링크 노출 확인이 공지사항 페이지 핵심 검증 요소."
+    },
+    {
+      "scenarioId": "NAVER-MULTIPAGE-001-S2",
+      "title": "전체서비스 페이지 진입 후 외부 서비스 링크 노출 검증",
+      "description": "more.html 진입 → 가계부/날씨/뉴스 등 외부 서비스 링크 노출 확인",
+      "authMode": "anonymous",
+      "priority": "P1",
+      "tags": ["@navigation", "@external", "@external_link"],
+      "data": {},
+      "preconditions": [
+        {
+          "stepId": "pre-1", "type": "goto",
+          "url": "/more.html", "timeoutMs": 30000,
+          "name": "전체서비스 페이지 진입",
+          "waitUntil": "domcontentloaded"
+        }
+      ],
+      "steps": [
+        {
+          "stepId": "s1", "type": "waitFor",
+          "targetRef": {"nodeId": "p003_anon_www_naver_com_more_html:node-29"},
+          "waitFor": {"kind": "visible"}, "timeoutMs": 5000,
+          "resolution": {"preferred": "analysisRef", "strict": false},
+          "name": "가계부 외부 링크 노출 확인"
+        },
+        {
+          "stepId": "s2", "type": "waitFor",
+          "targetRef": {"nodeId": "p003_anon_www_naver_com_more_html:node-46"},
+          "waitFor": {"kind": "visible"}, "timeoutMs": 5000,
+          "resolution": {"preferred": "analysisRef", "strict": false},
+          "name": "날씨 외부 링크 노출 확인"
+        },
+        {
+          "stepId": "s3", "type": "expect",
+          "assertion": {
+            "matcher": "toContainURL",
+            "value": "/more.html"
+          },
+          "timeoutMs": 5000,
+          "name": "현재 URL 전체서비스 페이지 검증"
+        }
+      ],
+      "reasoning": "more.html 의 외부 서비스 디렉터리 역할 검증. 두 개의 external_link 노출과 URL 일치성을 동시에 확인."
+    }
+  ]
+}

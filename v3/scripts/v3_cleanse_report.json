@@ -1,0 +1,1512 @@
+{
+  "totals": {
+    "n_scenarios": 14614,
+    "clean": 12762,
+    "avoided": 1522,
+    "ineligible": 330
+  },
+  "fixes": {
+    "page_target_normalize": 145,
+    "signal_popupOpened_to_popupUrlContains": 6,
+    "signal_popup_url_empty": 4,
+    "signal_popup_url_derived": 2,
+    "capture_kind_inferred_text": 13,
+    "step_type_action_to_click": 24
+  },
+  "sites": [
+    {
+      "site": "11st",
+      "n_parts": 3,
+      "n_scenarios": 102,
+      "clean": 74,
+      "avoided": 2,
+      "ineligible": 26,
+      "avoid_paths": [
+        "/amazon/main"
+      ]
+    },
+    {
+      "site": "29cm",
+      "n_parts": 3,
+      "n_scenarios": 107,
+      "clean": 86,
+      "avoided": 0,
+      "ineligible": 21,
+      "avoid_paths": []
+    },
+    {
+      "site": "4insure",
+      "n_parts": 3,
+      "n_scenarios": 127,
+      "clean": 92,
+      "avoided": 0,
+      "ineligible": 35,
+      "avoid_paths": []
+    },
+    {
+      "site": "DC인사이드",
+      "n_parts": 3,
+      "n_scenarios": 42,
+      "clean": 18,
+      "avoided": 24,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/"
+      ]
+    },
+    {
+      "site": "Velog",
+      "n_parts": 3,
+      "n_scenarios": 102,
+      "clean": 102,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/@jack_7711/%EB%85%BC%EB%AC%B8-%EB%A6%AC%EB%B7%B0-PersonaVLM-Long-Term-Personalized-Multimodal-LLMs"
+      ]
+    },
+    {
+      "site": "aladin",
+      "n_parts": 3,
+      "n_scenarios": 123,
+      "clean": 92,
+      "avoided": 5,
+      "ineligible": 26,
+      "avoid_paths": [
+        "/home/webookmain.aspx",
+        "/home/wonlymain.aspx",
+        "/mybookshop/main.aspx",
+        "/supplier/wmain.aspx"
+      ]
+    },
+    {
+      "site": "allways",
+      "n_parts": 3,
+      "n_scenarios": 129,
+      "clean": 123,
+      "avoided": 0,
+      "ineligible": 6,
+      "avoid_paths": []
+    },
+    {
+      "site": "amazon",
+      "n_parts": 3,
+      "n_scenarios": 122,
+      "clean": 104,
+      "avoided": 10,
+      "ineligible": 8,
+      "avoid_paths": [
+        "/-/ko/Amazon-Video/b",
+        "/-/ko/dp/B0CHTVMXZJ"
+      ]
+    },
+    {
+      "site": "archive",
+      "n_parts": 3,
+      "n_scenarios": 146,
+      "clean": 146,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "arxiv",
+      "n_parts": 3,
+      "n_scenarios": 100,
+      "clean": 79,
+      "avoided": 0,
+      "ineligible": 21,
+      "avoid_paths": []
+    },
+    {
+      "site": "asana",
+      "n_parts": 3,
+      "n_scenarios": 73,
+      "clean": 54,
+      "avoided": 16,
+      "ineligible": 3,
+      "avoid_paths": [
+        "/id",
+        "/ja"
+      ]
+    },
+    {
+      "site": "auction",
+      "n_parts": 3,
+      "n_scenarios": 103,
+      "clean": 98,
+      "avoided": 0,
+      "ineligible": 5,
+      "avoid_paths": []
+    },
+    {
+      "site": "audible",
+      "n_parts": 3,
+      "n_scenarios": 93,
+      "clean": 69,
+      "avoided": 18,
+      "ineligible": 6,
+      "avoid_paths": [
+        "/about",
+        "/blog"
+      ]
+    },
+    {
+      "site": "baemin",
+      "n_parts": 3,
+      "n_scenarios": 107,
+      "clean": 105,
+      "avoided": 0,
+      "ineligible": 2,
+      "avoid_paths": []
+    },
+    {
+      "site": "bestbuy",
+      "n_parts": 3,
+      "n_scenarios": 109,
+      "clean": 109,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "bluesky",
+      "n_parts": 3,
+      "n_scenarios": 101,
+      "clean": 96,
+      "avoided": 0,
+      "ineligible": 5,
+      "avoid_paths": []
+    },
+    {
+      "site": "bunjang",
+      "n_parts": 3,
+      "n_scenarios": 105,
+      "clean": 80,
+      "avoided": 23,
+      "ineligible": 2,
+      "avoid_paths": [
+        "/",
+        "/login"
+      ]
+    },
+    {
+      "site": "calendly",
+      "n_parts": 3,
+      "n_scenarios": 116,
+      "clean": 112,
+      "avoided": 4,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/contact"
+      ]
+    },
+    {
+      "site": "claude",
+      "n_parts": 3,
+      "n_scenarios": 111,
+      "clean": 111,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "codeit",
+      "n_parts": 3,
+      "n_scenarios": 105,
+      "clean": 68,
+      "avoided": 37,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/faq",
+        "/kdc/courses",
+        "/promotions/lifelong-education-voucher"
+      ]
+    },
+    {
+      "site": "comic_naver",
+      "n_parts": 3,
+      "n_scenarios": 112,
+      "clean": 112,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/cuts/explore"
+      ]
+    },
+    {
+      "site": "costco",
+      "n_parts": 3,
+      "n_scenarios": 101,
+      "clean": 101,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "coupangeats",
+      "n_parts": 2,
+      "n_scenarios": 30,
+      "clean": 30,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "daangn",
+      "n_parts": 3,
+      "n_scenarios": 101,
+      "clean": 89,
+      "avoided": 12,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/kr/jobs/s"
+      ]
+    },
+    {
+      "site": "dabang",
+      "n_parts": 3,
+      "n_scenarios": 102,
+      "clean": 100,
+      "avoided": 2,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/map/apt",
+        "/map/officetel",
+        "/sale-in-lots/guide/calculator"
+      ]
+    },
+    {
+      "site": "dailymotion",
+      "n_parts": 3,
+      "n_scenarios": 71,
+      "clean": 65,
+      "avoided": 6,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/kr",
+        "/signin",
+        "/us"
+      ]
+    },
+    {
+      "site": "daisomall",
+      "n_parts": 3,
+      "n_scenarios": 105,
+      "clean": 101,
+      "avoided": 4,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/ds/diy/C109",
+        "/ds/new_club",
+        "/ms/msg/SCR_MSG_0019"
+      ]
+    },
+    {
+      "site": "dcwiki",
+      "n_parts": 3,
+      "n_scenarios": 106,
+      "clean": 98,
+      "avoided": 8,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/wiki/%EB%8C%80%EB%AC%B8"
+      ]
+    },
+    {
+      "site": "discogs",
+      "n_parts": 3,
+      "n_scenarios": 70,
+      "clean": 22,
+      "avoided": 48,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/artist/15885-Michael-Jackson",
+        "/artist/45467-Pink-Floyd",
+        "/artist/8760",
+        "/artist/{id}"
+      ]
+    },
+    {
+      "site": "disneyplus",
+      "n_parts": 3,
+      "n_scenarios": 105,
+      "clean": 105,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/identity/sign-up",
+        "/ko-kr/identity/login"
+      ]
+    },
+    {
+      "site": "dropbox",
+      "n_parts": 3,
+      "n_scenarios": 87,
+      "clean": 81,
+      "avoided": 6,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/contact-sales",
+        "/product-updates"
+      ]
+    },
+    {
+      "site": "dt",
+      "n_parts": 3,
+      "n_scenarios": 103,
+      "clean": 95,
+      "avoided": 8,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/opinion",
+        "/pdf"
+      ]
+    },
+    {
+      "site": "ebay",
+      "n_parts": 3,
+      "n_scenarios": 56,
+      "clean": 39,
+      "avoided": 17,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/globaldeals",
+        "/sl/sell"
+      ]
+    },
+    {
+      "site": "ei",
+      "n_parts": 3,
+      "n_scenarios": 101,
+      "clean": 101,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "en_wikipedia",
+      "n_parts": 3,
+      "n_scenarios": 26,
+      "clean": 26,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "facebook",
+      "n_parts": 3,
+      "n_scenarios": 107,
+      "clean": 91,
+      "avoided": 16,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/payments_terms/licenses",
+        "/payments_terms/privacy",
+        "/privacy/policy/version/{id}"
+      ]
+    },
+    {
+      "site": "fastcampus",
+      "n_parts": 3,
+      "n_scenarios": 56,
+      "clean": 26,
+      "avoided": 30,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/community",
+        "/event_online_202605recom"
+      ]
+    },
+    {
+      "site": "figma",
+      "n_parts": 3,
+      "n_scenarios": 55,
+      "clean": 55,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/ko-kr/release-notes"
+      ]
+    },
+    {
+      "site": "genie",
+      "n_parts": 3,
+      "n_scenarios": 105,
+      "clean": 105,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/"
+      ]
+    },
+    {
+      "site": "genius",
+      "n_parts": 3,
+      "n_scenarios": 5,
+      "clean": 5,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "getyourguide",
+      "n_parts": 3,
+      "n_scenarios": 108,
+      "clean": 108,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "github",
+      "n_parts": 3,
+      "n_scenarios": 106,
+      "clean": 106,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "gmarket",
+      "n_parts": 3,
+      "n_scenarios": 9,
+      "clean": 9,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "goodoc",
+      "n_parts": 3,
+      "n_scenarios": 102,
+      "clean": 102,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "google",
+      "n_parts": 3,
+      "n_scenarios": 38,
+      "clean": 38,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "gsshop",
+      "n_parts": 3,
+      "n_scenarios": 92,
+      "clean": 92,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/cust/custCent/main.gs"
+      ]
+    },
+    {
+      "site": "hashnode",
+      "n_parts": 3,
+      "n_scenarios": 76,
+      "clean": 18,
+      "avoided": 58,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/posts/vcf-secret-store-eso/69f937fa46610fd60644427d",
+        "/search"
+      ]
+    },
+    {
+      "site": "hira",
+      "n_parts": 3,
+      "n_scenarios": 106,
+      "clean": 104,
+      "avoided": 2,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/main.do",
+        "/npay/index.do"
+      ]
+    },
+    {
+      "site": "hrblock",
+      "n_parts": 3,
+      "n_scenarios": 121,
+      "clean": 55,
+      "avoided": 66,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/filing-options-and-products",
+        "/tax-center",
+        "/tax-offices"
+      ]
+    },
+    {
+      "site": "huggingface",
+      "n_parts": 3,
+      "n_scenarios": 119,
+      "clean": 115,
+      "avoided": 4,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/spaces"
+      ]
+    },
+    {
+      "site": "hyundaicard",
+      "n_parts": 3,
+      "n_scenarios": 104,
+      "clean": 104,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "ikea",
+      "n_parts": 3,
+      "n_scenarios": 140,
+      "clean": 110,
+      "avoided": 30,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/global/en/our-business",
+        "/kr/ko"
+      ]
+    },
+    {
+      "site": "inflearn",
+      "n_parts": 3,
+      "n_scenarios": 102,
+      "clean": 63,
+      "avoided": 39,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/courses/Applied-ai",
+        "/courses/artificial-intelligence",
+        "/courses/it-programming"
+      ]
+    },
+    {
+      "site": "instagram",
+      "n_parts": 3,
+      "n_scenarios": 104,
+      "clean": 101,
+      "avoided": 3,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/accounts/emailsignup",
+        "/popular"
+      ]
+    },
+    {
+      "site": "inven",
+      "n_parts": 3,
+      "n_scenarios": 104,
+      "clean": 97,
+      "avoided": 7,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/buer",
+        "/webzine/game"
+      ]
+    },
+    {
+      "site": "jobkorea",
+      "n_parts": 3,
+      "n_scenarios": 105,
+      "clean": 21,
+      "avoided": 83,
+      "ineligible": 1,
+      "avoid_paths": [
+        "/Theme/entry-level-internship"
+      ]
+    },
+    {
+      "site": "kakao_developers",
+      "n_parts": 3,
+      "n_scenarios": 110,
+      "clean": 108,
+      "avoided": 2,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/docs/latest/ko/getting-started/quota"
+      ]
+    },
+    {
+      "site": "kakaobank",
+      "n_parts": 3,
+      "n_scenarios": 100,
+      "clean": 100,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "kakaocorp",
+      "n_parts": 3,
+      "n_scenarios": 100,
+      "clean": 100,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "kbsec",
+      "n_parts": 3,
+      "n_scenarios": 146,
+      "clean": 146,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "kbstar",
+      "n_parts": 3,
+      "n_scenarios": 117,
+      "clean": 117,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "kebhana",
+      "n_parts": 3,
+      "n_scenarios": 109,
+      "clean": 17,
+      "avoided": 92,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/common/login.do",
+        "/cont/mall/mall08/mall0805/index.jsp",
+        "/index.html"
+      ]
+    },
+    {
+      "site": "ko_wikipedia",
+      "n_parts": 3,
+      "n_scenarios": 100,
+      "clean": 91,
+      "avoided": 8,
+      "ineligible": 1,
+      "avoid_paths": [
+        "/wiki/%ED%8A%B9%EC%88%98:%EC%B5%9C%EA%B7%BC%EB%B0%94%EB%80%9C"
+      ]
+    },
+    {
+      "site": "korail",
+      "n_parts": 3,
+      "n_scenarios": 116,
+      "clean": 96,
+      "avoided": 20,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/ticket/main",
+        "/tour/main"
+      ]
+    },
+    {
+      "site": "lastfm",
+      "n_parts": 3,
+      "n_scenarios": 102,
+      "clean": 102,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "law",
+      "n_parts": 3,
+      "n_scenarios": 100,
+      "clean": 97,
+      "avoided": 0,
+      "ineligible": 3,
+      "avoid_paths": []
+    },
+    {
+      "site": "lemonde",
+      "n_parts": 3,
+      "n_scenarios": 106,
+      "clean": 106,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/"
+      ]
+    },
+    {
+      "site": "linear",
+      "n_parts": 3,
+      "n_scenarios": 107,
+      "clean": 84,
+      "avoided": 23,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/docs",
+        "/now"
+      ]
+    },
+    {
+      "site": "linkedin",
+      "n_parts": 3,
+      "n_scenarios": 112,
+      "clean": 60,
+      "avoided": 43,
+      "ineligible": 9,
+      "avoid_paths": [
+        "/",
+        "/help/linkedin/answer/a1341216/updates-to-user-agreement-and-privacy-policy",
+        "/jobs/search",
+        "/learning/search",
+        "/login/ko"
+      ]
+    },
+    {
+      "site": "loom",
+      "n_parts": 3,
+      "n_scenarios": 110,
+      "clean": 103,
+      "avoided": 7,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/connect/enterprise"
+      ]
+    },
+    {
+      "site": "lottecinema",
+      "n_parts": 3,
+      "n_scenarios": 101,
+      "clean": 96,
+      "avoided": 5,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/NLCHS/Customer"
+      ]
+    },
+    {
+      "site": "map_kakao",
+      "n_parts": 3,
+      "n_scenarios": 112,
+      "clean": 0,
+      "avoided": 112,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/etc/scrap.jsp",
+        "/iptargeting/form",
+        "/subway/subwayLinemapLink"
+      ]
+    },
+    {
+      "site": "map_naver",
+      "n_parts": 3,
+      "n_scenarios": 114,
+      "clean": 114,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "marriott",
+      "n_parts": 3,
+      "n_scenarios": 119,
+      "clean": 119,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "mastodon",
+      "n_parts": 3,
+      "n_scenarios": 105,
+      "clean": 105,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/@Mastodon/{id}"
+      ]
+    },
+    {
+      "site": "mdn",
+      "n_parts": 3,
+      "n_scenarios": 104,
+      "clean": 104,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "megabox",
+      "n_parts": 3,
+      "n_scenarios": 125,
+      "clean": 119,
+      "avoided": 6,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/benefit/discount/guide",
+        "/booking/privatebooking",
+        "/booking/timetable"
+      ]
+    },
+    {
+      "site": "melon",
+      "n_parts": 3,
+      "n_scenarios": 103,
+      "clean": 89,
+      "avoided": 14,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/chart/age/index.htm",
+        "/index.htm",
+        "/melonaward/weekAward.htm",
+        "/musicstory/inform.htm"
+      ]
+    },
+    {
+      "site": "melon_ticket",
+      "n_parts": 3,
+      "n_scenarios": 102,
+      "clean": 102,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "microsoft",
+      "n_parts": 3,
+      "n_scenarios": 123,
+      "clean": 76,
+      "avoided": 47,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/ko-kr/education/students",
+        "/ko-kr/microsoft-365/p/microsoft-365-family/cfq7ttc0k5dm",
+        "/ko-kr/microsoft-365/p/microsoft-365-premium/cfq7ttc11z3q"
+      ]
+    },
+    {
+      "site": "miraeasset",
+      "n_parts": 3,
+      "n_scenarios": 110,
+      "clean": 110,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "moduparking",
+      "n_parts": 3,
+      "n_scenarios": 105,
+      "clean": 105,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "mt",
+      "n_parts": 3,
+      "n_scenarios": 111,
+      "clean": 111,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "music_apple",
+      "n_parts": 3,
+      "n_scenarios": 108,
+      "clean": 77,
+      "avoided": 31,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/us/search"
+      ]
+    },
+    {
+      "site": "musinsa",
+      "n_parts": 3,
+      "n_scenarios": 116,
+      "clean": 116,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "myrealtrip",
+      "n_parts": 3,
+      "n_scenarios": 105,
+      "clean": 98,
+      "avoided": 7,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/rentacar",
+        "/rentacar/products"
+      ]
+    },
+    {
+      "site": "naver",
+      "n_parts": 3,
+      "n_scenarios": 127,
+      "clean": 81,
+      "avoided": 41,
+      "ineligible": 5,
+      "avoid_paths": [
+        "/"
+      ]
+    },
+    {
+      "site": "newegg",
+      "n_parts": 3,
+      "n_scenarios": 103,
+      "clean": 103,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "nhis",
+      "n_parts": 3,
+      "n_scenarios": 112,
+      "clean": 112,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "nocutnews",
+      "n_parts": 3,
+      "n_scenarios": 114,
+      "clean": 93,
+      "avoided": 21,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/subscribe"
+      ]
+    },
+    {
+      "site": "nonghyup",
+      "n_parts": 3,
+      "n_scenarios": 108,
+      "clean": 108,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/eng/nacf/current/history.do"
+      ]
+    },
+    {
+      "site": "npmjs",
+      "n_parts": 3,
+      "n_scenarios": 103,
+      "clean": 103,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "nts",
+      "n_parts": 3,
+      "n_scenarios": 120,
+      "clean": 116,
+      "avoided": 0,
+      "ineligible": 4,
+      "avoid_paths": []
+    },
+    {
+      "site": "ohouse",
+      "n_parts": 3,
+      "n_scenarios": 109,
+      "clean": 89,
+      "avoided": 20,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/contacts/new",
+        "/store/category",
+        "/usepolicy",
+        "/users/sign_in"
+      ]
+    },
+    {
+      "site": "oliveyoung",
+      "n_parts": 3,
+      "n_scenarios": 121,
+      "clean": 54,
+      "avoided": 65,
+      "ineligible": 2,
+      "avoid_paths": [
+        "/",
+        "/store/goods/getGoodsDetail.do"
+      ]
+    },
+    {
+      "site": "openstreetmap",
+      "n_parts": 3,
+      "n_scenarios": 117,
+      "clean": 117,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "page_kakao",
+      "n_parts": 3,
+      "n_scenarios": 108,
+      "clean": 107,
+      "avoided": 1,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/day-of-week"
+      ]
+    },
+    {
+      "site": "papago",
+      "n_parts": 3,
+      "n_scenarios": 106,
+      "clean": 98,
+      "avoided": 0,
+      "ineligible": 8,
+      "avoid_paths": []
+    },
+    {
+      "site": "pypi",
+      "n_parts": 3,
+      "n_scenarios": 105,
+      "clean": 78,
+      "avoided": 27,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/account/login",
+        "/project/requests",
+        "/project/wheel"
+      ]
+    },
+    {
+      "site": "quora",
+      "n_parts": 3,
+      "n_scenarios": 105,
+      "clean": 105,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "reuters",
+      "n_parts": 3,
+      "n_scenarios": 109,
+      "clean": 99,
+      "avoided": 0,
+      "ineligible": 10,
+      "avoid_paths": []
+    },
+    {
+      "site": "robinhood.comusenaboutsignup",
+      "n_parts": 3,
+      "n_scenarios": 110,
+      "clean": 66,
+      "avoided": 44,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/sitemap.html",
+        "/us/en/about/crypto",
+        "/us/en/about/trading",
+        "/us/en/legend",
+        "/us/en/prediction-markets",
+        "/us/en/strategies"
+      ]
+    },
+    {
+      "site": "ruliweb",
+      "n_parts": 3,
+      "n_scenarios": 117,
+      "clean": 114,
+      "avoided": 0,
+      "ineligible": 3,
+      "avoid_paths": []
+    },
+    {
+      "site": "salesforce",
+      "n_parts": 3,
+      "n_scenarios": 110,
+      "clean": 106,
+      "avoided": 4,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/kr/small-business/starter"
+      ]
+    },
+    {
+      "site": "samsungcard",
+      "n_parts": 3,
+      "n_scenarios": 117,
+      "clean": 117,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/personal/certification/registration/UHPPCC0301M0.jsp"
+      ]
+    },
+    {
+      "site": "saramin",
+      "n_parts": 3,
+      "n_scenarios": 111,
+      "clean": 111,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "shinhan",
+      "n_parts": 3,
+      "n_scenarios": 102,
+      "clean": 102,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "shinhancard",
+      "n_parts": 3,
+      "n_scenarios": 110,
+      "clean": 110,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "siwonschool",
+      "n_parts": 3,
+      "n_scenarios": 127,
+      "clean": 120,
+      "avoided": 0,
+      "ineligible": 7,
+      "avoid_paths": []
+    },
+    {
+      "site": "srt",
+      "n_parts": 3,
+      "n_scenarios": 130,
+      "clean": 127,
+      "avoided": 3,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/main.do"
+      ]
+    },
+    {
+      "site": "ssg",
+      "n_parts": 3,
+      "n_scenarios": 109,
+      "clean": 104,
+      "avoided": 0,
+      "ineligible": 5,
+      "avoid_paths": []
+    },
+    {
+      "site": "stackoverflow",
+      "n_parts": 3,
+      "n_scenarios": 104,
+      "clean": 104,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "stripe",
+      "n_parts": 3,
+      "n_scenarios": 106,
+      "clean": 44,
+      "avoided": 58,
+      "ineligible": 4,
+      "avoid_paths": [
+        "/customers/amazon",
+        "/newsroom/news/stripe-openai-instant-checkout"
+      ]
+    },
+    {
+      "site": "sturbotax.intuit.com",
+      "n_parts": 3,
+      "n_scenarios": 106,
+      "clean": 93,
+      "avoided": 0,
+      "ineligible": 13,
+      "avoid_paths": []
+    },
+    {
+      "site": "substack",
+      "n_parts": 3,
+      "n_scenarios": 106,
+      "clean": 106,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "tenbyten",
+      "n_parts": 3,
+      "n_scenarios": 113,
+      "clean": 111,
+      "avoided": 2,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/forums/index.asp"
+      ]
+    },
+    {
+      "site": "theguardian",
+      "n_parts": 3,
+      "n_scenarios": 108,
+      "clean": 69,
+      "avoided": 39,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/business/2026/may/06/totally-grounded-how-the-jet-fuel-crisis-could-change-our-summer-holidays-and-world-history",
+        "/commentisfree",
+        "/media/ng-interactive/2026/may/06/how-to-survive-the-information-crisis-we-once-talked-about-fake-news-now-reality-itself-feels-fake",
+        "/sport"
+      ]
+    },
+    {
+      "site": "tiktok",
+      "n_parts": 3,
+      "n_scenarios": 112,
+      "clean": 112,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "toss",
+      "n_parts": 3,
+      "n_scenarios": 107,
+      "clean": 103,
+      "avoided": 4,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/career",
+        "/ethics"
+      ]
+    },
+    {
+      "site": "twitch",
+      "n_parts": 3,
+      "n_scenarios": 115,
+      "clean": 85,
+      "avoided": 0,
+      "ineligible": 30,
+      "avoid_paths": []
+    },
+    {
+      "site": "vimeo",
+      "n_parts": 3,
+      "n_scenarios": 105,
+      "clean": 47,
+      "avoided": 58,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/integrations",
+        "/ondemand"
+      ]
+    },
+    {
+      "site": "wanted",
+      "n_parts": 3,
+      "n_scenarios": 108,
+      "clean": 102,
+      "avoided": 6,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/career_connect",
+        "/gigs/premium"
+      ]
+    },
+    {
+      "site": "watcha",
+      "n_parts": 3,
+      "n_scenarios": 107,
+      "clean": 96,
+      "avoided": 11,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/search"
+      ]
+    },
+    {
+      "site": "wavve",
+      "n_parts": 3,
+      "n_scenarios": 117,
+      "clean": 115,
+      "avoided": 0,
+      "ineligible": 2,
+      "avoid_paths": []
+    },
+    {
+      "site": "web.archive",
+      "n_parts": 3,
+      "n_scenarios": 128,
+      "clean": 128,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "webex",
+      "n_parts": 3,
+      "n_scenarios": 115,
+      "clean": 106,
+      "avoided": 9,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/downloads.html",
+        "/us/en/devices.html",
+        "/us/en/devices/room-devices.html",
+        "/us/en/products/customer-experience.html"
+      ]
+    },
+    {
+      "site": "wetransfer",
+      "n_parts": 3,
+      "n_scenarios": 110,
+      "clean": 110,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "wikidata",
+      "n_parts": 3,
+      "n_scenarios": 110,
+      "clean": 27,
+      "avoided": 83,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/wiki/Special:NewItem",
+        "/wiki/Wikidata:Main_Page",
+        "/wiki/Wikidata:Project_chat"
+      ]
+    },
+    {
+      "site": "wooribank",
+      "n_parts": 3,
+      "n_scenarios": 119,
+      "clean": 118,
+      "avoided": 0,
+      "ineligible": 1,
+      "avoid_paths": []
+    },
+    {
+      "site": "www.safedriving.or.kr",
+      "n_parts": 3,
+      "n_scenarios": 109,
+      "clean": 109,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "www.surveymonkey.com",
+      "n_parts": 3,
+      "n_scenarios": 130,
+      "clean": 116,
+      "avoided": 14,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/templates"
+      ]
+    },
+    {
+      "site": "x_twitter",
+      "n_parts": 3,
+      "n_scenarios": 124,
+      "clean": 124,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/",
+        "/privacy"
+      ]
+    },
+    {
+      "site": "yes24",
+      "n_parts": 3,
+      "n_scenarios": 129,
+      "clean": 122,
+      "avoided": 7,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/Member/Join/Accept.aspx",
+        "/notice/FirstClass/newmemCoupon.aspx",
+        "/product/giftpick/superprice"
+      ]
+    },
+    {
+      "site": "yna",
+      "n_parts": 3,
+      "n_scenarios": 133,
+      "clean": 133,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "yogyo",
+      "n_parts": 3,
+      "n_scenarios": 116,
+      "clean": 60,
+      "avoided": 0,
+      "ineligible": 56,
+      "avoid_paths": []
+    },
+    {
+      "site": "youtube",
+      "n_parts": 3,
+      "n_scenarios": 134,
+      "clean": 134,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "zigbang",
+      "n_parts": 3,
+      "n_scenarios": 129,
+      "clean": 129,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": []
+    },
+    {
+      "site": "브런치",
+      "n_parts": 3,
+      "n_scenarios": 115,
+      "clean": 115,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/"
+      ]
+    },
+    {
+      "site": "티스토리",
+      "n_parts": 3,
+      "n_scenarios": 128,
+      "clean": 128,
+      "avoided": 0,
+      "ineligible": 0,
+      "avoid_paths": [
+        "/"
+      ]
+    }
+  ]
+}

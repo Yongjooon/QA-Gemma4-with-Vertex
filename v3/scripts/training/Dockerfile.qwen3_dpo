@@ -1,0 +1,10 @@
+# Stage C DPO container — builds on qwen3-stage-a-v3 base image.
+# Reuses identical CUDA + PyTorch + flash-attn + bnb + peft stack.
+# Only adds: DPO entrypoint script + TRL (already in requirements).
+FROM us-central1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/gemma-training/qwen3-stage-a-v3:latest
+
+# v3 Stage C DPO training script
+COPY v3/scripts/training/train_qwen3_dpo.py /workspace/train_qwen3_dpo.py
+
+# Override entrypoint to DPO
+ENTRYPOINT ["python", "/workspace/train_qwen3_dpo.py"]

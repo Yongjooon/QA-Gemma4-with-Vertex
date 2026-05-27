@@ -1,0 +1,190 @@
+{
+  "summary": {
+    "model": "/tmp/v3/qwen3-stage-a-merged",
+    "guided": false,
+    "n_total": 9,
+    "validator_pass_rate": 0.0,
+    "parse_fail_rate": 0.2222222222222222,
+    "truncation_rate": 0.0,
+    "violation_rate": 0.0,
+    "hallu_rate": 0.0,
+    "elapsed_sec": 7644.56617641449
+  },
+  "per_row": [
+    {
+      "site": "naver",
+      "ok": false,
+      "error": "no_json_parsed",
+      "truncated": false,
+      "raw_len": 44053
+    },
+    {
+      "site": "asana",
+      "facet": "core_flows",
+      "ok": false,
+      "metrics": {
+        "n_scenarios": 0,
+        "n_pass": 0,
+        "pass_rate": 0.0,
+        "n_violations": 0,
+        "violation_rate": 0.0,
+        "n_hallu_steps": 0,
+        "hallu_rate": 0.0,
+        "categories": {},
+        "per_scenario": [],
+        "ok": false,
+        "errors": [
+          "no_scenarios"
+        ]
+      },
+      "truncated": false,
+      "raw_len": 45289,
+      "raw_output": "<think>\nsite=asana facet=core_flows chunk=1/2 source=cleaned-analysis-summary.json\nCategories: {'smoke': 12, 'regression': 12}\n</think>\n\n{\"suiteId\":\"ASANA-2026-001\",\"title\":\"온라인에서 팀의 업무, 프로젝트, 작업 관리• Asana • Asana QA Suite Part 1 (smoke + regression + e2e)\",\"description\":\"온라인에서 팀의 업무, 프로젝트, 작업 관리• Asana • Asana 의 핵심 진입점 가시성 (smoke), href attribute + 다중 노드 그리드 (regression), cross-page 라우팅 (e2e) 검증.\",\"analysisContext\":{\"analysisJobId\":\"2026-05-06T15-16-08-c8870268\",\"siteName\":\"온라인에서 팀의 업무, 프로젝트, 작"
+    },
+    {
+      "site": "samsungcard",
+      "facet": "core_flows",
+      "ok": false,
+      "metrics": {
+        "n_scenarios": 0,
+        "n_pass": 0,
+        "pass_rate": 0.0,
+        "n_violations": 0,
+        "violation_rate": 0.0,
+        "n_hallu_steps": 0,
+        "hallu_rate": 0.0,
+        "categories": {},
+        "per_scenario": [],
+        "ok": false,
+        "errors": [
+          "no_scenarios"
+        ]
+      },
+      "truncated": false,
+      "raw_len": 39462,
+      "raw_output": "<think>\nsite=samsungcard facet=core_flows chunk=3/4 source=cleaned samsungcard-analysis-summary-1.2.json\nCategories: {'e2e': 11}\n</think>\n\n{\"suiteId\":\"SAMSYNCG-2026-001\",\"title\":\"삼성카드 QA Suite Part 1 (smoke + regression + e2e)\",\"description\":\"삼성카드 신용카드/금융 사이트 QA scenario suite — smoke + regression + e2e + authSensitive + form_fill + data_variable + externalNavigation + capture_compare + press_key + compute_target + wait_retry.\",\"analysisContext\":{\"analysisJobId\":\"2026-05-06T11-06-09-c8870134\",\"s"
+    },
+    {
+      "site": "oliveyoung",
+      "facet": "interactive",
+      "ok": false,
+      "metrics": {
+        "n_scenarios": 0,
+        "n_pass": 0,
+        "pass_rate": 0.0,
+        "n_violations": 0,
+        "violation_rate": 0.0,
+        "n_hallu_steps": 0,
+        "hallu_rate": 0.0,
+        "categories": {},
+        "per_scenario": [],
+        "ok": false,
+        "errors": [
+          "no_scenarios"
+        ]
+      },
+      "truncated": false,
+      "raw_len": 44619,
+      "raw_output": "<think>\nsite=oliveyoung facet=interactive chunk=1 von 1\nCategories: {'authSensitive': 100}\n</think>\n\n{\"suiteId\":\"OLIVEYOUNG-2026-002\",\"title\":\"올리브영 온라인몰 QA Suite Part 2 (content + auth + dynamic + form)\",\"description\":\"올리브영 온라인몰 의 콘텐츠 진입 라우팅 (contentDiscovery), 인증 진입 (authSensitive), 검색 input 동작 (form_fill), SPA tab/pagination/expand_more 동적 검증.\",\"analysisContext\":{\"analysisJobId\":\"2026-05-06T11-02-53-4969c96c\",\"siteName\":\"올리브영 온라인몰\",\"rootHost\":\"www.oliveyoung.co.kr\",\"pageGroups\":[{\"group\":\"misc"
+    },
+    {
+      "site": "wanted",
+      "facet": "interactive",
+      "ok": false,
+      "metrics": {
+        "n_scenarios": 0,
+        "n_pass": 0,
+        "pass_rate": 0.0,
+        "n_violations": 0,
+        "violation_rate": 0.0,
+        "n_hallu_steps": 0,
+        "hallu_rate": 0.0,
+        "categories": {},
+        "per_scenario": [],
+        "ok": false,
+        "errors": [
+          "no_scenarios"
+        ]
+      },
+      "truncated": false,
+      "raw_len": 44048,
+      "raw_output": "<think>\nsite=wanted facet=interactive summary=\"[{'pageGroups\":[{\"group\":\"misc\",\"count\":157},{\"group\":\"home\",\"count\":1}]},{\"pageGroups\":[{\"group\":\"misc\",\"count\":157},{\"group\":\"home\",\"count\":1}]},{\"pageGroups\":[{\"group\":\"misc\",\"count\":157},{\"group\":\"home\",\"count\":1}]},{\"pageGroups\":[{\"group\":\"misc\",\"count\":157},{\"group\":\"home\",\"count\":1}]},{\"pageGroups\":[{\"group\":\"misc\",\"count\":157},{\"group\":\"home\",\"count\":1}]},{\"pageGroups\":[{\"group\":\"misc\",\"count\":157},{\"group\":\"home\",\"count\":1}]},{\"pageGroups\":"
+    },
+    {
+      "site": "github",
+      "facet": "interactive",
+      "ok": false,
+      "metrics": {
+        "n_scenarios": 0,
+        "n_pass": 0,
+        "pass_rate": 0.0,
+        "n_violations": 0,
+        "violation_rate": 0.0,
+        "n_hallu_steps": 0,
+        "hallu_rate": 0.0,
+        "categories": {},
+        "per_scenario": [],
+        "ok": false,
+        "errors": [
+          "no_scenarios"
+        ]
+      },
+      "truncated": false,
+      "raw_len": 50924,
+      "raw_output": "<think>\nsite=github facet=interactive chunk=2/4 source=cleaned-analysis-summary\nCategories: {'contentDiscovery': 11, 'authSensitive': 1}\n</think>\n\n{\"suiteId\":\"GITHUB-2026-002\",\"title\":\"GitHub · Change is constant. GitHub keeps you ahead. · GitHub QA Suite Part 2 (auth + content + dynamic + form)\",\"description\":\"GitHub · Change is constant. GitHub keeps you ahead. · GitHub 의 인증 진입(auth), 콘텐츠 진입(content), 검색 input(form), SPA tab/pagination/expand_more 동적 검증.\",\"analysisContext\":{\"analysisJobId\":\"20"
+    },
+    {
+      "site": "baemin",
+      "ok": false,
+      "error": "no_json_parsed",
+      "truncated": false,
+      "raw_len": 46727
+    },
+    {
+      "site": "calendly",
+      "facet": "cross_cutting",
+      "ok": false,
+      "metrics": {
+        "n_scenarios": 0,
+        "n_pass": 0,
+        "pass_rate": 0.0,
+        "n_violations": 0,
+        "violation_rate": 0.0,
+        "n_hallu_steps": 0,
+        "hallu_rate": 0.0,
+        "categories": {},
+        "per_scenario": [],
+        "ok": false,
+        "errors": [
+          "no_scenarios"
+        ]
+      },
+      "truncated": false,
+      "raw_len": 51344,
+      "raw_output": "<think>\nsite=calendly facet=cross_cutting chunk=1/1 n_scenarios=112\nCategories { 'deferredDynamic': 32, 'externalNavigation': 10, 'capture_compare': 18, 'press_key': 18, 'smoke': 22, 'regression': 22 }\n</think>\n\n{\"suiteId\":\"CALENDLY-2026-002\",\"title\":\"Free Online Appointment Scheduling Software | Calendly QA Suite Part 2 (auth + contentDiscovery + form_fill + data_variable + press_key)\",\"description\":\"Free Online Appointment Scheduling Software | Calendly 의 인증 진입 (authSensitive), 콘텐츠 탐색 (content"
+    },
+    {
+      "site": "salesforce",
+      "facet": "cross_cutting",
+      "ok": false,
+      "metrics": {
+        "n_scenarios": 0,
+        "n_pass": 0,
+        "pass_rate": 0.0,
+        "n_violations": 0,
+        "violation_rate": 0.0,
+        "n_hallu_steps": 0,
+        "hallu_rate": 0.0,
+        "categories": {},
+        "per_scenario": [],
+        "ok": false,
+        "errors": [
+          "no_scenarios"
+        ]
+      },
+      "truncated": false,
+      "raw_len": 41168,
+      "raw_output": "<think>\nsite=salesforce facet=cross_cutting chunk=1 n_scenarios=35\nCategories { 'deferredDynamic': 12, 'externalNavigation': 10, 'capture_compare': 13 }\n</think>\n\n{\"suiteId\":\"SALESFORCE-2026-003\",\"title\":\"Salesforce: 세계 최고의 AI CRM | Salesforce KR QA Suite Part 3 (external + capture + keyboard)\",\"description\":\"Salesforce 외부 자매 호스트 진입 (partner / subsidiary), screenshot/text artifact 캡처 회귀 검증 + 키보드 활성화 URL outcome 검증.\",\"analysisContext\":{\"analysisJobId\":\"2026-05-06T15-12-08-c8870094\",\"siteName\":\"Sa"
+    }
+  ]
+}

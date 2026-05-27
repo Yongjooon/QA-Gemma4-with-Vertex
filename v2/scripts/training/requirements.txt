@@ -1,0 +1,40 @@
+# Qwen3-8B-FP8 + QLoRA SFT 컨테이너 의존성
+# (Vertex Custom Job container 안에서 사용)
+#
+# upper bound 중요: 이전 빌드에서 transformers 5.x / peft 0.19 / trl 1.x /
+# huggingface-hub 1.x / datasets 4.x 가 끌려와 API 호환성 위험.
+# Qwen3 는 transformers 4.51+ 부터 지원, 그러나 4.x 라인 안에서 잠그는게 안전.
+
+torch==2.4.0
+transformers>=4.51,<5
+peft>=0.13,<0.20
+trl>=0.11,<1.0
+bitsandbytes>=0.43,<0.50
+accelerate>=1.0,<2.0
+datasets>=2.20,<3.0
+sentencepiece>=0.2.0
+safetensors>=0.4.5,<0.6
+huggingface-hub>=0.25,<1.0
+hf-transfer>=0.1.6,<1.0   # Dockerfile 의 HF_HUB_ENABLE_HF_TRANSFER=1 와 짝
+
+# Flash Attention 2 — Dockerfile 에서 prebuilt wheel 직접 설치 (build 우회)
+# (이 줄 의도적으로 비움. flash-attn==2.6.3 는 setup.py 가 build 시 torch import 해서
+#  PEP517 isolated env 에서 ModuleNotFoundError 가 남)
+# flash-attn 은 Dockerfile.qwen3 의 별도 RUN 단계에서 prebuilt wheel 로 설치
+
+# GCS 데이터 다운로드용
+google-cloud-storage>=2.18,<4.0
+
+# transformers 4.50+ 의 fsspec backend → output_dir=gs://... 직접 사용
+# (없으면 trainer.save_model 가 GCS write 못 함)
+gcsfs>=2024.6,<2026.0
+fsspec>=2024.6,<2026.0
+
+# Qwen3 tokenizer 의존
+tiktoken>=0.7,<1.0
+
+# Liger Kernel — fused chunked CE + RMSNorm + RoPE 등.
+# logits 텐서 [batch, seq_len, vocab=151936] 한 번에 안 만들고 chunked 계산 →
+# max_seq_length=24K 에서도 A100 40GB OOM 회피 (CE 단계 ~14GB → ~1GB).
+# transformers TrainingArguments(use_liger_kernel=True) 로 자동 monkey-patch.
+liger-kernel>=0.4,<1.0

@@ -1,0 +1,51 @@
+# Qwen3-8B Stage A 학습 후 평가용 컨테이너 (vLLM + LoRA attach + validator).
+# 별도 이미지 (qwen3-eval-runner:latest) 로 빌드 → 학습 컨테이너에 영향 0.
+FROM nvidia/cuda:12.1.1-cudnn8-devel-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    HF_HUB_ENABLE_HF_TRANSFER=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.10 python3-pip python3.10-dev python3.10-venv \
+    build-essential ninja-build git curl ca-certificates \
+    && ln -sf /usr/bin/python3.10 /usr/bin/python \
+    && ln -sf /usr/bin/python3.10 /usr/bin/python3 \
+    && rm -rf /var/lib/apt/lists/*
+
+# gcloud / gsutil (GCS 의 checkpoint 다운로드 + 결과 업로드)
+RUN curl -sSL https://sdk.cloud.google.com | bash -s -- --install-dir=/opt --disable-prompts \
+    && ln -sf /opt/google-cloud-sdk/bin/gsutil /usr/local/bin/gsutil \
+    && ln -sf /opt/google-cloud-sdk/bin/gcloud /usr/local/bin/gcloud
+
+RUN pip install --upgrade pip setuptools wheel packaging
+
+# 학습과 동일 stack (vLLM 안 쓰고 HF Transformers + PeftModel.generate 로 평가).
+# vLLM 0.8+ 는 cu124 driver 필요, Vertex GPU VM 은 cu121 (driver 535) → 호환 X.
+# HF Transformers 는 학습과 같은 cu121 stack 위에서 안전하게 동작.
+RUN pip install torch==2.4.0 --index-url https://download.pytorch.org/whl/cu121
+
+RUN pip install \
+    "transformers>=4.51,<5" \
+    "peft>=0.13,<0.20" \
+    "bitsandbytes>=0.43,<0.50" \
+    "accelerate>=1.0,<2.0" \
+    "huggingface-hub>=0.25,<1.0" \
+    "hf-transfer>=0.1.6,<1.0" \
+    "tiktoken>=0.7,<1.0" \
+    "safetensors>=0.4.5,<0.6"
+
+# flash-attn 2.6.3 prebuilt wheel (학습과 동일)
+RUN pip install \
+    https://github.com/Dao-AILab/flash-attention/releases/download/v2.6.3/flash_attn-2.6.3+cu123torch2.4cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
+
+WORKDIR /workspace
+
+# eval runner + validator + (validator 가 의존하는 compact_inputs)
+COPY v2/scripts/v2_eval_runner_qwen3.py /workspace/v2_eval_runner_qwen3.py
+COPY v2/scripts/v2_validate_suite.py    /workspace/v2_validate_suite.py
+COPY v2/scripts/v2_compact_inputs.py    /workspace/v2_compact_inputs.py
+
+ENTRYPOINT ["python", "/workspace/v2_eval_runner_qwen3.py"]

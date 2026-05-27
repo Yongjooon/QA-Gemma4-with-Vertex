@@ -1,0 +1,189 @@
+# v3 Step 7-3 diagnostic: save full raw outputs for failure triage.
+# Runs only two prompts and stores full raw output:
+#   1. naver manual prompt (previously no_json_parsed)
+#   2. asana manual prompt (previously no_scenarios)
+# Note: tokenizer.apply_chat_template cannot be used on the merged artifact because
+# tokenizer.chat_template is not persisted in that directory.
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 300
+    replicaCount: 1
+    containerSpec:
+      imageUri: us-central1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/gemma-training/qwen3-eval-v3:latest
+      command:
+        - /bin/bash
+        - -lc
+      args:
+        - |
+          set -euo pipefail
+
+          export HF_HOME=/tmp/hf_cache
+          export TRANSFORMERS_CACHE=/tmp/hf_cache
+          export HF_HUB_ENABLE_HF_TRANSFER=1
+          export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+          MODEL_GCS="gs://YOUR_GCS_BUCKET/v3/outputs/qwen3-stage-a-merged"
+          TEST_GCS="gs://YOUR_GCS_BUCKET/v3/eval/qwen3-stage-a-v1-test-stratified9.jsonl"
+          DIAG_GCS="gs://YOUR_GCS_BUCKET/v3/eval/qwen3-stage-a-v1-eval-diagnose3.json"
+          MODEL_DIR="/tmp/v3/qwen3-stage-a-merged"
+          TEST_JSONL="/tmp/v3/test-stratified9.jsonl"
+          DIAG_JSON="/tmp/v3/eval-diagnose3.json"
+
+          mkdir -p /tmp/v3 /docs "${HF_HOME}" "${MODEL_DIR}"
+          cp /workspace/suite_schema.json /docs/suite_schema.json
+
+          gsutil cp "${TEST_GCS}" "${TEST_JSONL}"
+          gsutil -m rsync -r "${MODEL_GCS}/" "${MODEL_DIR}/"
+
+          python - <<'PY'
+          import json
+          import sys
+          import time
+          from pathlib import Path
+
+          sys.path.insert(0, "/workspace")
+          import v3_eval_runner as runner
+
+          model_dir = "/tmp/v3/qwen3-stage-a-merged"
+          rows = runner.load_test_jsonl(Path("/tmp/v3/test-stratified9.jsonl"))
+          schema = json.loads(Path("/docs/suite_schema.json").read_text(encoding="utf-8"))
+
+          def manual_prompt(row):
+              messages = row["messages"]
+              sys_msg = next((m["content"] for m in messages if m["role"] == "system"), "")
+              user_msg = next((m["content"] for m in messages if m["role"] == "user"), "")
+              return (
+                  f"<|im_start|>system\n{sys_msg}<|im_end|>\n"
+                  f"<|im_start|>user\n{user_msg}<|im_end|>\n"
+                  f"<|im_start|>assistant\n"
+              )
+
+          cases = [
+              {"name": "naver_manual", "row_idx": 0, "prompt": manual_prompt(rows[0])},
+              {"name": "asana_manual", "row_idx": 1, "prompt": manual_prompt(rows[1])},
+          ]
+
+          print("Diagnostic cases:", [c["name"] for c in cases], flush=True)
+          t0 = time.time()
+          outputs = runner.run_inference_vllm(
+              model_dir,
+              [c["prompt"] for c in cases],
+              max_new_tokens=15000,
+              guided_schema=None,
+              max_model_len=28672,
+              gpu_memory_utilization=0.82,
+              max_num_seqs=1,
+              batch_size=1,
+              enforce_eager=True,
+              stop=["<|im_end|>", "<|endoftext|>"],
+          )
+          elapsed = time.time() - t0
+
+          diagnostics = []
+          for case, raw in zip(cases, outputs):
+              row = rows[case["row_idx"]]
+              stripped = runner.strip_thinking(raw)
+              json_str = runner.extract_json_object(stripped)
+              rec = {
+                  "case": case["name"],
+                  "row_idx": case["row_idx"],
+                  "site": row["meta"].get("site"),
+                  "facet": row["meta"].get("facet"),
+                  "prompt_len": len(case["prompt"]),
+                  "raw_len": len(raw),
+                  "think_open": raw.lstrip().startswith("<think>"),
+                  "think_closed": ("</think>" in raw),
+                  "raw_contains_scenarios": raw.count('"scenarios"') + raw.count("'scenarios'"),
+                  "raw_contains_scenario_id": raw.count('"scenarioId"') + raw.count("'scenarioId'"),
+                  "raw_output": raw,
+                  "raw_head": raw[:4000],
+                  "raw_tail": raw[-4000:],
+              }
+              if not json_str:
+                  rec.update({
+                      "extract_ok": False,
+                      "parse_ok": False,
+                      "error": "no_json_extracted",
+                      "stripped_head": stripped[:4000],
+                      "stripped_tail": stripped[-4000:],
+                  })
+                  diagnostics.append(rec)
+                  continue
+              rec["extract_ok"] = True
+              rec["json_str_len"] = len(json_str)
+              rec["json_contains_scenarios"] = json_str.count('"scenarios"') + json_str.count("'scenarios'")
+              rec["json_head"] = json_str[:4000]
+              rec["json_tail"] = json_str[-4000:]
+              try:
+                  suite = json.loads(json_str)
+              except Exception as e:
+                  rec.update({
+                      "parse_ok": False,
+                      "error": f"json_parse:{e}",
+                  })
+                  diagnostics.append(rec)
+                  continue
+              scenarios = suite.get("scenarios") if isinstance(suite, dict) else None
+              eligible = runner.collect_eligible_nodes_from_prompt(
+                  next(m["content"] for m in row["messages"] if m["role"] == "user")
+              )
+              metrics = runner.validate_against_contract(suite, schema, eligible)
+              rec.update({
+                  "parse_ok": True,
+                  "top_keys": list(suite.keys()) if isinstance(suite, dict) else None,
+                  "has_scenarios_key": isinstance(suite, dict) and "scenarios" in suite,
+                  "scenarios_type": type(scenarios).__name__,
+                  "scenarios_len": len(scenarios) if isinstance(scenarios, list) else None,
+                  "validator_errors": metrics.get("errors"),
+                  "validator_pass_rate": metrics.get("pass_rate"),
+                  "validator_n_scenarios": metrics.get("n_scenarios"),
+              })
+              diagnostics.append(rec)
+
+          result = {
+              "summary": {
+                  "elapsed_sec": elapsed,
+                  "n_cases": len(cases),
+                  "cases": [c["name"] for c in cases],
+                  "model": model_dir,
+              },
+              "diagnostics": diagnostics,
+          }
+          Path("/tmp/v3/eval-diagnose3.json").write_text(
+              json.dumps(result, ensure_ascii=False, indent=2),
+              encoding="utf-8",
+          )
+          print(json.dumps(result["summary"], ensure_ascii=False, indent=2), flush=True)
+          for rec in diagnostics:
+              print(
+                  rec["case"],
+                  "raw_len=", rec["raw_len"],
+                  "extract=", rec.get("extract_ok"),
+                  "parse=", rec.get("parse_ok"),
+                  "keys=", rec.get("top_keys"),
+                  "scenarios_len=", rec.get("scenarios_len"),
+                  "raw_scenarios=", rec.get("raw_contains_scenarios"),
+                  flush=True,
+              )
+          PY
+
+          gsutil cp "${DIAG_JSON}" "${DIAG_GCS}"
+          gsutil ls "${DIAG_GCS}"
+      env:
+        - name: HF_HOME
+          value: "/tmp/hf_cache"
+        - name: TRANSFORMERS_CACHE
+          value: "/tmp/hf_cache"
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: "expandable_segments:True"
+        - name: HF_HUB_ENABLE_HF_TRANSFER
+          value: "1"
+scheduling:
+  strategy: FLEX_START
+  maxWaitDuration: 86400s
+  restartJobOnWorkerRestart: false

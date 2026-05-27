@@ -1,0 +1,122 @@
+# v3 Stage A SFT — Qwen3-8B + QLoRA NF4 + facet-conditional training
+# v3.2 changes vs v2:
+#   - max_seq_length 24576 → 32768
+#   - 3 epochs → 2 epochs (overfit mitigation)
+#   - dropout 0.05 → 0.10
+#   - learning_rate 2e-4 → 1e-4 (HP sweep result will override)
+#   - NEFTune α=5 (L2 lever)
+#   - sequence packing (L3 lever)
+#   - schema-aware loss masking (L5 lever)
+#   - eval_strategy=steps + early stopping (v2 LK2 lesson reversed)
+#   - non-FP8 base (R3 lesson)
+# Preemption recovery (3 layers, v2 R5 verified):
+#   1. restartJobOnWorkerRestart: true     ← yaml-level transient restart
+#   2. --resume_from_checkpoint=auto        ← script-level latest checkpoint
+#   3. submit_with_auto_requeue.py wrapper  ← external resubmission
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 300
+    replicaCount: 1
+    containerSpec:
+      imageUri: us-central1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/gemma-training/qwen3-stage-a-v3:latest
+      env:
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: "expandable_segments:True"  # max_split_size_mb 와 incompatible (PyTorch issue) → expandable_segments 만 유지
+        - name: HF_HOME
+          value: "/tmp/hf_cache"
+        - name: TRANSFORMERS_CACHE
+          value: "/tmp/hf_cache"
+        - name: TOKENIZERS_PARALLELISM
+          value: "false"
+        - name: HF_HUB_ENABLE_HF_TRANSFER
+          value: "1"
+        - name: NEFTUNE_ALPHA
+          value: "5"
+        - name: SCHEMA_LOSS_MASK
+          value: "true"
+        # USE_PACKING disabled — TRL SFTTrainer integration deferred (L3 stretch)
+      args:
+        - --model_name_or_path
+        - Qwen/Qwen3-8B              # non-FP8 base (R3 lesson)
+        - --train_file
+        - gs://YOUR_GCS_BUCKET/v3/sft/qwen3-stage-a-v1-train.jsonl
+        - --validation_file
+        - gs://YOUR_GCS_BUCKET/v3/sft/qwen3-stage-a-v1-val.jsonl
+        - --output_dir
+        - gs://YOUR_GCS_BUCKET/v3/outputs/qwen3-stage-a-v1
+        - --use_qlora
+        - "true"
+        - --use_fp8_base
+        - "false"                    # v3.2: non-FP8 base on bnb_4bit NF4
+        - --lora_r
+        - "32"
+        - --lora_alpha
+        - "64"
+        - --lora_dropout
+        - "0.10"                     # v3: 0.05 → 0.10 (overfit mitigation)
+        - --lora_target_modules
+        - q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+        - --num_train_epochs
+        - "2"                        # v3: 3 → 2 (v2 overfit lesson)
+        - --per_device_train_batch_size
+        - "1"
+        - --gradient_accumulation_steps
+        - "8"
+        - --learning_rate
+        - "2.0e-4"                   # 🎯 HP sweep best (Trial 2 high-lr): train_loss 2.24 → 1.98 (-11%)
+        - --optim
+        - paged_adamw_8bit           # 🔄 OOM fix: AdamW state 32bit→8bit (max_seq=32K 가능)
+        - --warmup_ratio
+        - "0.05"
+        - --weight_decay
+        - "0.01"
+        - --lr_scheduler_type
+        - cosine
+        - --max_grad_norm
+        - "1.0"
+        - --max_seq_length
+        - "28672"                    # 🔄 OOM fix: 32K → 28K (실측 max=25.9K, 0% truncate)
+        - --torch_empty_cache_steps
+        - "10"                       # 🔄 매 10 step 마다 fragmentation 청소
+        - --logging_steps
+        - "10"
+        - --save_steps
+        - "25"                       # 🔄 v3.2.3 preemption-safe: 100 → 25 (~9분/체크포인트)
+        - --save_total_limit
+        - "12"                       # 🔄 25step 마다 저장이라 보존 개수 ↑ (마지막 ~5h 분량)
+        - --eval_strategy
+        - "no"                       # 🔄 OOM fix: Liger 가 eval mode 우회 → logits 12GB → OOM
+                                     # 학습 후 v3_eval_runner.py 가 generation 평가 (validator pass rate, 진짜 metric)
+        - --load_best_model_at_end
+        - "false"                    # 🔄 eval 없으니 best 선정 불가. 학습 후 여러 checkpoint 중 generation 평가로 선정
+        - --early_stopping_patience
+        - "0"                        # 🔄 eval 없으니 early stopping 비활성화
+        - --gradient_checkpointing
+        - "true"
+        - --use_liger_kernel
+        - "selective"                # selective CE only (v2 LK1 fix)
+        - --use_weighted_loss
+        - "true"
+        - --neftune_alpha
+        - "5"                        # L2: embedding noise
+        # --use_packing disabled — TRL SFTTrainer integration deferred (L3 stretch).
+        # Throughput impact: ~2.5× slower than ideal but training stable.
+        - --schema_loss_mask
+        - "true"                     # L5: mask JSON structure tokens
+        - --thinking_mode_ratio
+        - "0.5"
+        - --resume_from_checkpoint
+        - auto
+        - --bf16
+        - "true"
+        - --attn_implementation
+        - flash_attention_2
+scheduling:
+  strategy: FLEX_START
+  maxWaitDuration: 86400s
+  restartJobOnWorkerRestart: true

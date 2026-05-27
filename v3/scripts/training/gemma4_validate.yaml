@@ -1,0 +1,63 @@
+# Track B (Gemma 4 E4B-it) 사전 검증 Vertex Custom Job
+# v3 §2.5 step 1~5 (데이터 무관). 데이터 마무리 후 step 6~7 추가 실행.
+#
+# 사용법:
+#   gcloud ai custom-jobs create \
+#       --region=us-central1 \
+#       --display-name=v3-gemma4-validate-$(date +%Y%m%d-%H%M) \
+#       --config=v3/scripts/training/gemma4_validate.yaml
+#
+# 전제:
+#   - $PROJECT_ID 가 v2 와 동일 프로젝트
+#   - GCR 에 gcr.io/$PROJECT_ID/gemma4-validate:v3 푸시 완료 (build_gemma4_validate_image.sh)
+#   - service account 가 GCS write 권한 보유
+#
+# 예상 비용: ~$3-5 (A100 FLEX_START 30-90분)
+# 예상 시간: 모델 download (5-10분) + 5 step (10-15분) = 약 25분
+displayName: v3-gemma4-validate
+labels:
+  project: v3
+  model: gemma-4-e4b-it
+  stage: pre-validate
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g           # A100 40GB × 1 (v2 와 동일)
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    replicaCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 100                  # 모델 download 9GB + workspace 여유
+    containerSpec:
+      imageUri: gcr.io/PROJECT_ID_PLACEHOLDER/gemma4-validate:v3
+      env:
+        - name: HF_HOME
+          value: /tmp/hf
+        - name: TRANSFORMERS_CACHE
+          value: /tmp/hf
+        - name: HF_HUB_ENABLE_HF_TRANSFER
+          value: "1"
+        - name: TOKENIZERS_PARALLELISM
+          value: "false"
+        # Hugging Face token (Gemma 4 는 license 동의 후 access — 사용자가 사전 동의 필요)
+        # Vertex Secret Manager 권장. 또는 직접 주입.
+        # - name: HF_TOKEN
+        #   value: <hf_xxx>
+      args:
+        - --model-id=google/gemma-4-E4B-it
+        # 데이터 마무리 전: skip-smoke 로 step 1~5 만 실행
+        - --skip-smoke
+        # 결과 GCS path — PROJECT_BUCKET_PLACEHOLDER 를 실제 버킷명으로 치환
+        - --report-out=gs://PROJECT_BUCKET_PLACEHOLDER/v3/validate/gemma4-validate-report.json
+
+# preemption 발생 시 동일 job 재시작 (검증은 짧으니 max 1~2회 충분)
+schedulingConfig:
+  # FLEX_START 가 us-central1 에서 A100 가장 안정. v2 검증.
+  strategy: FLEX_START
+  restartJobOnWorkerRestart: true
+  # 최대 실행 시간 (timeout). 30 분이면 충분 (모델 download + 5 step)
+  timeout: 3600s
+
+# v2 와 동일 SA 사용
+# serviceAccount: vertex-trainer@PROJECT_ID_PLACEHOLDER.iam.gserviceaccount.com
+# network: projects/PROJECT_NUMBER_PLACEHOLDER/global/networks/default

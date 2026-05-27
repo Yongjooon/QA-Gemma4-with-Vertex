@@ -1,0 +1,60 @@
+# v3 Qwen3-8B Eval container — vLLM 0.7.x (cu121 compat) with guided_json.
+#
+# v2 used HF Transformers (vLLM 0.8 → cu124 driver mismatch). v3 uses vLLM 0.7.3
+# which has cu121 wheel + supports guided_decoding (Outlines backend).
+#
+# This container can:
+#   - Stage A eval  → --no-guided (학습 자체 능력 측정)
+#   - Stage C eval  → --no-guided
+#   - Stage D smoke → --guided (production inference with guided_json)
+FROM nvidia/cuda:12.1.1-cudnn8-devel-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    HF_HUB_ENABLE_HF_TRANSFER=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.10 python3-pip python3.10-dev python3.10-venv \
+    build-essential ninja-build git curl ca-certificates \
+    && ln -sf /usr/bin/python3.10 /usr/bin/python \
+    && ln -sf /usr/bin/python3.10 /usr/bin/python3 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -sSL https://sdk.cloud.google.com | bash -s -- --install-dir=/opt --disable-prompts \
+    && ln -sf /opt/google-cloud-sdk/bin/gsutil /usr/local/bin/gsutil \
+    && ln -sf /opt/google-cloud-sdk/bin/gcloud /usr/local/bin/gcloud
+
+RUN pip install --upgrade pip setuptools wheel packaging
+
+# torch first (vLLM build req)
+RUN pip install torch==2.4.0 --index-url https://download.pytorch.org/whl/cu121
+
+# vLLM 0.7.3 — last version with cu121 wheel + guided_json support
+# (vLLM 0.8.0+ requires cu124, Vertex GPU VMs are cu121)
+RUN pip install vllm==0.7.3
+
+# Supporting libs (transformers, peft, etc.)
+RUN pip install \
+    "transformers>=4.51,<5" \
+    "peft>=0.13,<0.20" \
+    "huggingface-hub>=0.25,<1.0" \
+    "hf-transfer>=0.1.6,<1.0" \
+    "tiktoken>=0.7,<1.0" \
+    "safetensors>=0.4.5,<0.6" \
+    "outlines>=0.0.46,<0.2" \
+    "jsonschema>=4.21,<5"
+
+# flash-attn 2.6.3 prebuilt wheel (vLLM 0.7.x compat)
+RUN pip install \
+    https://github.com/Dao-AILab/flash-attention/releases/download/v2.6.3/flash_attn-2.6.3+cu123torch2.4cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
+
+WORKDIR /workspace
+
+# v3 eval runner + validator + suite schema (for guided_json)
+COPY v3/scripts/v3_eval_runner.py     /workspace/v3_eval_runner.py
+COPY v2/scripts/v2_validate_suite.py  /workspace/v2_validate_suite.py
+COPY v3/docs/suite_schema.json        /workspace/suite_schema.json
+
+ENTRYPOINT ["python", "/workspace/v3_eval_runner.py"]

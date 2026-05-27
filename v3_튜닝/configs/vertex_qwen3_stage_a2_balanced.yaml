@@ -1,0 +1,125 @@
+# v3 Stage A2 — Mini SFT for mode-collapse recovery
+#
+# Purpose:
+#   Stage A SFT → Stage C DPO 후 발생한 mode collapse (auth_entry/waitFor only)
+#   를 카테고리 균형 잡힌 100-200 예시로 보정.
+#
+# Key differences vs Stage A:
+#   - resume_from = Stage A 어댑터 (DPO 누적 회피)
+#   - num_train_epochs: 2 → 1 (overfit 위험)
+#   - learning_rate: 2.0e-4 → 1.0e-5 (Stage A 의 5%, 보수적)
+#   - 작은 dataset (100-200) — quick mini-tune
+#   - warmup_ratio 0.05 → 0.1 (작은 LR 안정화)
+#   - save_steps 25 → 10 (1 epoch 짧으므로)
+#
+# 입력 데이터 (gs:// 업로드 필요):
+#   v3_튜닝/data/train_set.jsonl  →  gs://.../v3/sft/qwen3-stage-a2-balanced-train.jsonl
+#
+# Eval:
+#   학습 후 v3_튜닝/scripts/measure_metrics.py 로 sanity9 + new diversity gates 검증
+
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 200          # Stage A 의 300 → 200 (작은 데이터셋)
+    replicaCount: 1
+    containerSpec:
+      imageUri: us-central1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/gemma-training/qwen3-stage-a-v3:latest
+      env:
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: "expandable_segments:True"
+        - name: HF_HOME
+          value: "/tmp/hf_cache"
+        - name: TRANSFORMERS_CACHE
+          value: "/tmp/hf_cache"
+        - name: TOKENIZERS_PARALLELISM
+          value: "false"
+        - name: HF_HUB_ENABLE_HF_TRANSFER
+          value: "1"
+        - name: NEFTUNE_ALPHA
+          value: "5"
+        - name: SCHEMA_LOSS_MASK
+          value: "true"
+      args:
+        - --model_name_or_path
+        - Qwen/Qwen3-8B
+        - --train_file
+        - gs://YOUR_GCS_BUCKET/v3/sft/qwen3-stage-a2-balanced-train.jsonl
+        # validation 생략 (작은 데이터셋 — 학습 후 generation eval 로 검증)
+        - --output_dir
+        - gs://YOUR_GCS_BUCKET/v3/outputs/qwen3-stage-a2-balanced
+        # *** 핵심: Stage A 어댑터 위에서 시작 (DPO 누적 회피) ***
+        - --resume_from_checkpoint
+        - gs://YOUR_GCS_BUCKET/v3/outputs/qwen3-stage-a-v1/checkpoint-final
+        - --use_qlora
+        - "true"
+        - --use_fp8_base
+        - "false"
+        - --lora_r
+        - "32"                       # Stage A 와 동일
+        - --lora_alpha
+        - "64"
+        - --lora_dropout
+        - "0.10"
+        - --lora_target_modules
+        - q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+        # *** mini-tune 핵심 파라미터 ***
+        - --num_train_epochs
+        - "1"                        # 1 epoch only (overfit 방지)
+        - --per_device_train_batch_size
+        - "1"
+        - --gradient_accumulation_steps
+        - "8"
+        - --learning_rate
+        - "1.0e-5"                   # Stage A 2e-4 의 5% (보수적 보정)
+        - --optim
+        - paged_adamw_8bit
+        - --warmup_ratio
+        - "0.1"                      # 0.05 → 0.1 (작은 LR 안정화)
+        - --weight_decay
+        - "0.01"
+        - --lr_scheduler_type
+        - cosine
+        - --max_grad_norm
+        - "1.0"
+        - --max_seq_length
+        - "28672"
+        - --torch_empty_cache_steps
+        - "10"
+        - --logging_steps
+        - "5"                        # 작은 데이터셋 → 자주 로깅
+        - --save_steps
+        - "10"                       # checkpoint 짧게 (전체 ~50-100 step 예상)
+        - --save_total_limit
+        - "5"
+        - --eval_strategy
+        - "no"
+        - --load_best_model_at_end
+        - "false"
+        - --early_stopping_patience
+        - "0"
+        - --gradient_checkpointing
+        - "true"
+        - --use_liger_kernel
+        - "selective"
+        - --use_weighted_loss
+        - "true"
+        - --neftune_alpha
+        - "5"
+        - --schema_loss_mask
+        - "true"
+        - --thinking_mode_ratio
+        - "0.0"                      # *** thinking 비활성화 (Stage C 패턴 답습) ***
+        - --bf16
+        - "true"
+        - --attn_implementation
+        - flash_attention_2
+
+scheduling:
+  strategy: FLEX_START
+  maxWaitDuration: 14400s            # 4시간 (mini-tune)
+  restartJobOnWorkerRestart: true

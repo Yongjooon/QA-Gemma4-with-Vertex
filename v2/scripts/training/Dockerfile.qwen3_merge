@@ -1,0 +1,8 @@
+# Merge image — FROM eval base + merge script.
+FROM us-central1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/gemma-training/qwen3-eval-runner:latest
+
+WORKDIR /workspace
+
+COPY v2/scripts/training/merge_qwen3_lora.py /workspace/merge_qwen3_lora.py
+
+ENTRYPOINT ["python", "/workspace/merge_qwen3_lora.py"]

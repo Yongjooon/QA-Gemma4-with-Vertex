@@ -1,0 +1,73 @@
+# v3 Step 9: Stage C DPO sanity9 평가
+# Stage A 와 동일한 9개 stratified test set + 동일 runner (extractfix) 사용.
+# 차이점은 model 경로뿐: qwen3-stage-a-merged → qwen3-stage-c-merged
+# 결과 비교로 DPO 효과 측정 (validator_pass_rate, hallu_rate, contract violation 등).
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 300
+    replicaCount: 1
+    containerSpec:
+      imageUri: us-central1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/gemma-training/qwen3-eval-v3:latest
+      command:
+        - /bin/bash
+        - -lc
+      args:
+        - |
+          set -euo pipefail
+
+          export HF_HOME=/tmp/hf_cache
+          export TRANSFORMERS_CACHE=/tmp/hf_cache
+          export HF_HUB_ENABLE_HF_TRANSFER=1
+          export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+          MODEL_GCS="gs://YOUR_GCS_BUCKET/v3/outputs/qwen3-stage-c-merged"
+          TEST_GCS="gs://YOUR_GCS_BUCKET/v3/eval/qwen3-stage-a-v1-test-stratified9.jsonl"
+          RUNNER_GCS="gs://YOUR_GCS_BUCKET/v3/scripts/v3_eval_runner_extractfix.py"
+          EVAL_GCS="gs://YOUR_GCS_BUCKET/v3/eval/qwen3-stage-c-eval-sanity9.json"
+          MODEL_DIR="/tmp/v3/qwen3-stage-c-merged"
+          TEST_JSONL="/tmp/v3/test-stratified9.jsonl"
+          RUNNER_PY="/tmp/v3/v3_eval_runner_extractfix.py"
+          EVAL_JSON="/tmp/v3/eval-stage-c-sanity9.json"
+
+          mkdir -p /tmp/v3 /tmp/docs /docs "${HF_HOME}" "${MODEL_DIR}"
+          cp /workspace/suite_schema.json /docs/suite_schema.json
+          cp /workspace/suite_schema.json /tmp/docs/suite_schema.json
+
+          gsutil cp "${TEST_GCS}" "${TEST_JSONL}"
+          gsutil cp "${RUNNER_GCS}" "${RUNNER_PY}"
+          gsutil -m rsync -r "${MODEL_GCS}/" "${MODEL_DIR}/"
+
+          python "${RUNNER_PY}" \
+            --model "${MODEL_DIR}" \
+            --test-jsonl "${TEST_JSONL}" \
+            --output "${EVAL_JSON}" \
+            --max-new-tokens 15000 \
+            --max-model-len 28672 \
+            --gpu-memory-utilization 0.82 \
+            --max-num-seqs 1 \
+            --batch-size 1 \
+            --enforce-eager \
+            --stop '<|im_end|>' \
+            --stop '<|endoftext|>' \
+            --raw-chars 0
+
+          gsutil cp "${EVAL_JSON}" "${EVAL_GCS}"
+          gsutil ls "${EVAL_GCS}"
+      env:
+        - name: HF_HOME
+          value: "/tmp/hf_cache"
+        - name: TRANSFORMERS_CACHE
+          value: "/tmp/hf_cache"
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: "expandable_segments:True"
+        - name: HF_HUB_ENABLE_HF_TRANSFER
+          value: "1"
+scheduling:
+  strategy: FLEX_START
+  maxWaitDuration: 86400s
+  restartJobOnWorkerRestart: false

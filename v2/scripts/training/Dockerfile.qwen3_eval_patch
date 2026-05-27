@@ -1,0 +1,11 @@
+# 평가 image patch — 기존 qwen3-eval-runner:latest 위에 script 만 교체.
+# Ubuntu archive 가 transient 로 죽어서 base image 처음부터 빌드 불가 → patch 방식.
+FROM us-central1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/gemma-training/qwen3-eval-runner:latest
+
+WORKDIR /workspace
+
+COPY v2/scripts/v2_eval_runner_qwen3.py /workspace/v2_eval_runner_qwen3.py
+COPY v2/scripts/v2_validate_suite.py    /workspace/v2_validate_suite.py
+COPY v2/scripts/v2_compact_inputs.py    /workspace/v2_compact_inputs.py
+
+ENTRYPOINT ["python", "/workspace/v2_eval_runner_qwen3.py"]

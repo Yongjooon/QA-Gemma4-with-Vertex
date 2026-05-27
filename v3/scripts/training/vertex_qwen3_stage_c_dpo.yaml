@@ -1,0 +1,72 @@
+# v3 Stage C DPO always-run (v3.2 plan Step 8)
+# Applies DPO on top of the completed Stage A LoRA adapter.
+#
+# DPO format: {prompt, chosen, rejected} per row
+# Pre-pairs file: gs://.../v3/dpo/pre_dpo_pairs.jsonl
+# Expected lift: contract-aware preference tuning before final inference eval.
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 300
+    replicaCount: 1
+    containerSpec:
+      imageUri: us-central1-docker.pkg.dev/YOUR_GCP_PROJECT_ID/gemma-training/qwen3-dpo-v3:latest
+      env:
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: "expandable_segments:True"
+        - name: HF_HOME
+          value: "/tmp/hf_cache"
+        - name: TRANSFORMERS_CACHE
+          value: "/tmp/hf_cache"
+        - name: HF_HUB_ENABLE_HF_TRANSFER
+          value: "1"
+        - name: TOKENIZERS_PARALLELISM
+          value: "false"
+      command:
+        - /bin/bash
+        - -lc
+      args:
+        - |
+          set -euo pipefail
+
+          export HF_HOME="${HF_HOME:-/tmp/hf_cache}"
+          export TRANSFORMERS_CACHE="${TRANSFORMERS_CACHE:-/tmp/hf_cache}"
+          export HF_HUB_ENABLE_HF_TRANSFER="${HF_HUB_ENABLE_HF_TRANSFER:-1}"
+          export TOKENIZERS_PARALLELISM="${TOKENIZERS_PARALLELISM:-false}"
+          export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
+
+          TRAINER_GCS="gs://YOUR_GCS_BUCKET/v3/scripts/train_qwen3_dpo_stage_c.py"
+          TRAINER_PY="/tmp/v3/train_qwen3_dpo_stage_c.py"
+          mkdir -p /tmp/v3 "${HF_HOME}"
+          gsutil cp "${TRAINER_GCS}" "${TRAINER_PY}"
+
+          python "${TRAINER_PY}" \
+            --model_name_or_path Qwen/Qwen3-8B \
+            --stage_a_adapter gs://YOUR_GCS_BUCKET/v3/outputs/qwen3-stage-a-v1/checkpoint-492 \
+            --train_file gs://YOUR_GCS_BUCKET/v3/dpo/pre_dpo_pairs.jsonl \
+            --output_dir gs://YOUR_GCS_BUCKET/v3/outputs/qwen3-stage-c-dpo \
+            --use_qlora true \
+            --num_train_epochs 1 \
+            --per_device_train_batch_size 1 \
+            --gradient_accumulation_steps 8 \
+            --learning_rate 5.0e-6 \
+            --beta 0.1 \
+            --max_length 16384 \
+            --max_prompt_length 4096 \
+            --warmup_ratio 0.1 \
+            --lr_scheduler_type cosine \
+            --gradient_checkpointing true \
+            --bf16 true \
+            --attn_implementation flash_attention_2 \
+            --save_steps 50 \
+            --save_total_limit 8 \
+            --logging_steps 10 \
+            --resume_from_checkpoint auto
+scheduling:
+  strategy: FLEX_START
+  maxWaitDuration: 43200s
+  restartJobOnWorkerRestart: true
